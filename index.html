@@ -98,6 +98,17 @@ h3.sub{font-size:22px;font-weight:800;margin:28px 0 4px}
 .dopts button[aria-pressed=true]{border-color:#fff}
 .dopts canvas{width:100%;display:block;background:#222}
 .dopts span{padding:0 4px 4px}
+#pv.edit{touch-action:none}
+@media(min-width:901px){.sg{max-height:none}.sl{position:sticky;top:0;align-self:start;max-height:calc(100dvh - 16px)}}
+.edbox{display:grid;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;font-weight:400}
+.lchips button{min-width:52px;height:48px;padding:4px 8px;border-radius:10px;border:2px solid #34363d;background:#1b1d22;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.lchips button.lg-pu-zwart{background:#ecebe6}
+.lchips button[aria-pressed=true]{border-color:#c9a646;outline:2px solid #c9a646;outline-offset:1px}
+.lchips img{max-width:84px;max-height:36px;display:block}
+.cchips{display:flex;gap:10px;min-height:44px;align-items:center}
+.cchips button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.cchips button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 .sr{padding:18px 20px;overflow-y:auto;display:grid;gap:16px;align-content:start}
 .sr h2{font-size:26px;font-weight:800}
 .prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
@@ -625,7 +636,7 @@ const DESIGNS=[['puur','Puur'],['hormonen','Hormonen'],['band','Band'],['kader',
 const FMTS={'4:5':[1080,1350],'9:16':[1080,1920],'1:1':[1080,1080]};
 const FONTS=['Playfair Display','Cormorant Garamond','Archivo','Montserrat','Poppins','Anton','Bebas Neue','Oswald'];
 const KIT0={name:'Gym Punt Uit',primary:'#123a88',secondary:'#12161e',accent:'#c9a646',light:'#ffffff',font:'Playfair Display',tags:'#gympuntuit #webuildbetterpeople #gelukshormonen',place:'',logoId:'',patternId:'',patColor:'goud'};
-const DEF={logo:'brand/logo-wit.png',logoRef:'brand/logo-zwart.png',pat:c=>'brand/patroon-'+(c==='wit'?'wit':'goud')+'.png'};
+const DEF={logo:'brand/pu-wit.webp',logoRef:'brand/pu-zwart.webp',pat:c=>'brand/hex-'+(c==='wit'?'wit':'goud')+'.webp'};
 const MAXUP=(window.PU?48:31)*1024*1024;
 
 /* ================= helpers ================= */
@@ -749,72 +760,166 @@ function molecule(col){ // fallback "happy hormone" pattern: serotonin-like mole
  mol(70,80,.8);mol(150,200,.55);mol(-60,200,.55);mol(200,40,.45);
  return c;
 }
-function patFill(ctx,W,alpha){
- const src=BR.pattern||BR.mol;if(!src)return;
- const p=ctx.createPattern(src,'repeat');const s=(W*(BR.pattern?1.05:.26))/src.width;
- try{p.setTransform(new DOMMatrix().scale(s))}catch(e){}
- ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=p;ctx.fill();ctx.restore();
-}
-function fadePat(ctx,W,y0,h,fromTop,alpha){ // pattern band that fades out, like the brand video
- const c=document.createElement('canvas');c.width=Math.ceil(W);c.height=Math.max(1,Math.ceil(h));const x=c.getContext('2d');
- x.beginPath();x.rect(0,0,c.width,c.height);patFill(x,W,alpha);
- x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,c.height);
- g.addColorStop(0,fromTop?'#000':'rgba(0,0,0,0)');g.addColorStop(1,fromTop?'rgba(0,0,0,0)':'#000');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
- ctx.drawImage(c,0,y0);
-}
 function cover(ctx,src,sw,sh,W,H,fx,fy){const s=Math.max(W/sw,H/sh),dw=sw*s,dh=sh*s;ctx.drawImage(src,(W-dw)*fx,(H-dh)*fy,dw,dh)}
 function wrap(ctx,text,maxW,maxLines){const words=String(text||'').split(/\s+/).filter(Boolean),lines=[];let l='';
  for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);
  if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}return lines}
 function font(sz,w=800){return `${w} ${Math.round(sz)}px "${kit().font}", Archivo, sans-serif`}
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
-function drawLogo(ctx,x,y,w,align){ // returns height
- const k=kit();
- if(BR.logo){const h=w*BR.logo.height/BR.logo.width;const dx=align==='r'?x-w:align==='c'?x-w/2:x;ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=w*.06;ctx.drawImage(BR.logo,dx,y,w,h);ctx.restore();return h}
- const sz=w*.24;ctx.save();ctx.font=font(sz);ctx.textBaseline='top';
- const name=k.name||'Punt Uit',tw=ctx.measureText(name).width,dw=ctx.measureText('.').width,full=tw+dw;
- const dx=align==='r'?x-full:align==='c'?x-full/2:x;
- ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=sz*.2;ctx.fillStyle=k.light;ctx.fillText(name,dx,y);ctx.fillStyle=k.accent;ctx.fillText('.',dx+tw,y);ctx.restore();return sz*1.1;
+/* ================= designs =================
+   Vijf designs in Punt Uit-stijl (zwart, goud, hexagonpatroon). Na het kiezen van een design
+   kan het team in de studio logo's kiezen, alles groter of kleiner maken en logo en tekst in de
+   foto verslepen. Keuzes staan in media.ed (geldt voor alle designs) en media.pos[design] (plekken). */
+const LOGOS={'pu-wit':'Punt Uit wit','pu-goud':'Punt Uit goud','pu-zwart':'Punt Uit zwart',burn:'BURN Challenge',bam:'BAM Programming','bam-icoon':'BAM !'};
+const TXTC={wit:['Wit','#ffffff'],goud:['Goud','#dcb75e'],zwart:['Zwart','#111111']};
+const GOLD='#c9a646',LOGOIMG={};
+const hasOwnLogo=()=>!!(LOCALBRAND.logo||kit().logoId);
+const logoKey=(ed,br)=>ed.logo??(br?'geen':hasOwnLogo()?'eigen':'pu-wit');
+const logoImg=key=>key==='eigen'?BR.logo:LOGOIMG[key]||null;
+const logoW=(img,s)=>{const r=img.width/img.height;return s*(r>1.6?1.75:r<.6?.45:1)}; // brede logo's (BURN, BAM) breder, het uitroepteken smaller
+const fw=f=>/Anton|Bebas/.test(f)?400:/Cormorant|Oswald/.test(f)?700:800;
+const hexA=(h,a)=>{const n=parseInt(String(h||'#000000').slice(1,7),16)||0;return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+async function logosReady(m){
+ const ed=m?.ed||{},ks=[logoKey(ed,m?.branded),ed.logo2].filter(k=>k&&LOGOS[k]&&!LOGOIMG[k]);
+ await Promise.all(ks.map(async k=>{LOGOIMG[k]=await loadImg('brand/'+k+'.webp')}));
 }
-// o: {design, headline, branded, fx, fy}
+async function fontsReady(m){const f=m?.ed?.font||kit().font;try{await Promise.all([document.fonts.load(`${fw(f)} 40px "${f}"`),document.fonts.load('700 40px "Archivo"')])}catch(e){}}
+function dflt(d,tall){ // standaardplekken als fractie van breedte en hoogte; 9:16 houdt rekening met de Instagram-knoppen
+ const B=tall?.76:.875,T=tall?.17:.1;
+ if(d==='puur')return {logo:[tall?.5:.85,B],logo2:tall?'pair':[.15,B],ls:.2,head:[.07,T],ha:'l',va:'t',hs:.07,headOn:false,pat:0};
+ if(d==='hormonen')return {logo:[.5,B],logo2:'pair',ls:.17,head:[.5,B-(tall?.09:.125)],ha:'c',va:'b',hs:.068,headOn:true,pat:.85,line:1};
+ if(d==='band')return {logo:[tall?.8:.86,0],logo2:[tall?.5:.85,T],ls:.15,head:[.06,tall?.7:.85],ha:'l',va:'m',hs:.052,headOn:true,pat:.45};
+ if(d==='kader')return {logo:[.5,tall?B:.86],logo2:'pair',ls:.16,head:[.5,T+.02],ha:'c',va:'t',hs:.058,headOn:true,pat:.85,line:1};
+ return {logo:[tall?.5:.84,B],logo2:tall?'pair':[.16,B],ls:.18,head:[.08,T],ha:'l',va:'t',hs:.085,headOn:true,pat:.3,boxed:1}; // statement
+}
+function txtFont(ctx,L){ctx.font=`${L.wt} ${Math.round(L.sz)}px "${L.f}", Archivo, sans-serif`;if('letterSpacing' in ctx)ctx.letterSpacing=L.sp?Math.round(L.sz*L.sp)+'px':'0px'}
+function layoutText(ctx,t,sz,f,maxW,max,wt,sp){
+ const L={sz,f,wt:wt||fw(f),sp:sp||0,lines:[]};ctx.save();txtFont(ctx,L);
+ for(const p of String(t).split('\n')){if(L.lines.length>=max)break;if(p.trim())L.lines.push(...wrap(ctx,p,maxW,max-L.lines.length))}
+ L.ws=L.lines.map(l=>ctx.measureText(l).width);ctx.restore();
+ L.w=L.ws.length?Math.max(...L.ws):0;L.h=L.lines.length*sz*1.13;return L.lines.length?L:null;
+}
+const rectOf=(L,x,y,a,va)=>({x:a==='l'?x:a==='r'?x-L.w:x-L.w/2,y:va==='t'?y:va==='b'?y-L.h:y-L.h/2,w:L.w,h:L.h});
+function drawText(ctx,L,x,y,a,va,col,shadow){
+ const r=rectOf(L,x,y,a,va),lh=L.sz*1.13;ctx.save();txtFont(ctx,L);ctx.fillStyle=col;ctx.textBaseline='middle';ctx.textAlign='left';
+ if(shadow){ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=L.sz*.35}
+ L.lines.forEach((l,i)=>ctx.fillText(l,a==='l'?r.x:a==='r'?r.x+L.w-L.ws[i]:r.x+(L.w-L.ws[i])/2,r.y+lh*(i+.5)));
+ ctx.restore();return {...r,ax:x,ay:y};
+}
+function placeLogo(ctx,key,img,cx,cy,w){
+ const h=w*img.height/img.width;
+ ctx.save();if(key!=='pu-zwart'){ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=Math.min(w,h)*.06}
+ ctx.drawImage(img,cx-w/2,cy-h/2,w,h);ctx.restore();
+ return {x:cx-w/2,y:cy-h/2,w,h,ax:cx,ay:cy};
+}
+const PATC=new Map();
+function patLayer(w,h,fade,anchor){ // het patroon passend gemaakt voor een vlak; gecachet omdat video elk frame tekent
+ const img=BR.pattern||BR.mol;if(!img)return null;
+ const cw=Math.max(1,Math.round(w)),ch=Math.max(1,Math.round(h)),key=[cw,ch,fade||'',anchor||'',BR.key].join('|');
+ if(PATC.has(key))return PATC.get(key);
+ const c=document.createElement('canvas');c.width=cw;c.height=ch;const p=c.getContext('2d');
+ if(BR.pattern){const s=Math.max(cw/img.width,ch/img.height);p.drawImage(img,(cw-img.width*s)/2,anchor==='t'?0:(ch-img.height*s)/2,img.width*s,img.height*s)}
+ else{p.fillStyle=p.createPattern(img,'repeat');p.fillRect(0,0,cw,ch)}
+ if(fade){p.globalCompositeOperation='destination-in';const g=p.createLinearGradient(0,0,0,ch);g.addColorStop(0,fade==='down'?'#000':'rgba(0,0,0,0)');g.addColorStop(1,fade==='down'?'rgba(0,0,0,0)':'#000');p.fillStyle=g;p.fillRect(0,0,cw,ch)}
+ if(PATC.size>40)PATC.clear();PATC.set(key,c);return c;
+}
+function patCover(ctx,x,y,w,h,alpha,fade,anchor){if(!(alpha>0))return;const c=patLayer(w,h,fade,anchor);if(!c)return;ctx.save();ctx.globalAlpha=Math.min(1,alpha);ctx.drawImage(c,x,y,w,h);ctx.restore()}
+// o: {design, headline, branded, fx, fy, ed, pos}; geeft de vakken van logo's en tekst terug (om te verslepen)
 function drawDesign(ctx,W,H,src,sw,sh,o){
- const k=kit(),u=W/1080,tall=H/W>1.6,safeT=tall?H*.1:u*48,safeB=tall?H*.2:u*48,br=!!o.branded,d=o.design;
+ const k=kit(),u=W/1080,tall=H/W>1.6,d=o.design,ed=o.ed||{},P=o.pos||{},br=!!o.branded,D=dflt(d,tall),box={};
+ const at=p=>Array.isArray(p)?[p[0]*W,p[1]*H]:null;
  ctx.clearRect(0,0,W,H);
  if(src)cover(ctx,src,sw,sh,W,H,o.fx??.5,o.fy??.5);else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9aa3ad');g.addColorStop(1,'#4a525c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
- const head=(o.headline||'').trim();
- const text=(t,sz,x,y,maxW,lines,align,shadow)=>{ctx.save();ctx.font=font(sz);ctx.fillStyle=k.light;ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';if(shadow){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=sz*.3}const ls=wrap(ctx,t,maxW,lines);ls.forEach((l,i)=>ctx.fillText(l,x,y+i*sz*1.12));ctx.restore();return ls.length*sz*1.12};
- if(d==='puur'){
-  if(!br)drawLogo(ctx,W-u*44,H-safeB-u*200,u*220,'r');
- }else if(d==='hormonen'){
-  const gh=H*(tall?.5:.46),gy=H-gh;
-  ctx.save();const g=ctx.createLinearGradient(0,gy,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,k.secondary+'cc');g.addColorStop(1,k.secondary);ctx.fillStyle=g;ctx.fillRect(0,gy,W,gh);ctx.restore();
-  fadePat(ctx,W,0,H*(br?.14:.24),true,br?.55:.95);
-  if(!br)fadePat(ctx,W,H-H*.2,H*.2,false,.9);
-  const lw=br?0:u*190,ly=H-safeB-lw+(tall?0:u*10);
-  if(!br)drawLogo(ctx,W/2,ly,lw,'c');
-  if(head){ctx.save();ctx.font=font(u*64);const n=wrap(ctx,head,W-u*160,2).length;ctx.restore();text(head,u*64,W/2,ly-u*40-(n-1)*u*72,W-u*160,2,'center',true)}
- }else if(d==='band'){
-  const bh=u*(head?220:150),y=H-safeB-bh+(tall?0:u*48);
-  ctx.save();ctx.beginPath();ctx.rect(0,y,W,bh);ctx.fillStyle=k.primary;ctx.fill();patFill(ctx,W,.55);ctx.restore();
-  ctx.save();ctx.fillStyle=k.accent;ctx.fillRect(0,y,W,u*6);ctx.restore();
-  const lw=br?0:u*(bh/u-40);
-  if(head){ctx.save();ctx.font=font(u*60);const ls=wrap(ctx,head,W-u*130-lw,2);ctx.restore();text(head,u*60,u*56,y+bh/2+u*22-(ls.length-1)*u*34,W-u*130-lw,2)}
-  if(!br)drawLogo(ctx,W-u*40,y+u*20,lw,'r');
- }else if(d==='kader'){
-  const t=u*(br?14:44);ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(t,t,W-2*t,H-2*t);ctx.fillStyle=k.primary;ctx.fill('evenodd');
-  if(!br){ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(t,t,W-2*t,H-2*t);ctx.clip('evenodd');ctx.beginPath();ctx.rect(0,0,W,H);patFill(ctx,W,.9)}ctx.restore();
-  ctx.save();ctx.strokeStyle=k.accent;ctx.lineWidth=u*3;ctx.strokeRect(t,t,W-2*t,H-2*t);ctx.restore();
-  if(!br){const lw=u*200;drawLogo(ctx,W/2,H-(tall?safeB:t)-lw+u*(tall?0:60),lw,'c')}
-  if(head)text(head,u*56,W/2,safeT+u*90,W-u*220,2,'center',true);
- }else{ // statement
-  if(head){const fs=u*(head.length>28?70:86);ctx.save();ctx.font=font(fs);const ls=wrap(ctx,head,u*760,3),lh=fs*1.1,pd=u*38,bw=Math.max(...ls.map(l=>ctx.measureText(l).width))+pd*2,bh=ls.length*lh+pd*2-fs*.1,x=u*48,y=safeT;
-   ctx.beginPath();ctx.rect(x,y,bw,bh);ctx.fillStyle=br?k.primary:k.secondary;ctx.globalAlpha=.95;ctx.fill();ctx.globalAlpha=1;
-   if(!br){ctx.save();ctx.beginPath();ctx.rect(x,y,bw,bh);ctx.clip();ctx.beginPath();ctx.rect(x+bw*.55,y,bw*.45,bh);patFill(ctx,W,.35);ctx.restore()}
-   ctx.fillStyle=k.light;ctx.textBaseline='top';ls.forEach((l,i)=>ctx.fillText(l,x+pd,y+pd+i*lh));
-   ctx.fillStyle=k.accent;ctx.fillRect(x,y+bh,Math.min(bw,u*220),u*10);ctx.restore()}
-  if(!br)drawLogo(ctx,W-u*44,H-safeB-u*190,u*190,'r');
+ const sec=k.secondary||'#12161e',pat=Math.min(1,ed.pat??D.pat*(br?.5:1));
+ const f=ed.font||k.font,hcK=TXTC[ed.headC]?ed.headC:'wit',hc=TXTC[hcK][1],light=hcK!=='zwart';
+ // logo's
+ const lk=logoKey(ed,br),li=lk!=='geen'?logoImg(lk):null;
+ const l2=ed.logo2&&ed.logo2!=='geen'?ed.logo2:'',li2=l2?logoImg(l2):null;
+ const lw1=li?logoW(li,ed.logoS??D.ls)*W:0,lw2=li2?logoW(li2,ed.logo2S??.15)*W:0,lh1=li?lw1*li.height/li.width:0;
+ let p1=at(D.logo),p2=null;
+ if(li2){
+  if(!li)p2=[...p1];
+  else if(D.logo2==='pair'){const g=u*44,tot=lw1+g+lw2;p1=[(W-tot)/2+lw1/2,p1[1]];p2=[p1[0]+lw1/2+g+lw2/2,p1[1]]}
+  else p2=at(D.logo2);
  }
+ // tekst
+ const head=(ed.headOn??D.headOn)?String(o.headline||'').trim():'',sub=String(ed.sub||'').trim().toUpperCase();
+ const hsz=(ed.headS??D.hs)*W,ssz=Math.max(u*26,hsz*.42);
+ const hp=at(P.head)||at(D.head);
+ const room=x=>Math.max(W*.28,D.ha==='c'?Math.min(2*Math.min(x,W-x),W*.88):D.ha==='l'?W-x-u*60:x-u*60);
+ let hmax=room(hp[0])-(D.boxed?hsz:0);
+ if(d==='band'&&li&&!P.logo&&!P.head)hmax=Math.min(hmax,Math.max(W*.28,p1[0]-lw1/2-hp[0]-u*40));
+ const HL=head?layoutText(ctx,head,hsz,f,hmax,4):null;
+ const sp0=at(P.sub),SL=sub?layoutText(ctx,sub,ssz,'Archivo',sp0?room(sp0[0]):d==='band'?hmax:room(hp[0]),2,700,.12):null;
+ const sg=D.boxed?hsz*.63+ssz*.8:D.line?u*46:ssz*.8;
+ let hy=hp[1];
+ if(HL&&SL&&!P.head&&!sp0)hy-=D.va==='b'?SL.h+sg:D.va==='m'?(SL.h+sg)/2:0;
+ const hr=HL&&rectOf(HL,hp[0],hy,D.ha,D.va);
+ const sp=SL?(sp0||(hr?[hp[0],hr.y+hr.h+sg]:[hp[0],rectOf(SL,hp[0],hp[1],D.ha,D.va).y])):null;
+ let band=null;
+ if(d==='band'){ // de band schuift mee met de tekst, het logo staat erin
+  const rs=[hr,SL&&!sp0&&rectOf(SL,sp[0],sp[1],D.ha,'t')].filter(Boolean);
+  const top=rs.length?Math.min(...rs.map(r=>r.y)):hp[1],bot=rs.length?Math.max(...rs.map(r=>r.y+r.h)):hp[1];
+  const bh=Math.max(u*170,bot-top+u*84,li&&!P.logo?lh1+u*56:0);
+  band={y:Math.max(0,Math.min(H-bh,(top+bot)/2-bh/2)),h:bh};
+  p1[1]=band.y+bh/2;if(p2&&!li)p2[1]=p1[1];
+ }
+ if(li&&P.logo)p1=at(P.logo);if(li2&&P.logo2)p2=at(P.logo2);
+ // achtergrondvlakken
+ const vig=(y0,y1,a,top)=>{const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(top?0:1,`rgba(0,0,0,${a})`);g.addColorStop(top?1:0,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,y0,W,y1-y0)};
+ if(d==='puur'){vig(H*.62,H,.32);if(HL&&light)vig(0,H*.36,.3,true);patCover(ctx,0,0,W,H,pat,null,'c')}
+ else if(d==='hormonen'){
+  const gy=H*(tall?.4:.36),g=ctx.createLinearGradient(0,gy,0,H);g.addColorStop(0,hexA(sec,0));g.addColorStop(.5,hexA(sec,.8));g.addColorStop(1,hexA(sec,.97));ctx.fillStyle=g;ctx.fillRect(0,gy,W,H-gy);
+  patCover(ctx,0,0,W,H*.36,pat,'down','t');patCover(ctx,0,H*.7,W,H*.3,pat*.35,'up','t');
+ }else if(d==='band'){
+  ctx.save();ctx.globalAlpha=.94;ctx.fillStyle=sec;ctx.fillRect(0,band.y,W,band.h);ctx.restore();
+  patCover(ctx,0,band.y,W,band.h,pat,null,'c');ctx.fillStyle=GOLD;ctx.fillRect(0,band.y,W,u*4);ctx.fillRect(0,band.y+band.h-u*2,W,u*2);
+ }else if(d==='kader'){
+  const t=u*34;vig(H*.6,H,.34);if(HL&&light)vig(0,H*.36,.3,true);
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(t,t,W-2*t,H-2*t);ctx.fillStyle=sec;ctx.fill('evenodd');ctx.clip('evenodd');patCover(ctx,0,0,W,H,pat,null,'c');ctx.restore();
+  ctx.save();ctx.strokeStyle=GOLD;ctx.lineWidth=u*3;ctx.strokeRect(t,t,W-2*t,H-2*t);ctx.globalAlpha=.5;ctx.lineWidth=u*1.5;ctx.strokeRect(t+u*12,t+u*12,W-2*t-u*24,H-2*t-u*24);ctx.restore();
+ }else vig(H*.6,H,.3);
+ // tekst
+ if(HL){
+  if(D.boxed){
+   const pd=hsz*.5,bx=hr.x-pd,by=hr.y-pd,bw=hr.w+2*pd,bh=hr.h+2*pd;
+   ctx.save();ctx.globalAlpha=.93;ctx.fillStyle=sec;ctx.fillRect(bx,by,bw,bh);ctx.restore();
+   patCover(ctx,bx+bw*.5,by,bw*.5,bh,pat,null,'t');
+   ctx.fillStyle=GOLD;ctx.fillRect(bx,by+bh,Math.min(bw,hsz*3.4),Math.max(2,hsz*.13));
+   box.head={...drawText(ctx,HL,hp[0],hy,D.ha,D.va,hc,false),x:bx,y:by,w:bw,h:bh};
+  }else box.head=drawText(ctx,HL,hp[0],hy,D.ha,D.va,hc,light);
+  if(D.line){const lw=u*110,cx=D.ha==='c'?hr.x+hr.w/2:hr.x+lw/2;ctx.fillStyle=GOLD;ctx.fillRect(cx-lw/2,hr.y+hr.h+u*21,lw,u*4)}
+ }
+ if(SL)box.sub=drawText(ctx,SL,sp[0],sp[1],D.ha,'t',hcK==='goud'?'#ffffff':light?'#e6c773':hc,light);
+ // logo's bovenop
+ if(li)box.logo=placeLogo(ctx,lk,li,p1[0],p1[1],lw1);
+ if(li2&&p2)box.logo2=placeLogo(ctx,l2,li2,p2[0],p2[1],lw2);
+ return box;
 }
+function editorHtml(m){
+ const ed=m.ed||{},[W,H]=FMTS[m.fmt]||FMTS['4:5'],D=dflt(DESIGNS[m.pick][0],H/W>1.6),k=kit(),l1=logoKey(ed,m.branded),l2=ed.logo2||'geen';
+ const own=hasOwnLogo()?[['eigen','Logo uit huisstijl',LOCALBRAND.logo||blobUrl(k.logoId)]]:[];
+ const chips=(name,cur)=>`<div class="lchips" role="group" aria-label="${name==='logo'?'Logo':'Tweede logo'}"><button type="button" data-lg="${name}" data-v="geen" aria-pressed="${cur==='geen'}">Geen</button>${[...Object.entries(LOGOS).map(([v,n])=>[v,n,'brand/mini-'+v+'.png']),...own].map(([v,n,s])=>`<button type="button" data-lg="${name}" data-v="${v}" class="lg-${v}" aria-pressed="${cur===v}" title="${esc(n)}" aria-label="${esc(n)}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>`;
+ const rng=(id,v,min,max,lab)=>`<label class="fl">${lab}<input type="range" id="${id}" min="${min}" max="${max}" value="${Math.round(v*100)}"></label>`;
+ return `<div class="edbox" id="edbox">
+  <div><b>Logo en tekst in de foto</b><p class="hint">Sleep het logo of de tekst in de grote foto naar de plek die je wilt.</p></div>
+  <div class="fl">Logo${chips('logo',l1)}</div>
+  ${l1!=='geen'?rng('e-logoS',ed.logoS??D.ls,5,60,'Grootte logo'):''}
+  <div class="fl">Tweede logo${chips('logo2',l2)}</div>
+  ${l2!=='geen'?rng('e-logo2S',ed.logo2S??.15,5,60,'Grootte tweede logo'):''}
+  <label class="chk"><input type="checkbox" id="e-headOn"${(ed.headOn??D.headOn)?' checked':''}> Tekst in de foto tonen</label>
+  <label class="fl">Tekst in de foto<textarea id="s-head" rows="2" maxlength="90">${esc(m.opts?.[m.pick]?.headline||'')}</textarea></label>
+  <div class="row">${rng('e-headS',ed.headS??D.hs,3,16,'Tekstgrootte')}
+   <div class="fl">Kleur<div class="cchips" role="group" aria-label="Tekstkleur">${Object.entries(TXTC).map(([v,[n,c]])=>`<button type="button" data-tc="${v}" aria-pressed="${(ed.headC||'wit')===v}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('')}</div></div>
+   <label class="fl">Lettertype<select id="e-font">${FONTS.map(x=>`<option${x===(ed.font||k.font)?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  </div>
+  <label class="fl">Tweede regel, bijvoorbeeld datum of plek<input id="e-sub" maxlength="60" value="${esc(ed.sub||'')}" placeholder="Zaterdag 10:00 · gratis proefles"></label>
+  ${rng('e-pat',Math.min(1,ed.pat??D.pat*(m.branded?.5:1)),0,100,'Goudpatroon')}
+  <div><button type="button" class="btn sm ghost" id="e-reset">Standaard herstellen</button></div>
+ </div>`;
+}
+function patchEd(p){const m=S.media[SM];if(m)patchM({ed:{...(m.ed||{}),...p}})}
+function refreshEd(sel){const b=$('#edbox'),m=S.media[SM];if(!b||!m)return;b.outerHTML=editorHtml(m);if(sel)$(sel)?.focus()}
 
 /* ================= media ================= */
 const LOC=new Map();   // id -> {file,url,thumb} only on this device
@@ -934,9 +1039,9 @@ Antwoord alleen met JSON in deze vorm:
 /* ---------- export ---------- */
 function pickMime(){if(typeof MediaRecorder==='undefined')return '';for(const t of ['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(t))return t;return ''}
 function outSize(m){const [w,h]=FMTS[m.fmt]||FMTS['4:5'];const s=m.kind==='image'&&m.q==='hoog'?4/3:1;return [Math.round(w*s),Math.round(h*s)]}
-function designOpts(m,i){const ix=i??m.pick;return {design:DESIGNS[ix][0],headline:m.opts?.[ix]?.headline||'',branded:m.branded,fx:m.fx??.5,fy:m.fy??.5}}
+function designOpts(m,i){const ix=i??m.pick,d=DESIGNS[ix][0];return {design:d,headline:m.opts?.[ix]?.headline||'',branded:m.branded,fx:m.fx??.5,fy:m.fy??.5,ed:m.ed||{},pos:m.pos?.[d]||{}}}
 async function renderOut(id,onProg){
- const m=S.media[id];await brandReady();const s=await loadEl(id);const [W,H]=outSize(m);
+ const m=S.media[id];await brandReady();await logosReady(m);await fontsReady(m);const s=await loadEl(id);const [W,H]=outSize(m);
  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');const o=designOpts(m);
  if(m.kind==='image'){drawDesign(ctx,W,H,s.el,s.w,s.h,o);return {blob:await toBlob(c,'image/jpeg',.92),ext:'jpg',type:'image/jpeg'}}
  const mime=pickMime();if(!mime)throw new Error('Deze browser kan geen video maken. Probeer Chrome of Safari.');
@@ -981,19 +1086,32 @@ async function openStudio(id){
  renderStudio();
 }
 function stopPv(){cancelAnimationFrame(pvLoop);pvLoop=0;if(pvVideo){pvVideo.pause()}pvVideo=null}
-$('#sdlg').addEventListener('close',()=>{stopPv();SM=null});
+$('#sdlg').addEventListener('close',()=>{stopPv();SM=null;DRAG=null;PVHOV=''});
+let PV={id:null,src:null,w:0,h:0},PVBOX={},PVHOV='',DRAG=null,PVRQ=0,PVALL=false;
 async function drawPreviews(){
  const id=SM,m=S.media[id];if(!m)return;
- await brandReady();
+ await brandReady();await logosReady(m);await fontsReady(m);
  let pc=null;try{pc=await poster(id)}catch(e){}
+ if(SM!==id)return;
  const [W,H]=FMTS[m.fmt]||FMTS['4:5'];
  const pv=$('#pv'),sc=540/W;pv.width=540;pv.height=Math.round(H*sc);
- stopPv();
+ stopPv();PV={id,src:pc,w:pc?.width||0,h:pc?.height||0};
  const ctx=pv.getContext('2d');
- if(m.kind==='video'&&pc){try{const s=await loadEl(id);if(SM!==id)return;pvVideo=s.el;s.el.loop=true;s.el.muted=true;s.el.play().catch(()=>{});const loop=()=>{drawDesign(ctx,pv.width,pv.height,s.el,s.w,s.h,designOpts(S.media[id]||m));pvLoop=requestAnimationFrame(loop)};loop()}catch(e){}}
- else drawDesign(ctx,pv.width,pv.height,pc,pc?.width,pc?.height,designOpts(m));
+ if(m.kind==='video'&&pc){try{const s=await loadEl(id);if(SM!==id)return;pvVideo=s.el;s.el.loop=true;s.el.muted=true;s.el.play().catch(()=>{});const loop=()=>{PVBOX=drawDesign(ctx,pv.width,pv.height,s.el,s.w,s.h,designOpts(S.media[id]||m))||{};pvMark(ctx);pvLoop=requestAnimationFrame(loop)};loop()}catch(e){}}
+ else{PVBOX=drawDesign(ctx,pv.width,pv.height,pc,pc?.width,pc?.height,designOpts(m))||{};pvMark(ctx)}
  $('#dopts').innerHTML=DESIGNS.map(([k,n],i)=>`<button type="button" data-design="${i}" aria-pressed="${i===m.pick}"><canvas width="216" height="${Math.round(216*H/W)}"></canvas><span>${i+1}. ${n}</span></button>`).join('');
  document.querySelectorAll('#dopts canvas').forEach((c,i)=>drawDesign(c.getContext('2d'),c.width,c.height,pc,pc?.width,pc?.height,designOpts(m,i)));
+}
+function pvMark(ctx){ // stippellijn rond wat je aanwijst of versleept; alleen in de voorbeeldweergave
+ if(SSTEP!==1)return;const b=PVBOX[DRAG?.k||PVHOV];if(!b)return;
+ ctx.save();ctx.setLineDash([6,4]);ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=3;ctx.strokeRect(b.x-4,b.y-4,b.w+8,b.h+8);ctx.restore();
+}
+function redrawPv(all){
+ PVALL=PVALL||!!all;if(PVRQ)return;
+ PVRQ=requestAnimationFrame(()=>{PVRQ=0;const a=PVALL;PVALL=false;const id=SM,m=S.media[id];if(!m||PV.id!==id)return;
+  if(!pvVideo){const pv=$('#pv'),ctx=pv.getContext('2d');PVBOX=drawDesign(ctx,pv.width,pv.height,PV.src,PV.w,PV.h,designOpts(m))||{};pvMark(ctx)}
+  document.querySelectorAll('#dopts canvas').forEach((c,i)=>{if(a||i===m.pick)drawDesign(c.getContext('2d'),c.width,c.height,PV.src,PV.w,PV.h,designOpts(m,i))});
+ });
 }
 let SSTEP=1;
 function composePost(m){
@@ -1027,7 +1145,7 @@ function renderStudio(){
   <label class="chk"><input type="checkbox" id="s-br"${m.branded?' checked':''}> Branding staat al in beeld, houd het subtiel</label>
   ${m.brandNote?`<p class="hint">AI: ${esc(m.brandNote)}</p>`:''}
   <label class="fl">Uitsnede verticaal<input type="range" id="s-fy" min="0" max="100" value="${Math.round((m.fy??.5)*100)}"></label>
-  <label class="fl">Tekst in beeld (design ${m.pick+1})<input id="s-head" value="${esc(m.opts?.[m.pick]?.headline||'')}" maxlength="60"></label>
+  ${editorHtml(m)}
  </div>
  <div class="sstep" style="display:grid;gap:14px"${hid(2)}>
   <div class="row">
@@ -1057,14 +1175,17 @@ function renderStudio(){
   </div>
  </div>
  <div class="bar" style="margin:0;border-top:1.5px solid var(--line);padding-top:12px">${SSTEP>1?'<button type="button" class="btn ghost" data-sstep="'+(SSTEP-1)+'">Terug</button>':''}${SSTEP<3?'<button type="button" class="btn pri" data-sstep="'+(SSTEP+1)+'" style="margin-left:auto">Volgende</button>':''}</div>`;
+ $('#pv').classList.toggle('edit',SSTEP===1);
  drawPreviews();
 }
 function patchM(p,redraw){const id=SM;if(!id||!S.media[id])return;S.media={...S.media,[id]:{...S.media[id],...p}};if(redraw)drawPreviews();}
 function saveM(){const id=SM;if(id&&S.media[id])put('media',id,S.media[id],true);renderTray()}
 $('#sr').addEventListener('input',e=>{
  const t=e.target,m=S.media[SM];if(!m)return;
- if(t.id==='s-fy'){patchM({fy:t.value/100},true)}
- if(t.id==='s-head'){const opts=m.opts.map((x,i)=>i===m.pick?{...x,headline:t.value}:x);patchM({opts},true)}
+ if(t.id==='s-fy'){patchM({fy:t.value/100});redrawPv(true)}
+ if(t.id==='s-head'){const opts=m.opts.map((x,i)=>i===m.pick?{...x,headline:t.value}:x);patchM({opts});redrawPv()}
+ if(['e-logoS','e-logo2S','e-headS','e-pat'].includes(t.id)){patchEd({[t.id.slice(2)]:t.value/100});redrawPv(true)}
+ if(t.id==='e-sub'){patchEd({sub:t.value});redrawPv(true)}
  if(t.id==='s-post'){patchM({post:t.value})}
 });
 $('#sr').addEventListener('change',e=>{
@@ -1078,13 +1199,36 @@ $('#sr').addEventListener('change',e=>{
  if(t.id==='s-igt'){const f=t.value==='story'||t.value==='reel'?'9:16':(m.fmt==='9:16'?'4:5':m.fmt);patchM({igType:t.value,fmt:f});saveM();drawPreviews();return}
  if(t.id==='s-collab'){patchM({collab:t.value.trim()});saveM();return}
  if(t.id==='s-auto'){patchM({auto:t.checked});saveM();return}
- if(t.id==='s-br'){patchM({branded:t.checked},true);saveM();return}
+ if(t.id==='s-br'){patchM({branded:t.checked});saveM();renderStudio();return}
+ if(t.id==='e-headOn'){patchEd({headOn:t.checked});saveM();redrawPv(true);return}
+ if(t.id==='e-font'){patchEd({font:t.value});saveM();fontsReady(S.media[SM]).then(()=>redrawPv(true));return}
+ if(['e-logoS','e-logo2S','e-headS','e-pat','e-sub'].includes(t.id)){saveM();return}
  if(t.name==='topt'){patchM({tpick:+t.value,post:undefined});saveM();renderStudio();return}
  if(['s-fy','s-head','s-post'].includes(t.id))saveM();
 });
+const pvPt=e=>{const c=$('#pv'),r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+const pvHit=(x,y)=>['logo2','logo','sub','head'].find(k=>{const b=PVBOX[k];return b&&x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8})||'';
+$('#pv').addEventListener('pointerdown',e=>{
+ const m=S.media[SM];if(!m||SSTEP!==1)return;const [x,y]=pvPt(e),k=pvHit(x,y);if(!k)return;
+ e.preventDefault();const b=PVBOX[k];DRAG={k,dx:x-b.ax,dy:y-b.ay,id:SM,moved:false};
+ try{$('#pv').setPointerCapture(e.pointerId)}catch(_){}$('#pv').style.cursor='grabbing';redrawPv();
+});
+$('#pv').addEventListener('pointermove',e=>{
+ const c=$('#pv');
+ if(!DRAG){if(SSTEP!==1||e.pointerType==='touch')return;const [x,y]=pvPt(e),k=pvHit(x,y);c.style.cursor=k?'grab':'';if(k!==PVHOV){PVHOV=k;redrawPv()}return}
+ const m=S.media[DRAG.id];if(!m||SM!==DRAG.id)return;const [x,y]=pvPt(e),d=DESIGNS[m.pick][0];
+ const p=[(x-DRAG.dx)/c.width,(y-DRAG.dy)/c.height].map(v=>Math.round(Math.min(1,Math.max(0,v))*1000)/1000);
+ const pos={...(m.pos||{})};pos[d]={...(pos[d]||{}),[DRAG.k]:p};DRAG.moved=true;patchM({pos});redrawPv();
+});
+const endDrag=()=>{if(!DRAG)return;const mv=DRAG.moved;DRAG=null;$('#pv').style.cursor='';redrawPv();if(mv)saveM()};
+$('#pv').addEventListener('pointerup',endDrag);$('#pv').addEventListener('pointercancel',endDrag);
+$('#pv').addEventListener('pointerleave',()=>{if(!DRAG&&PVHOV){PVHOV='';redrawPv()}});
 $('#dopts').addEventListener('click',e=>{const b=e.target.closest('[data-design]');if(!b)return;const i=+b.dataset.design;patchM({pick:i,tpick:i,post:undefined});saveM();renderStudio()});
 $('#sr').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;const id=SM,m=S.media[id];if(!m)return;
+ if(t.dataset.lg){const g=t.dataset.lg,v=t.dataset.v;patchEd({[g]:v});saveM();await logosReady(S.media[id]);refreshEd(`[data-lg="${g}"][data-v="${v}"]`);redrawPv(true);return}
+ if(t.dataset.tc){patchEd({headC:t.dataset.tc});saveM();refreshEd(`[data-tc="${t.dataset.tc}"]`);redrawPv(true);return}
+ if(t.id==='e-reset'){const pos={...(m.pos||{})};delete pos[DESIGNS[m.pick][0]];patchM({ed:{},pos});saveM();await logosReady(S.media[id]);await fontsReady(S.media[id]);refreshEd('#e-reset');redrawPv(true);return}
  if(t.dataset.sstep){SSTEP=+t.dataset.sstep;renderStudio();$('#sr').scrollTop=0;return}
  if(t.dataset.copy){copyTxt(t.dataset.copy,'Link gekopieerd');return}
  if(t.id==='sClose')$('#sdlg').close();
@@ -1174,7 +1318,7 @@ function renderKit(){
  kitPreview();
 }
 async function kitPreview(){
- await brandReady();
+ await brandReady();await logosReady({});await fontsReady({});
  $('#kitPv').innerHTML=DESIGNS.map(([k,n],i)=>`<div><canvas width="270" height="338"></canvas>${i+1}. ${n}</div>`).join('');
  const heads=['','Gemaakt voor gelukshormonen','Je eerste training is gratis','Samen sterker','Start deze week'];
  document.querySelectorAll('#kitPv canvas').forEach((c,i)=>drawDesign(c.getContext('2d'),c.width,c.height,null,0,0,{design:DESIGNS[i][0],headline:heads[i],branded:false}));
