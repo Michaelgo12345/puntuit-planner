@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#123a88">
+<link rel="apple-touch-icon" href="brand/logo-zwart.png">
+<title>Contentplanner</title>
+<meta name="claude:search" content="Contentplanner voor Gym Punt Uit: elke Instagram-post met een doel en een duidelijke call to action. Vandaag-scherm met wat er live moet, links in bio voor @gympuntuit en @crossfitpuntuit en cijfers invullen na 2 en 7 dagen. Sleep foto of video op een doel voor 5 designs in huisstijl met tekst; kies locatie, bestemming (proefles, WhatsApp MEDIA, mail, DM) en campagne en krijg een meetbare link. Met kalender, productiebord, campagnes en resultaten per doel, design en tijdstip. Lijkt op een social media planner, redactiekalender en campagnetracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@600;800&family=Poppins:wght@600;800&family=Anton&family=Bebas+Neue&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171b,#f1f0ec);--mute:light-dark(#5d6068,#a7a9b0);
+--line:light-dark(#e4e4e0,#2b2d33);--soft:light-dark(#f4f3ef,#1b1d22);--card:light-dark(#ffffff,#18191d);
+--band:#ff5a36;--bandInk:#1a0f0b;--acc:light-dark(#16171b,#f1f0ec);--accInk:light-dark(#fff,#16171b);
+--bad:light-dark(#c8231b,#ff7b6e);--ok:light-dark(#0f7a52,#5fd3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b59ff;outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0}
+img{max-width:100%}
+
+header{background:var(--band);color:var(--bandInk);padding-top:22px}
+.hrow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+.lede{margin:6px 0 0;max-width:62ch;font-size:17px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+header .btn.pri{background:var(--bandInk);color:var(--band);border-color:var(--bandInk)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-width:1.5px}
+.btn.ghost{border-color:var(--line)}
+.btn.danger{color:var(--bad)}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.mix{margin-top:20px;display:grid;gap:8px}
+.mixbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--bandInk) 16%,transparent)}
+.mixbar i{display:block;height:100%}
+.mixlbl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.mixlbl span{display:inline-flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none;display:inline-block}
+header .dot{box-shadow:0 0 0 1.5px var(--bandInk)}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{color:inherit;text-decoration:none;font-weight:700;padding:12px 16px 14px;border-radius:12px 12px 0 0;white-space:nowrap}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.note{font-size:14px;margin:8px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+main{padding-top:22px;padding-bottom:60px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-right:auto}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:999px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:20px;font-weight:700}
+select.f,input.f{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+label.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.over{outline:3px dashed var(--ink)!important;outline-offset:-3px}
+
+/* studio */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.tile{background:var(--g);color:#fff;border-radius:18px;min-height:132px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:0;text-align:left;position:relative}
+.tile h3{font-size:20px;font-weight:800}
+.tile span{font-size:13px;opacity:.95}
+.tile .cnt{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.25);border-radius:99px;padding:0 8px;font-weight:700;font-size:13px}
+.tile.ai{background:var(--acc);color:var(--accInk);grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center}
+.tile.ai h3{font-size:22px}
+.tile.over{outline:4px dashed #fff!important;outline-offset:-10px}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:10px}
+.mc{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);text-align:left;padding:0;display:flex;flex-direction:column}
+.mc .th{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden}
+.mc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .th .k{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px}
+.mc .in{padding:10px;display:grid;gap:4px;font-size:14px}
+.mc .in b{font-size:15px;line-height:1.25}
+.st{font-size:13px;font-weight:600;color:var(--mute)}
+.st.ok{color:var(--ok)}.st.warn{color:var(--bad)}
+h3.sub{font-size:22px;font-weight:800;margin:28px 0 4px}
+
+/* studio dialog */
+#sdlg{width:min(1180px,calc(100vw - 16px))}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;max-height:calc(100dvh - 16px)}
+@media(max-width:900px){.sg{grid-template-columns:minmax(0,1fr);overflow-y:auto}}
+.sl{background:#0e0f12;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;overflow-y:auto}
+#pv{max-width:100%;max-height:58dvh;border-radius:8px;background:#222;display:block}
+.dopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.dopts button{border:2px solid transparent;background:none;padding:0;border-radius:10px;overflow:hidden;color:#fff;font-size:12px;font-weight:700;display:grid;gap:4px}
+.dopts button[aria-pressed=true]{border-color:#fff}
+.dopts canvas{width:100%;display:block;background:#222}
+.dopts span{padding:0 4px 4px}
+.sr{padding:18px 20px;overflow-y:auto;display:grid;gap:16px;align-content:start}
+.sr h2{font-size:26px;font-weight:800}
+.prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--band)}
+.topts{display:grid;gap:6px}
+.topts label{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;cursor:pointer;font-size:14px}
+.topts label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.topts input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+.topts b{display:block;font-size:15px}
+
+/* brand */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.bkf{display:grid;gap:14px;align-content:start}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.sw input[type=color]{width:64px;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:2px;background:var(--card)}
+.up{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:16px;padding:12px}
+.up img{width:64px;height:64px;object-fit:contain;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:10px}
+.bkp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.bkp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bkp canvas{width:100%;border-radius:10px;display:block}
+.bkp div{font-size:13px;font-weight:600;display:grid;gap:4px}
+
+/* calendar */
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
+.mgrid .hd{font-size:13px;font-weight:700;color:var(--mute);padding:8px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.cell{min-height:118px;padding:6px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:4px;cursor:pointer;background:var(--card)}
+.cell:hover{background:var(--soft)}
+.cell.out{background:var(--soft);color:var(--mute)}
+.cell.now .dn{background:var(--band);color:var(--bandInk)}
+.dn{align-self:flex-start;font-weight:700;font-size:14px;border:0;background:none;border-radius:99px;min-width:30px;height:30px;padding:0 8px}
+.chip{display:flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:3px 7px;font-size:13px;text-align:left;background:color-mix(in srgb,var(--g) 18%,var(--card));color:var(--ink);width:100%;overflow:hidden}
+.chip b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.step{background:none;border:1.5px dashed color-mix(in srgb,var(--g) 70%,var(--card))}
+.chip.done{opacity:.55;text-decoration:line-through}
+[draggable=true]{cursor:grab}
+.more{font-size:13px;color:var(--mute);border:0;background:none;text-align:left;padding:0 4px}
+@media(max-width:640px){.cell{min-height:64px;padding:4px}.chip{padding:0;height:7px;border-radius:4px;background:var(--g)}.chip.step{height:5px;border:0;background:color-mix(in srgb,var(--g) 45%,transparent)}.chip>*{display:none}.dn{font-size:13px;min-width:26px;height:26px;padding:0 4px}}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wcol{background:var(--soft);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.wcol.now{box-shadow:inset 0 0 0 2px var(--band)}
+.wcol h3{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.add{border:1.5px dashed var(--line);background:none;border-radius:10px;min-height:40px;color:var(--mute);font-weight:600}
+.card{background:var(--card);border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);text-align:left;display:grid;gap:4px;width:100%}
+.card:hover{border-color:var(--g)}
+.card .t{font-weight:700;line-height:1.25}
+.card .m{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.card img.tm{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pill{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);font-weight:600}
+.pill.late{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:var(--c,#777);flex:none}
+.dlist{display:grid;gap:12px;max-width:820px}
+.dcard{border-radius:18px;border:1.5px solid var(--line);overflow:hidden;background:var(--card);text-align:left;padding:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+.dcard.hasm{grid-template-columns:120px minmax(0,1fr)}
+.dcard>img{width:120px;height:100%;object-fit:cover}
+.dcard .top{background:color-mix(in srgb,var(--g) 22%,var(--card));padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dcard .body{padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.dcard .why{font-size:17px;font-weight:600}
+.empty{padding:40px 20px;text-align:center;background:var(--soft);border-radius:20px;color:var(--mute)}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.empty .bar{justify-content:center;margin-top:16px}
+
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.goal{border-radius:20px;overflow:hidden;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column}
+.goal .gh{background:var(--g);color:#fff;padding:16px 16px 14px}
+.goal .gh h3{font-size:24px;font-weight:800}
+.goal .gh p{margin:6px 0 0;font-size:15px}
+.goal .gb{padding:14px 16px;display:grid;gap:10px;flex:1}
+.big{font-size:34px;font-weight:800;line-height:1}
+.big small{font-size:15px;font-weight:600;color:var(--mute)}
+.meter{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.goal dl{margin:0;display:grid;gap:6px;font-size:14px}
+.goal dt{font-weight:700}.goal dd{margin:0;color:var(--mute)}
+.goal .gf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 16px 16px}
+.goal .gf input{width:76px}
+
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.lane{background:var(--soft);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.lane h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;padding:4px 4px 2px}
+.mv{display:flex;gap:6px;justify-content:flex-end}
+.mv button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:800}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tm{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:10px;align-content:start}
+.tm .h{display:flex;gap:12px;align-items:center}
+.tm .h .av{width:44px;height:44px;font-size:16px}
+.tm ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.tm li{display:flex;gap:8px;align-items:center}
+.addm{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;background:var(--soft);padding:14px;border-radius:18px}
+.addm input{flex:1 1 180px}
+
+dialog{border:0;padding:0;border-radius:22px;width:min(760px,calc(100vw - 16px));max-height:calc(100dvh - 16px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,12,.6)}
+#frm{display:flex;flex-direction:column;max-height:calc(100dvh - 16px)}
+.dh{padding:18px 20px 14px;background:var(--g,var(--band));color:#fff}
+.dh h2{font-size:26px;font-weight:800}
+.sum{margin:8px 0 0;font-size:16px;font-weight:600}
+.db{padding:18px 20px;overflow-y:auto;display:grid;gap:18px}
+.df{padding:12px 20px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.df .sp{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:800;font-size:18px;margin-bottom:8px;padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.fl{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fl input,.fl select,.fl textarea{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px;font-weight:400}
+.fl textarea{min-height:76px;resize:vertical}
+.fl input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
+.gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px}
+.gpick label{position:relative;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.gpick label b{color:var(--ink);font-size:15px;display:flex;gap:8px;align-items:center}
+.gpick input{position:absolute;opacity:0;pointer-events:none}
+.gpick label:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,var(--card))}
+.gpick label:has(input:focus-visible){outline:3px solid #2b59ff}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.chs label{border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:15px;font-weight:600}
+.chs input{width:18px;height:18px;accent-color:var(--ink)}
+.chs label:has(input:checked){background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.step input[type=date],.step select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-size:16px}
+.step .done{width:24px;height:24px;accent-color:var(--ink)}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr) auto}.step input[type=date],.step select{grid-column:1/-1}}
+.mprev{display:flex;gap:12px;align-items:center}
+.mprev img{width:72px;height:90px;object-fit:cover;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--acc);color:var(--accInk);padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:10;max-width:calc(100vw - 24px)}
+.toast button{background:none;border:1.5px solid currentColor;border-radius:99px;min-height:36px;padding:0 12px;font-weight:700;color:inherit}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.chip,.card,.btn,.tile{transition:background .15s,border-color .15s,transform .15s}}
+/* v3 additions */
+.panel{background:var(--soft);border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start}
+.panel h3{font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tgrid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.tgrid2{grid-template-columns:minmax(0,1fr)}}
+.hello{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:16px}
+.hello h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-right:auto}
+.post{background:var(--card);border:1.5px solid var(--line);border-radius:18px;display:grid;grid-template-columns:110px minmax(0,1fr);overflow:hidden}
+.post.nom{grid-template-columns:minmax(0,1fr)}
+.post>img{width:110px;height:100%;min-height:140px;object-fit:cover}
+.post .pb{padding:12px 14px;display:grid;gap:6px}
+.post .t{font-weight:800;font-size:17px;line-height:1.2}
+.post .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.post .act a{text-decoration:none;color:inherit}
+.dline{font-size:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dline b{font-weight:700}
+.bio{background:var(--band);color:var(--bandInk);border-radius:20px;padding:16px;display:grid;gap:8px}
+.bio code{font-size:14px;background:rgba(255,255,255,.14);padding:8px 10px;border-radius:10px;display:block}
+.bio .btn{border-color:currentColor}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;align-items:center;font-size:14px;background:var(--card);border-radius:14px;padding:10px 12px;border:1.5px solid var(--line)}
+.res input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);width:100%}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tasks li{display:flex;gap:8px;align-items:center;font-size:15px;background:var(--card);border-radius:12px;padding:8px 10px}
+.tasks li button.more{flex:1;color:var(--ink);font-size:15px}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.stepper span{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.stepper span.on{background:var(--acc);color:var(--accInk)}
+.stepper span.ok{color:var(--ok)}
+.stepper button{border:0;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--mute);font-weight:700;min-height:36px}
+.stepper button.on{background:var(--acc);color:var(--accInk)}
+.sstep[hidden]{display:none!important}
+.linkbox{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;display:grid;gap:6px}
+.linkbox code{word-break:break-all;font-size:13px}
+.camps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.camp{border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);display:grid;gap:8px;text-align:left}
+.camp h3{font-size:21px;font-weight:800}
+.wk{display:grid;gap:8px}
+.wk .r{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.wk .r i{display:block;height:14px;border-radius:99px;background:var(--g,var(--band))}
+.wk .r span:last-child{text-align:right;font-weight:700}
+.wgrid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.drow{border:1.5px solid var(--line);border-radius:18px;padding:14px;background:var(--card);display:grid;gap:10px}
+.drow.off{opacity:.55}
+.drow h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cnt2{font-size:13px;color:var(--mute)}
+.warnline{color:var(--bad);font-size:13px;font-weight:600}
+.pill.auto{background:light-dark(#e3ecff,#1d2a4a);color:light-dark(#1d4ed8,#a9c2ff)}
+.pill.okp{background:light-dark(#dff5ea,#123326);color:var(--ok)}
+.pill.bad{background:light-dark(#fde4e1,#3a1714);color:var(--bad)}
+.autobox{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:var(--card)}
+.autobox a{color:inherit;font-weight:700}
+.igacc{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#loginDlg{width:min(460px,calc(100vw - 16px))}
+#loginFrm{padding:22px;display:grid;gap:14px}
+#loginFrm h2{margin:0}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="hrow">
+   <div>
+    <h1>Contentplanner</h1>
+    <p class="lede">Elke post met een doel. Sleep een foto of video op een doel, kies een design en een bestemming, en plan hem in. Vandaag zie je wat er live moet.</p>
+   </div>
+   <div class="hbtns"><button class="btn pri" id="upBtn" type="button">+ Foto of video</button><button class="btn" id="newBtn" type="button">+ Planning</button></div>
+  </div>
+  <div class="mix" aria-label="Doelmix deze maand">
+   <div class="mixlbl"><strong id="mixTitle">Doelmix</strong></div>
+   <div class="mixbar" id="mixBar"></div>
+   <div class="mixlbl" id="mixLbl"></div>
+  </div>
+  <p class="note"><span id="sync">Opslag laden…</span><button type="button" class="btn sm" id="clearSamples" hidden>Voorbeelden wissen</button></p>
+  <nav id="tabs">
+   <a href="#vandaag">Vandaag</a><a href="#maken">Maken</a><a href="#planning">Planning</a><a href="#resultaten">Resultaten</a><a href="#instellingen">Instellingen</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <section id="v-vandaag">
+  <div class="hello"><h2 id="helloT">Vandaag</h2><label class="fl" style="min-width:210px">Ik ben<select class="f" id="meSel"></select></label></div>
+  <div class="tgrid2">
+   <div style="display:grid;gap:14px">
+    <div class="panel"><h3>Vandaag plaatsen <span class="pill" id="liveN">0</span></h3><div id="todayPosts" style="display:grid;gap:10px"></div></div>
+    <div class="panel"><h3>Cijfers invullen <span class="pill" id="resN">0</span></h3><p class="hint">Na 2 en na 7 dagen vul je het meetpunt in. Zo zie je welk doel, design en tijdstip werkt.</p><div id="resList" style="display:grid;gap:8px"></div></div>
+    <div class="panel"><h3>Komende 7 dagen</h3><div id="weekList" style="display:grid;gap:8px"></div></div>
+   </div>
+   <div style="display:grid;gap:14px">
+    <div id="bioBox" style="display:grid;gap:14px"></div>
+    <div class="panel"><h3 id="myT">Mijn taken</h3><ul class="tasks" id="myTasks"></ul></div>
+    <div class="panel"><h3>Nog nodig deze maand</h3><div id="gaps" style="display:grid;gap:6px"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-maken" hidden>
+  <div class="bar"><h2>Maken</h2><span class="hint" id="studioNote">Sleep bestanden op een doel, of tik op een doel om te kiezen.</span></div>
+  <div class="stepper" style="margin-bottom:14px"><span class="on">1. Sleep op een doel</span><span>2. Kies design</span><span>3. Tekst en call to action</span><span>4. Inplannen</span></div>
+  <div class="tiles" id="tiles"></div>
+  <h3 class="sub">Te plannen</h3>
+  <p class="hint">Klik op een bestand om een design en tekst te kiezen en de post in te plannen.</p>
+  <div class="tray" id="trayTodo"></div>
+  <h3 class="sub">Ingepland</h3>
+  <div class="tray" id="trayDone"></div>
+ </section>
+
+ <section id="v-planning" hidden>
+  <div class="bar">
+   <h2 id="calTitle">Planning</h2>
+   <button class="icon" id="prev" type="button" aria-label="Vorige">‹</button>
+   <button class="btn sm ghost" id="todayBtn" type="button">Vandaag</button>
+   <button class="icon" id="next" type="button" aria-label="Volgende">›</button>
+   <div class="seg" id="calSeg" role="group" aria-label="Weergave"><button type="button" data-v="maand">Maand</button><button type="button" data-v="week">Week</button><button type="button" data-v="dag">Dag</button><button type="button" data-v="bord">Productie</button></div>
+  </div>
+  <div class="bar">
+   <select class="f" id="fGoal" aria-label="Filter op doel"></select>
+   <select class="f" id="fLoc" aria-label="Filter op locatie"></select>
+   <select class="f" id="fWho" aria-label="Filter op teamlid"></select>
+   <input class="f" id="fQ" type="search" placeholder="Zoeken" aria-label="Zoeken op titel">
+   <label class="chk"><input type="checkbox" id="fSteps" checked> Productiestappen tonen</label>
+   <button class="btn sm ghost" id="copyBtn" type="button">Kopieer als tekst</button>
+  </div>
+  <p class="hint" style="margin:-6px 0 12px">Sleep een post naar een andere dag om hem te verzetten, of sleep een foto of video van je computer direct op een dag.</p>
+  <div id="cal"></div>
+  <div class="board" id="board" hidden></div>
+ </section>
+
+ <section id="v-resultaten" hidden>
+  <div class="bar"><h2 id="goalTitle">Resultaten</h2></div>
+  <div class="bar" style="margin:0 0 6px"><h3 class="sub" style="margin:0;margin-right:auto">Campagnes</h3><button type="button" class="btn sm" id="newCamp">+ Campagne</button></div>
+  <p class="hint" style="margin-bottom:12px;max-width:72ch">Een campagne bundelt posts rond één actie, met één bestemming en één target. Bijvoorbeeld: januari proefles-actie, 50 aanvragen.</p>
+  <div class="camps" id="camps"></div>
+  <h3 class="sub">Wat werkt</h3>
+  <p class="hint" style="margin-bottom:12px">Gemiddeld resultaat ten opzichte van het target, op basis van posts waarvan de cijfers zijn ingevuld.</p>
+  <div class="wgrid3" id="works"></div>
+  <h3 class="sub">Doelen &amp; targets</h3>
+  <p class="hint" style="margin:0 0 12px;max-width:70ch">Acht hoofddoelen. Zet per doel hoeveel posts je per maand wilt; de teller loopt mee met wat er gepland staat.</p>
+  <div class="ggrid" id="goals"></div>
+ </section>
+
+ <section id="v-instellingen" hidden>
+  <div class="bar"><h2>Instellingen</h2><div class="seg" id="setSeg" role="group" aria-label="Onderdeel"><button type="button" data-set="ig">Instagram</button><button type="button" data-set="dest">Bestemmingen</button><button type="button" data-set="team">Team</button><button type="button" data-set="merk">Merk</button></div></div>
+  <div id="set-ig" hidden><div id="igPanel"></div></div>
+  <div id="set-dest">
+   <p class="hint" style="margin-bottom:14px;max-width:76ch">Waar een call to action naartoe gaat. Kies je bij een post een bestemming, dan zet de tool de juiste zin in de tekst, maakt een meetbare link en weet iedereen wie de reacties opvolgt. Klikken op meetbare links zie je in Squarespace bij Analytics, onder Verkeer per campagne.</p>
+   <div class="wgrid3" id="dests"></div>
+   <div class="bar" style="margin-top:14px"><button type="button" class="btn" id="addDest">+ Bestemming toevoegen</button></div>
+  </div>
+  <div id="set-team" hidden>
+   <form class="addm" id="addMember">
+    <input class="f" id="mName" placeholder="Naam" aria-label="Naam" required>
+    <input class="f" id="mRole" placeholder="Rol, bijv. video, social, trainer" aria-label="Rol">
+    <button class="btn pri" type="submit">Teamlid toevoegen</button>
+   </form>
+   <div class="tgrid" id="team"></div>
+  </div>
+  <div id="set-merk" hidden>
+  <div class="bk">
+   <form class="bkf" id="kitForm">
+    <label class="fl">Merknaam<input id="k-name"></label>
+    <div class="sw">
+     <label>Hoofdkleur<input type="color" id="k-primary"></label>
+     <label>Donker<input type="color" id="k-secondary"></label>
+     <label>Accent<input type="color" id="k-accent"></label>
+     <label>Licht<input type="color" id="k-light"></label>
+    </div>
+    <label class="fl">Lettertype in designs<select id="k-font"></select></label>
+    <div class="up"><img id="k-logoPv" alt="Logo"><div style="flex:1"><strong>Logo</strong><p class="hint">Het witte Punt Uit-logo staat er al in. Upload alleen als je een andere versie wilt gebruiken.</p></div><label class="btn sm ghost">Logo kiezen<input type="file" id="k-logo" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden></label></div>
+    <div class="up"><img id="k-patPv" alt="Patroon"><div style="flex:1"><strong>Patroon</strong><p class="hint">Het gelukshormonen-patroon staat er al in. Upload alleen een ander patroon als je wilt wisselen (PNG met transparante achtergrond).</p></div><label class="btn sm ghost">Patroon kiezen<input type="file" id="k-pat" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden></label></div>
+    <label class="fl">Kleur van het standaardpatroon<select id="k-patColor"><option value="goud">Goud</option><option value="wit">Wit</option></select></label>
+    <label class="fl">Vaste hashtags<input id="k-tags" placeholder="#puntuit #sportschool"></label>
+    <label class="fl">Plaats (voor lokale hashtags)<input id="k-place" placeholder="bijv. Utrecht"></label>
+    <div class="bar" style="margin:0"><button class="btn pri" type="submit">Huisstijl opslaan</button><button class="btn ghost" type="button" id="kitReset">Standaard logo en patroon</button></div>
+   </form>
+   <div><h3 style="font-size:20px;margin-bottom:10px">Zo zien de 5 designs eruit</h3><div class="bkp" id="kitPv"></div><p class="hint" style="margin-top:10px">Voorbeeld op een lege achtergrond. Op echte foto's past de tool de branding aan: zit er al een logo of merkkleding in beeld, dan blijft het subtiel.</p></div>
+  </div>
+   </div>
+ </section>
+</div></main>
+
+<input type="file" id="fileIn" accept="image/*,video/*" multiple hidden>
+<dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
+<dialog id="cdlg"><form id="cfrm" method="dialog"></form></dialog>
+<dialog id="sdlg"><div class="sg">
+ <div class="sl"><canvas id="pv" width="540" height="675"></canvas><div class="dopts" id="dopts"></div></div>
+ <div class="sr" id="sr"></div>
+</div></dialog>
+<div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastBtn">Ongedaan maken</button></div>
+<dialog id="loginDlg"><form id="loginFrm" method="dialog"></form></dialog>
+
+<script>
+/* ================= online planner (eigen server) =================
+   Buiten Claude bewaart de planner alles op de server van Gym Punt Uit, zodat het hele team
+   (telefoon en laptop) dezelfde planning ziet, en plaatst de plaatsdienst posts automatisch op Instagram.
+   Binnen Claude verandert er niets. */
+(function(){
+ if(window.claude&&window.claude.use)return;
+ const BASE='https://fnhjyjbluekcjuijllja.supabase.co';
+ const API=BASE+'/functions/v1/planner',BLOB=BASE+'/storage/v1/object/public/planner/',LSK='pu-sessie';
+ let sessie='';try{sessie=localStorage.getItem(LSK)||''}catch(e){}
+ const PU=window.PU={posts:[],accounts:null,laatste:null,koppellink:BASE+'/functions/v1/ig-koppelen',blob:id=>BLOB+encodeURIComponent(id)};
+ const syncTxt=t=>{const el=document.getElementById('sync');if(el)el.textContent=t};
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function setSessie(s){sessie=s;try{s?localStorage.setItem(LSK,s):localStorage.removeItem(LSK)}catch(e){}}
+ async function call(path,o={}){
+  let r;
+  try{r=await fetch(API+path,{method:o.method||'GET',headers:{'content-type':'application/json','x-planner-sessie':sessie},body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'})}
+  catch(e){const x=new Error('Geen verbinding met de server. Controleer je internet.');x.code='offline';throw x}
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&!o.open){setSessie('');login()}
+  if(!r.ok){const x=new Error(j.error||('Serverfout '+r.status));x.code=j.code||'error';x.status=r.status;throw x}
+  return j;
+ }
+
+ /* ---------- inloggen met de teamcode ---------- */
+ let loginP=null,loginDone=null;
+ function login(){
+  if(loginP)return loginP;
+  loginP=new Promise(res=>{loginDone=res});
+  (async()=>{
+   let ingesteld=true;try{ingesteld=(await call('/status',{open:true})).ingesteld}catch(e){}
+   draw(ingesteld);
+  })();
+  return loginP;
+ }
+ function draw(ingesteld,msg){
+  const d=document.getElementById('loginDlg'),f=document.getElementById('loginFrm');
+  let naam='';try{naam=localStorage.getItem('pu-naam')||''}catch(e){}
+  f.innerHTML=`<h2>${ingesteld?'Inloggen':'Kies een teamcode'}</h2>
+   <p class="hint">${ingesteld?'Vul de teamcode van Gym Punt Uit in. Daarna blijf je ingelogd op dit apparaat.':'Met deze code logt het hele team in, op telefoon en laptop. Kies minimaal 8 tekens en deel hem alleen met je team.'}</p>
+   <label class="fl">Teamcode<input id="lg-code" type="password" autocomplete="${ingesteld?'current-password':'new-password'}" minlength="8" required></label>
+   ${ingesteld?'':'<label class="fl">Herhaal de teamcode<input id="lg-code2" type="password" autocomplete="new-password" minlength="8" required></label>'}
+   <label class="fl">Jouw naam<input id="lg-naam" autocomplete="name" value="${escH(naam)}" placeholder="bijv. Sanne"></label>
+   <p class="st warn" id="lg-err"${msg?'':' hidden'}>${escH(msg||'')}</p>
+   <div class="bar" style="margin:0"><button class="btn pri" type="submit">${ingesteld?'Inloggen':'Teamcode instellen'}</button></div>`;
+  f.onsubmit=async e=>{
+   e.preventDefault();
+   const code=f.querySelector('#lg-code').value,c2=f.querySelector('#lg-code2'),nm=f.querySelector('#lg-naam').value.trim(),err=f.querySelector('#lg-err'),btn=f.querySelector('button[type=submit]');
+   err.hidden=true;
+   if(c2&&c2.value!==code){err.textContent='De twee teamcodes zijn niet hetzelfde.';err.hidden=false;return}
+   btn.disabled=true;
+   try{
+    const j=await call(ingesteld?'/inloggen':'/teamcode',{method:'POST',body:{code,naam:nm},open:true});
+    setSessie(j.sessie);try{localStorage.setItem('pu-naam',nm)}catch(x){}
+    d.close();const r=loginDone;loginP=null;loginDone=null;r&&r();
+   }catch(x){
+    if(x.code==='al_ingesteld'){draw(true,'Er is net een teamcode ingesteld. Log in met die teamcode.');return}
+    if(x.code==='niet_ingesteld'){draw(false);return}
+    err.textContent=x.message||'Inloggen lukte niet.';err.hidden=false;btn.disabled=false;
+   }
+  };
+  if(!d.dataset.init){d.dataset.init='1';d.addEventListener('cancel',e=>e.preventDefault())}
+  syncTxt(ingesteld?'Log in met de teamcode om de planning te zien.':'Kies eerst een teamcode voor het team.');
+  if(!d.open)d.showModal();
+  setTimeout(()=>f.querySelector('#lg-code')?.focus(),60);
+ }
+
+ /* ---------- gedeelde opslag ---------- */
+ const store={},subs=[],pending=new Map(),lastW=new Map();let versie=0,loaded=false,busy=null,timer=0,wseq=0;
+ const colSnap=c=>({docs:Object.entries(store[c]||{}).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
+ const docSnap=(c,id)=>{const v=(store[c]||{})[id];return {exists:v!=null,data:()=>v,metadata:{fromCache:false}}};
+ function emit(cols){for(const s of subs)if(cols.has(s.col)){try{s.cb(s.id?docSnap(s.col,s.id):colSnap(s.col))}catch(e){console.error(e)}}}
+ async function pull(full){
+  const s0=wseq,j=await call('/docs?na='+(full?0:Math.max(0,versie-20)));
+  const ch=new Set();
+  if(full)for(const c of Object.keys(store))for(const id of Object.keys(store[c]))if(!pending.has(c+'/'+id))delete store[c][id];
+  for(const d of j.docs||[]){
+   const k=d.col+'/'+d.id;
+   if(pending.has(k)||(lastW.get(k)||0)>s0)continue;
+   const m=store[d.col]||(store[d.col]={});
+   if(d.data==null){if(d.id in m){delete m[d.id];ch.add(d.col)}}
+   else if(!same(m[d.id],d.data)){m[d.id]=d.data;ch.add(d.col)}
+  }
+  versie=Math.max(versie,Number(j.versie)||0);
+  if(full){loaded=true;['items','team','goals','media','dest','camps','brand'].forEach(c=>ch.add(c))}
+  if(ch.size)emit(ch);
+  const ps=j.posts||[];if(!same(ps,PU.posts)){PU.posts=ps;dispatchEvent(new Event('pu-posts'))}
+  if(j.meer)return pull(false);
+ }
+ function refresh(full){
+  if(busy)return busy;
+  busy=(async()=>{for(let i=0;i<3;i++){try{await pull(full||!loaded);return}catch(e){if(e.status===401){await login();continue}throw e}}})().finally(()=>{busy=null});
+  return busy;
+ }
+ function start(){
+  if(timer)return;
+  timer=setInterval(()=>{if(document.visibilityState==='visible')refresh().catch(()=>{})},30000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh().catch(()=>{})});
+  addEventListener('focus',()=>refresh().catch(()=>{}));
+  refresh(true).catch(e=>{syncTxt('De gedeelde planner kon niet laden: '+e.message);for(const s of subs)s.err&&s.err(e)});
+ }
+ async function write(col,id,data){
+  const k=col+'/'+id,m=store[col]||(store[col]={});
+  if(data==null)delete m[id];else m[id]=data;
+  pending.set(k,(pending.get(k)||0)+1);lastW.set(k,++wseq);
+  try{
+   for(let i=0;;i++){
+    try{
+     const j=await call('/docs',{method:'POST',body:{col,id,data:data??null}});
+     if(col==='items'&&j.plaatsing){
+      PU.laatste={id,...j.plaatsing};
+      PU.posts=PU.posts.filter(p=>p.item_id!==id).concat((j.plaatsing.posts||[]).map(p=>({...p,item_id:id})));
+      dispatchEvent(new Event('pu-posts'));
+     }
+     return;
+    }catch(e){if(e.status===401&&i===0){await login();continue}throw e}
+   }
+  }catch(e){const x=new Error(e.message);x.code=e.status===413?'quota_exceeded':'save_failed';throw x}
+  finally{const n=(pending.get(k)||1)-1;n>0?pending.set(k,n):pending.delete(k)}
+ }
+ const db={
+  collection:col=>({onSnapshot(cb,err){subs.push({col,cb,err});if(loaded)cb(colSnap(col));start();return()=>{}}}),
+  doc:key=>{const [col,id]=String(key).split('/');return {
+   onSnapshot(cb,err){subs.push({col,id,cb,err});if(loaded)cb(docSnap(col,id));start();return()=>{}},
+   set:data=>write(col,id,data),
+   delete:()=>write(col,id,null)}}
+ };
+
+ /* ---------- bestanden ---------- */
+ const assets={async upload(blob,o={}){
+  const type=String(o.type||blob.type||'').split(';')[0];
+  let j;
+  try{j=await call('/upload',{method:'POST',body:{type,size:blob.size}})}
+  catch(e){const x=new Error(e.message);x.code=['too_large','unsupported_type'].includes(e.code)?e.code:'upload_failed';throw x}
+  let r=null;try{r=await fetch(j.uploadUrl,{method:'PUT',headers:{'content-type':type,'cache-control':'max-age=31536000','x-upsert':'false'},body:blob})}catch(e){}
+  if(!r||!r.ok){const x=new Error('Uploaden mislukt. Controleer je verbinding en probeer opnieuw.');x.code=r&&r.status===413?'too_large':'upload_failed';throw x}
+  return {id:j.id,url:j.url};
+ }};
+
+ PU.loadAccounts=async()=>{try{const j=await call('/accounts');PU.accounts=j.accounts||[];if(j.koppellink)PU.koppellink=j.koppellink}catch(e){PU.accounts=null}return PU.accounts};
+ PU.changeCode=(oud,nieuw)=>call('/teamcode-wijzigen',{method:'POST',body:{oud,nieuw}});
+ PU.logout=async()=>{try{await call('/uitloggen',{method:'POST',open:true})}catch(e){}setSessie('');location.reload()};
+ PU.refresh=()=>refresh();
+ window.claude={use:async name=>{
+  if(name==='db'||name==='assets'){if(!sessie)await login();return name==='db'?db:assets}
+  return null; // AI-teksten en downloads via Claude zijn hier niet beschikbaar
+ }};
+})();
+</script>
+<script>
+{
+/* ================= data ================= */
+const GOALS=[
+ {id:'cta',name:'Call to action',c:'#e5432d',why:'Directe actie: proefles, aanmelding, DM of inschrijving.',kpis:['Proefles-aanvragen','Aanmeldingen','Linkklikken',"DM's"],formats:['Call to action video','Aanbod-video','Proefles-uitnodiging','Testimonial met CTA'],target:4,tags:['#proefles','#beginnen','#trainen']},
+ {id:'brand',name:'Branding',c:'#2b59ff',why:'Herkenbaar merk en sfeer: wie zijn we en waarom bij ons.',kpis:['Bereik','Weergaven','Nieuwe volgers','Gem. kijkduur'],formats:['Branding video','Sfeerimpressie','Aftermovie','Merkverhaal'],target:4,tags:['#gelukshormonen','#sportschool','#fitness']},
+ {id:'leden',name:'Ledenervaring',c:'#d98a00',why:'Leden in de spotlight: trots, binding en minder opzeggingen.',kpis:['Leden getagd','Shares door leden','Reacties','Reposts'],formats:['Lid in de spotlight','Dag uit het leven','Mijlpaal of PR','Ledenvraag beantwoord'],target:4,tags:['#ledenspotlight','#trots','#community']},
+ {id:'comm',name:'Community',c:'#11946f',why:'Gesprek en interactie: de groep voelen, ook online.',kpis:['Reacties','Saves','Pollreacties','Story-replies'],formats:['Poll of vraag','Challenge','Groepsles in beeld','Trend of meme'],target:3,tags:['#samensterker','#groepsles','#challenge']},
+ {id:'kennis',name:'Kennis & expertise',c:'#7a4ddb',why:'Trainers als autoriteit: tips die mensen bewaren en delen.',kpis:['Saves','Shares','Gem. kijkduur','Nieuwe volgers'],formats:['Oefening uitgelegd','Mythe of feit','Voedingstip','Tip van de trainer'],target:3,tags:['#trainingstip','#techniek','#krachttraining']},
+ {id:'proof',name:'Resultaten & bewijs',c:'#d6337a',why:'Social proof: transformaties, reviews en succesverhalen.',kpis:["DM's",'Reviews','Proefles-aanvragen','Shares'],formats:['Transformatie','Review of testimonial','Voor en na','Succesverhaal'],target:2,tags:['#resultaat','#transformatie','#succesverhaal']},
+ {id:'event',name:'Acties & events',c:'#0c93b5',why:'Deelname aan events, challenges en tijdelijke acties.',kpis:['Inschrijvingen','Linkklikken','Opkomst','Shares'],formats:['Event-aankondiging','Countdown','Recap','Actie-reminder'],target:2,tags:['#event','#actie','#doemee']},
+ {id:'team',name:'Team & werving',c:'#8a5a3b',why:'De gezichten achter de club en nieuwe collega\'s aantrekken.',kpis:['Sollicitaties','Bereik','Reacties'],formats:['Behind the scenes','Maak kennis met de trainer','Vacaturevideo','Teamuitje'],target:1,tags:['#team','#vacature','#personaltrainer']}];
+// 5 ready-made texts per goal, used when Claude is unavailable. [headline, caption, call to action]
+const LIB={
+ cta:[['Je eerste training is gratis','Altijd al willen beginnen, maar nooit de stap gezet? Je eerste training bij {merk} is gratis. Geen verplichtingen, wel een trainer die je op weg helpt.','Plan je proefles via de link in bio.'],['Start deze week','Niet volgende maand, niet na de feestdagen: deze week. Wij maken een plan dat bij jou past.','Stuur ons een DM met MEDIA.'],['Er is nog plek','Onze groepslessen lopen vol. Wil je erbij? Er zijn nog een paar plekken deze maand.','Reserveer via de link in bio.'],['Train mee met een vriend','Samen is het leuker en hou je het langer vol. Neem een vriend mee voor een gratis duotraining.','Tag wie je meeneemt.'],['Klaar voor jouw doel?','Afvallen, sterker worden of gewoon lekker in je vel zitten: vertel ons je doel, wij maken het plan.','Vraag een gratis intake aan.']],
+ brand:[['Dit is {merk}','Geen anonieme sportschool, maar een plek waar je naam bekend is en je energie terugkrijgt.',''],['Gemaakt voor gelukshormonen','Elke training een dosis endorfine, dopamine en serotonine. Daar doen we het voor.',''],['Hier ben je welkom','Of je nu voor het eerst binnenloopt of al jaren komt: hier train je zonder oordeel.','Kom gerust eens kijken.'],['Een dag bij ons','Muziek aan, koffie klaar, gaan. Zo ziet een gewone dag bij {merk} eruit.',''],['Energie die blijft','Je komt binnen met een volle kop en gaat naar buiten met een glimlach. Elke keer weer.','']],
+ leden:[['Lid in de spotlight','Deze week zetten we [naam] in de spotlight. Wat een inzet de afgelopen maanden. Trots op je!','Laat een compliment achter in de reacties.'],['Mijlpaal bereikt','Een nieuw PR, een honderdste training of gewoon volhouden: elke mijlpaal telt hier.','Welke mijlpaal komt bij jou eraan?'],['Waarom ik hier train','We vroegen onze leden waarom ze blijven komen. Het antwoord was steeds hetzelfde: de mensen.',''],['Jullie vroegen, wij deden het','Op veler verzoek hebben we iets veranderd. Bedankt voor jullie feedback, zo maken we {merk} samen beter.','Nog een idee? Laat het weten.'],['Dankjewel','Zonder onze leden geen {merk}. Bedankt voor elke training, elke glimlach en elke high five.','']],
+ comm:[['Wat kies jij?','Benen of armen? Ochtend of avond? We zijn benieuwd.','Stem in de reacties.'],['Challenge van de week','Doe mee met de challenge van deze week en laat zien hoe het ging.','Tag ons in je video.'],['Samen sterker','Niets motiveert meer dan een groep die samen doorzet. Wie zien we bij de volgende les?',''],['Herkenbaar?','Die ene oefening waar je stiekem tegenop ziet. Iedereen heeft er een.','Tag iemand die dit herkent.'],['Jouw vraag, ons antwoord','Heb je een vraag over training of voeding? De beste vragen beantwoorden we in een video.','Stel je vraag in de reacties.']],
+ kennis:[['Zo doe je het goed','Een veelgemaakte fout bij deze oefening, en hoe je hem oplost.','Bewaar deze post voor je volgende training.'],['Mythe of feit?','"Je moet elke dag trainen om resultaat te zien." Mythe. Herstel is net zo belangrijk als trainen.','Deel dit met een trainingsmaatje.'],['Tip van de trainer','Kleine aanpassing, groot verschil. Onze trainer laat zien waar je op moet letten.','Bewaar voor later.'],['3 tips voor meer energie','Slaap, genoeg eiwit en bewegen buiten de sportschool. Zo haal je meer uit je trainingen.','Welke tip pak jij op?'],['Wist je dit?','Krachttraining helpt niet alleen je spieren, maar ook je botten, je slaap en je humeur.','']],
+ proof:[['Wat een verschil','[naam] begon een tijd geleden bij ons. Kijk waar we nu staan. Hard gewerkt en dubbel verdiend.','Ook beginnen? Stuur ons een DM.'],['Dit zeggen onze leden','Geen woorden van ons, maar van onze leden.','Lees meer reviews via de link in bio.'],['Van twijfel naar trots','Eerst twijfelen of het wel iets voor je is, nu niet meer weg te denken.',''],['Het begint met één training','Elk succesverhaal hier begon met een eerste training. De jouwe ook?','Plan je proefles.'],['Sterker dan ooit','Niet alleen fysiek sterker, maar ook mentaal. Daar zijn we het meest trots op.','']],
+ event:[['Save the date','Zet het in je agenda. Iedereen is welkom, ook als je nog geen lid bent.','Meld je aan via de link in bio.'],['Nog 3 dagen','Over drie dagen is het zover. Ben jij erbij?','Schrijf je nu in.'],['Dat was genieten','Wat een energie! Bedankt aan iedereen die erbij was.','Tag jezelf als je er was.'],['Doe mee','Een nieuwe challenge, voor elk niveau. Samen beginnen, samen volhouden.','Meld je aan aan de balie of via de link in bio.'],['Laatste kans','De actie loopt bijna af. Wacht niet te lang.','Pak je plek via de link in bio.']],
+ team:[['Maak kennis met [naam]','Dit is [naam], een van onze trainers. Spreek gerust aan voor tips.','Zeg hoi in de reacties.'],['Achter de schermen','Wat je niet ziet als je komt trainen: zo zorgen we dat alles klaarstaat.',''],['We zoeken jou','Word jij onze nieuwe collega? We zoeken een enthousiaste trainer die mensen in beweging krijgt.','Solliciteer via de link in bio.'],['Ons team','De gezichten achter {merk}. Samen zorgen we dat jij met een glimlach naar huis gaat.',''],['Een dag als trainer','Van de eerste les in de ochtend tot de laatste in de avond. Zo ziet onze dag eruit.','']]};
+const CH=['IG @gympuntuit','IG @crossfitpuntuit','Facebook','TikTok','YouTube','LinkedIn','Website','Nieuwsbrief','WhatsApp'];
+const LOCS=[['alle','Alle locaties'],['hd','Hoofddorp'],['bd','Badhoevedorp'],['hl','Haarlem (CrossFit)']];
+const LOCI={alle:{mail:'hoofddorp@gympuntuit.nl',mailTxt:'hoofddorp@gympuntuit.nl of badhoevedorp@gympuntuit.nl',tags:['#hoofddorp','#badhoevedorp'],ch:'IG @gympuntuit'},
+ hd:{mail:'hoofddorp@gympuntuit.nl',tags:['#hoofddorp','#sportschoolhoofddorp','#haarlemmermeer'],ch:'IG @gympuntuit'},
+ bd:{mail:'badhoevedorp@gympuntuit.nl',tags:['#badhoevedorp','#sportschoolbadhoevedorp','#haarlemmermeer'],ch:'IG @gympuntuit'},
+ hl:{mail:'haarlem@gympuntuit.nl',tags:['#haarlem','#crossfithaarlem','#crossfit'],ch:'IG @crossfitpuntuit',proef:'https://www.gympuntuit.nl/proefles-haarlem'}};
+const ACCOUNTS=[['gympuntuit','IG @gympuntuit'],['crossfitpuntuit','IG @crossfitpuntuit']];
+const IGT=[['reel','Reel'],['foto','Foto'],['carrousel','Carrousel'],['story','Story']];
+const IGTYPE={reel:'Korte video (reel/TikTok)',foto:'Foto',carrousel:'Carrousel',story:'Story'};
+const DTYPES={web:'Website',wa:'WhatsApp',dm:'Instagram-DM',mail:'E-mail'};
+const DEST0={
+ proefles:{name:'Gratis proefles',type:'web',url:'https://www.gympuntuit.nl/proefles',line:'Plan je gratis proefles via de link in bio.',metric:'Proefles-aanvragen',reply:'Binnen 24 uur bellen of mailen en de proefles inplannen.',bio:true,order:1},
+ media:{name:'Info en rondleiding via WhatsApp',type:'wa',phone:'0627887558',word:'MEDIA',line:'Stuur MEDIA via WhatsApp naar 06 27 88 75 58 voor info of een rondleiding.',metric:'WhatsApp-berichten met MEDIA',reply:'Dezelfde dag antwoorden en een rondleiding voorstellen.',bio:true,order:2},
+ dm:{name:'DM met MEDIA',type:'dm',word:'MEDIA',line:'Stuur ons een DM met MEDIA voor info of een rondleiding.',metric:"DM's met MEDIA",reply:'Dezelfde dag antwoorden en doorverwijzen naar WhatsApp of een proefles.',order:3},
+ mail:{name:'Mail de locatie',type:'mail',mail:'',line:'Mail ons via {mail}.',metric:'E-mails',reply:'Binnen 24 uur antwoorden.',order:4},
+ site:{name:'Website',type:'web',url:'https://www.gympuntuit.nl/',line:'Alles over onze locaties en lessen vind je via de link in bio.',metric:'Linkklikken',bio:true,order:5},
+ vacature:{name:'Vacatures',type:'web',url:'https://www.gympuntuit.nl/solliciteren',line:'Solliciteer via de link in bio.',metric:'Sollicitaties',reply:'Binnen een week reageren op elke sollicitatie.',order:6},
+ merch:{name:'Merchandise',type:'web',url:'https://www.gympuntuit.nl/merchandise',line:'Bekijk de merchandise via de link in bio.',metric:'Bestellingen',order:7},
+ crossfit:{name:'Volg @crossfitpuntuit',type:'web',url:'https://www.instagram.com/crossfitpuntuit/',line:'Volg ook @crossfitpuntuit voor CrossFit in Haarlem.',metric:'Nieuwe volgers',bio:true,order:8}};
+const GDEST={cta:'proefles',brand:'',leden:'',comm:'',kennis:'',proof:'media',event:'site',team:'vacature'};
+
+const TYPES=['Video','Korte video (reel/TikTok)','Foto','Carrousel','Story','Live'];
+const ST=[['idee','Idee'],['script','Script'],['opname','Opname'],['montage','Montage'],['review','Review'],['gepland','Gepland'],['live','Live']];
+const STEPS=[['script','Script klaar',-7],['opname','Opname',-5],['montage','Montage',-3],['review','Review & akkoord',-1]];
+const MCOL=['#2b59ff','#e5432d','#11946f','#7a4ddb','#d98a00','#0c93b5','#d6337a','#8a5a3b','#3d3f46'];
+const MON=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const DAY=['ma','di','wo','do','vr','za','zo'];
+const DAYL=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+const DESIGNS=[['puur','Puur'],['hormonen','Hormonen'],['band','Band'],['kader','Kader'],['statement','Statement']];
+const FMTS={'4:5':[1080,1350],'9:16':[1080,1920],'1:1':[1080,1080]};
+const FONTS=['Playfair Display','Cormorant Garamond','Archivo','Montserrat','Poppins','Anton','Bebas Neue','Oswald'];
+const KIT0={name:'Gym Punt Uit',primary:'#123a88',secondary:'#12161e',accent:'#c9a646',light:'#ffffff',font:'Playfair Display',tags:'#gympuntuit #webuildbetterpeople #gelukshormonen',place:'',logoId:'',patternId:'',patColor:'goud'};
+const DEF={logo:'brand/logo-wit.png',logoRef:'brand/logo-zwart.png',pat:c=>'brand/patroon-'+(c==='wit'?'wit':'goud')+'.png'};
+const MAXUP=(window.PU?48:31)*1024*1024;
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dow=d=>(d.getDay()+6)%7;
+const today=()=>ds(new Date());
+const short=s=>{const d=pd(s);return DAY[dow(d)]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const mb=b=>(b/1048576).toFixed(b<10485760?1:0)+' MB';
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const safeId=s=>/^[A-Za-z0-9_-]{1,64}$/.test(String(s||''))?String(s):'';
+const blobUrl=id=>safeId(id)?(window.PU?PU.blob(id):'/_blob/'+id):'';
+
+const S={items:{},team:{},goals:{},media:{},brand:{},dest:{},camps:{}};
+let db=null,assets=null,sampler=null,downloads=null,ro=false;
+const LS='contentplanner-v1';
+const P={view:'maand',cur:today(),fGoal:'',fWho:'',fLoc:'',q:'',steps:true};
+try{Object.assign(P,JSON.parse(localStorage.getItem(LS+'-prefs')||'{}'),{cur:today(),q:''})}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(LS+'-prefs',JSON.stringify({view:P.view,fGoal:P.fGoal,fWho:P.fWho,fLoc:P.fLoc,steps:P.steps}))}catch(e){}};
+
+const goal=id=>{const g=GOALS.find(x=>x.id===id)||GOALS[1];return {...g,...(S.goals[g.id]||{})}};
+const member=id=>S.team[id];
+const mName=id=>member(id)?.name||'';
+const mCol=id=>member(id)?.color||'#777';
+const items=()=>Object.entries(S.items).map(([id,v])=>({...v,id}));
+const kit=()=>({...KIT0,...(S.brand.kit||{})});
+const camps=()=>Object.entries(S.camps).map(([id,v])=>({...v,id}));
+const dests=()=>{const o={};for(const[k,v] of Object.entries(DEST0))o[k]={...v,...(S.dest[k]||{})};for(const[k,v] of Object.entries(S.dest))if(!DEST0[k])o[k]={...v};for(const k of Object.keys(o))if(o[k].deleted)delete o[k];return o};
+const dest=id=>(id&&dests()[id])||null;
+const destList=()=>Object.entries(dests()).sort((a,b)=>(a[1].order||99)-(b[1].order||99));
+const locName=l=>(LOCS.find(x=>x[0]===l)||LOCS[0])[1];
+const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const mailOf=(d,loc)=>d?.mail||(LOCI[loc]||LOCI.alle).mail;
+function destUrl(d,loc){
+ if(!d)return '';const L=LOCI[loc]||LOCI.alle;
+ if(d.type==='web')return (L.proef&&d.url===DEST0.proefles.url)?L.proef:(d.url||'');
+ if(d.type==='wa')return 'https://wa.me/31'+String(d.phone||'').replace(/\D/g,'').replace(/^(31|0)/,'')+(d.word?'?text='+encodeURIComponent(d.word):'');
+ if(d.type==='mail')return 'mailto:'+mailOf(d,loc);
+ if(d.type==='dm')return 'https://ig.me/m/'+(loc==='hl'?'crossfitpuntuit':'gympuntuit');
+ return '';
+}
+function destShort(d,loc){
+ if(!d)return '';
+ if(d.type==='web')return destUrl(d,loc).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+ if(d.type==='wa')return 'WhatsApp '+(d.phone||'')+(d.word?' met '+d.word:'');
+ if(d.type==='mail')return 'mail naar '+mailOf(d,loc);
+ if(d.type==='dm')return 'DM'+(d.word?' met '+d.word:'')+' naar @'+(loc==='hl'?'crossfitpuntuit':'gympuntuit');
+ return '';
+}
+function ctaLine(d,loc){if(!d)return '';const L=LOCI[loc]||LOCI.alle;return String(d.line||'').replace(/\{mail\}/g,d.mail||L.mailTxt||L.mail)}
+const srcOf=ch=>/tiktok/i.test(ch||'')?'tiktok':/facebook/i.test(ch||'')?'facebook':/linkedin/i.test(ch||'')?'linkedin':/youtube/i.test(ch||'')?'youtube':'instagram';
+function trackUrl(d,loc,{camp,goalId,title,channel}={}){
+ if(!d||d.type!=='web')return '';const u=destUrl(d,loc);if(!u||/instagram\.com/.test(u))return u;
+ const c=goalId==='bio'?'bio':camp&&S.camps[camp]?slug(S.camps[camp].name):slug(goal(goalId||'brand').name);
+ return u+(u.includes('?')?'&':'?')+'utm_source='+srcOf(channel)+'&utm_medium=social&utm_campaign='+encodeURIComponent(c)+(title?'&utm_content='+encodeURIComponent(slug(title)):'');
+}
+const accOf=loc=>loc==='hl'?'crossfitpuntuit':'gympuntuit';
+let ME='';try{ME=localStorage.getItem('cp-me')||''}catch(e){}
+
+
+/* ================= storage ================= */
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');for(const k of Object.keys(S))S[k]=j[k]||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const WQ={};
+function write(col,id){
+ const key=col+'/'+id;
+ WQ[key]=(WQ[key]||Promise.resolve()).then(async()=>{
+  const data=S[col][id];
+  try{if(data)await db.doc(key).set(JSON.parse(JSON.stringify(data)));else await db.doc(key).delete()}
+  catch(e){if(e?.code==='invalid_argument'){ro=true;toast('Je hebt geen schrijfrechten op deze planner.')}else toast(e?.code==='quota_exceeded'?'De opslag is vol.':'Opslaan mislukt, probeer opnieuw.')}
+ });
+ return WQ[key];
+}
+function put(col,id,data,quiet){
+ if(ro){toast('Je kunt deze planner alleen bekijken.');return}
+ S[col]={...S[col],[id]:data};if(!quiet)render();
+ return db?write(col,id):saveLocal();
+}
+function del(col,id){
+ if(ro){toast('Je kunt deze planner alleen bekijken.');return}
+ const c={...S[col]};delete c[id];S[col]=c;render();
+ return db?write(col,id):saveLocal();
+}
+function setSync(t){$('#sync').textContent=t}
+
+let undoFn=null,tt=0;
+function toast(msg,undo){$('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastBtn').hidden=!undo;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
+$('#toastBtn').addEventListener('click',()=>{undoFn&&undoFn();undoFn=null;$('#toast').hidden=true});
+
+/* ================= brand assets & drawing ================= */
+const IMG={};          // cache of loaded Image by key
+function loadImg(src){if(!src)return Promise.resolve(null);if(IMG[src])return IMG[src];IMG[src]=new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});return IMG[src]}
+const LOCALBRAND={logo:'',pattern:''};
+let BR={logo:null,pattern:null,mol:null,key:''};
+async function brandReady(){
+ const k=kit();
+ const logoSrc=LOCALBRAND.logo||blobUrl(k.logoId)||DEF.logo,patSrc=LOCALBRAND.pattern||blobUrl(k.patternId)||DEF.pat(k.patColor);
+ const refSrc=logoSrc===DEF.logo?DEF.logoRef:logoSrc;
+ const key=[logoSrc,patSrc,k.secondary,k.light,k.font].join('|');
+ if(BR.key!==key){BR={logo:await loadImg(logoSrc),ref:await loadImg(refSrc),pattern:await loadImg(patSrc),mol:molecule(k.accent),key}}
+ try{await document.fonts.load(`800 40px "${k.font}"`)}catch(e){}
+ return BR;
+}
+function molecule(col){ // fallback "happy hormone" pattern: serotonin-like molecule tiles
+ const c=document.createElement('canvas');c.width=c.height=260;const x=c.getContext('2d');
+ x.strokeStyle=col;x.fillStyle=col;x.lineWidth=7;x.lineCap='round';x.lineJoin='round';
+ const mol=(ox,oy,s)=>{x.save();x.translate(ox,oy);x.scale(s,s);
+  const hex=(cx,cy,r)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.stroke()};
+  hex(0,0,34);hex(58.9,0,34);
+  x.beginPath();x.moveTo(88.3,-17);x.lineTo(120,-40);x.lineTo(150,-24);x.stroke();
+  x.beginPath();x.arc(158,-20,8,0,7);x.fill();
+  x.beginPath();x.moveTo(-29.4,17);x.lineTo(-56,34);x.stroke();
+  x.beginPath();x.arc(-62,38,8,0,7);x.fill();x.restore()};
+ mol(70,80,.8);mol(150,200,.55);mol(-60,200,.55);mol(200,40,.45);
+ return c;
+}
+function patFill(ctx,W,alpha){
+ const src=BR.pattern||BR.mol;if(!src)return;
+ const p=ctx.createPattern(src,'repeat');const s=(W*(BR.pattern?1.05:.26))/src.width;
+ try{p.setTransform(new DOMMatrix().scale(s))}catch(e){}
+ ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=p;ctx.fill();ctx.restore();
+}
+function fadePat(ctx,W,y0,h,fromTop,alpha){ // pattern band that fades out, like the brand video
+ const c=document.createElement('canvas');c.width=Math.ceil(W);c.height=Math.max(1,Math.ceil(h));const x=c.getContext('2d');
+ x.beginPath();x.rect(0,0,c.width,c.height);patFill(x,W,alpha);
+ x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,c.height);
+ g.addColorStop(0,fromTop?'#000':'rgba(0,0,0,0)');g.addColorStop(1,fromTop?'rgba(0,0,0,0)':'#000');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+ ctx.drawImage(c,0,y0);
+}
+function cover(ctx,src,sw,sh,W,H,fx,fy){const s=Math.max(W/sw,H/sh),dw=sw*s,dh=sh*s;ctx.drawImage(src,(W-dw)*fx,(H-dh)*fy,dw,dh)}
+function wrap(ctx,text,maxW,maxLines){const words=String(text||'').split(/\s+/).filter(Boolean),lines=[];let l='';
+ for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);
+ if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}return lines}
+function font(sz,w=800){return `${w} ${Math.round(sz)}px "${kit().font}", Archivo, sans-serif`}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function drawLogo(ctx,x,y,w,align){ // returns height
+ const k=kit();
+ if(BR.logo){const h=w*BR.logo.height/BR.logo.width;const dx=align==='r'?x-w:align==='c'?x-w/2:x;ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=w*.06;ctx.drawImage(BR.logo,dx,y,w,h);ctx.restore();return h}
+ const sz=w*.24;ctx.save();ctx.font=font(sz);ctx.textBaseline='top';
+ const name=k.name||'Punt Uit',tw=ctx.measureText(name).width,dw=ctx.measureText('.').width,full=tw+dw;
+ const dx=align==='r'?x-full:align==='c'?x-full/2:x;
+ ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=sz*.2;ctx.fillStyle=k.light;ctx.fillText(name,dx,y);ctx.fillStyle=k.accent;ctx.fillText('.',dx+tw,y);ctx.restore();return sz*1.1;
+}
+// o: {design, headline, branded, fx, fy}
+function drawDesign(ctx,W,H,src,sw,sh,o){
+ const k=kit(),u=W/1080,tall=H/W>1.6,safeT=tall?H*.1:u*48,safeB=tall?H*.2:u*48,br=!!o.branded,d=o.design;
+ ctx.clearRect(0,0,W,H);
+ if(src)cover(ctx,src,sw,sh,W,H,o.fx??.5,o.fy??.5);else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9aa3ad');g.addColorStop(1,'#4a525c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ const head=(o.headline||'').trim();
+ const text=(t,sz,x,y,maxW,lines,align,shadow)=>{ctx.save();ctx.font=font(sz);ctx.fillStyle=k.light;ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';if(shadow){ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=sz*.3}const ls=wrap(ctx,t,maxW,lines);ls.forEach((l,i)=>ctx.fillText(l,x,y+i*sz*1.12));ctx.restore();return ls.length*sz*1.12};
+ if(d==='puur'){
+  if(!br)drawLogo(ctx,W-u*44,H-safeB-u*200,u*220,'r');
+ }else if(d==='hormonen'){
+  const gh=H*(tall?.5:.46),gy=H-gh;
+  ctx.save();const g=ctx.createLinearGradient(0,gy,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,k.secondary+'cc');g.addColorStop(1,k.secondary);ctx.fillStyle=g;ctx.fillRect(0,gy,W,gh);ctx.restore();
+  fadePat(ctx,W,0,H*(br?.14:.24),true,br?.55:.95);
+  if(!br)fadePat(ctx,W,H-H*.2,H*.2,false,.9);
+  const lw=br?0:u*190,ly=H-safeB-lw+(tall?0:u*10);
+  if(!br)drawLogo(ctx,W/2,ly,lw,'c');
+  if(head){ctx.save();ctx.font=font(u*64);const n=wrap(ctx,head,W-u*160,2).length;ctx.restore();text(head,u*64,W/2,ly-u*40-(n-1)*u*72,W-u*160,2,'center',true)}
+ }else if(d==='band'){
+  const bh=u*(head?220:150),y=H-safeB-bh+(tall?0:u*48);
+  ctx.save();ctx.beginPath();ctx.rect(0,y,W,bh);ctx.fillStyle=k.primary;ctx.fill();patFill(ctx,W,.55);ctx.restore();
+  ctx.save();ctx.fillStyle=k.accent;ctx.fillRect(0,y,W,u*6);ctx.restore();
+  const lw=br?0:u*(bh/u-40);
+  if(head){ctx.save();ctx.font=font(u*60);const ls=wrap(ctx,head,W-u*130-lw,2);ctx.restore();text(head,u*60,u*56,y+bh/2+u*22-(ls.length-1)*u*34,W-u*130-lw,2)}
+  if(!br)drawLogo(ctx,W-u*40,y+u*20,lw,'r');
+ }else if(d==='kader'){
+  const t=u*(br?14:44);ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(t,t,W-2*t,H-2*t);ctx.fillStyle=k.primary;ctx.fill('evenodd');
+  if(!br){ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(t,t,W-2*t,H-2*t);ctx.clip('evenodd');ctx.beginPath();ctx.rect(0,0,W,H);patFill(ctx,W,.9)}ctx.restore();
+  ctx.save();ctx.strokeStyle=k.accent;ctx.lineWidth=u*3;ctx.strokeRect(t,t,W-2*t,H-2*t);ctx.restore();
+  if(!br){const lw=u*200;drawLogo(ctx,W/2,H-(tall?safeB:t)-lw+u*(tall?0:60),lw,'c')}
+  if(head)text(head,u*56,W/2,safeT+u*90,W-u*220,2,'center',true);
+ }else{ // statement
+  if(head){const fs=u*(head.length>28?70:86);ctx.save();ctx.font=font(fs);const ls=wrap(ctx,head,u*760,3),lh=fs*1.1,pd=u*38,bw=Math.max(...ls.map(l=>ctx.measureText(l).width))+pd*2,bh=ls.length*lh+pd*2-fs*.1,x=u*48,y=safeT;
+   ctx.beginPath();ctx.rect(x,y,bw,bh);ctx.fillStyle=br?k.primary:k.secondary;ctx.globalAlpha=.95;ctx.fill();ctx.globalAlpha=1;
+   if(!br){ctx.save();ctx.beginPath();ctx.rect(x,y,bw,bh);ctx.clip();ctx.beginPath();ctx.rect(x+bw*.55,y,bw*.45,bh);patFill(ctx,W,.35);ctx.restore()}
+   ctx.fillStyle=k.light;ctx.textBaseline='top';ls.forEach((l,i)=>ctx.fillText(l,x+pd,y+pd+i*lh));
+   ctx.fillStyle=k.accent;ctx.fillRect(x,y+bh,Math.min(bw,u*220),u*10);ctx.restore()}
+  if(!br)drawLogo(ctx,W-u*44,H-safeB-u*190,u*190,'r');
+ }
+}
+
+/* ================= media ================= */
+const LOC=new Map();   // id -> {file,url,thumb} only on this device
+const EL=new Map();    // id -> Promise<{el,w,h,dur}>
+const POSTER=new Map();// id -> canvas frame
+const BUSY=new Set();
+function mediaUrl(id){const m=S.media[id];return LOC.get(id)?.url||blobUrl(m?.outId&&!m?.assetId?m.outId:m?.assetId)}
+function thumbUrl(id){const m=S.media[id];return LOC.get(id)?.thumb||blobUrl(m?.thumbId)}
+function loadEl(id){
+ if(EL.has(id))return EL.get(id);
+ const m=S.media[id],url=mediaUrl(id);
+ const p=new Promise((res,rej)=>{
+  if(!url||!m)return rej(new Error('Bestand niet beschikbaar op dit apparaat'));
+  if(m.kind==='image'){const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res({el:i,w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>rej(new Error('Afbeelding kon niet worden geopend (HEIC? Exporteer als JPG).'));i.src=url}
+  else{const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;v.onloadeddata=()=>res({el:v,w:v.videoWidth,h:v.videoHeight,dur:v.duration});v.onerror=()=>rej(new Error('Video kon niet worden geopend in deze browser.'))}
+ });
+ EL.set(id,p);p.catch(()=>EL.delete(id));return p;
+}
+const seek=(v,t)=>new Promise(r=>{const f=()=>{v.removeEventListener('seeked',f);r()};v.addEventListener('seeked',f);v.currentTime=Math.max(0,Math.min(t,(v.duration||1)-.05))});
+function frameCanvas(el,w,h,max){const s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(el,0,0,c.width,c.height);return c}
+async function poster(id){
+ if(POSTER.has(id))return POSTER.get(id);
+ const s=await loadEl(id);let c;
+ if(S.media[id].kind==='video'){await seek(s.el,Math.min(1,s.dur/3));c=frameCanvas(s.el,s.w,s.h,1280)}else c=frameCanvas(s.el,s.w,s.h,1600);
+ POSTER.set(id,c);return c;
+}
+async function upload(blob,type){
+ if(!assets)return null;
+ try{const r=await assets.upload(blob,{type});return r.id}
+ catch(e){const c=e?.code;toast(c==='too_large'?'Bestand is te groot om te delen (max '+Math.round(MAXUP/1048576)+' MB).':c==='quota_or_state'?'De opslag voor bestanden is vol.':c==='unsupported_type'?String(e.message||'Bestandstype niet ondersteund.'):'Uploaden mislukt.');return null}
+}
+function optsFrom(goalId,ai){
+ const k=kit(),g=goal(goalId),fill=s=>String(s||'').replace(/\{merk\}/g,k.name||'ons');
+ const base=[...String(k.tags||'').split(/\s+/).filter(t=>t.startsWith('#'))];
+ if(k.place)base.push('#'+k.place.toLowerCase().replace(/[^a-z0-9]/g,''),'#sportschool'+k.place.toLowerCase().replace(/[^a-z0-9]/g,''));
+ const uniq=a=>[...new Set(a.map(t=>t.startsWith('#')?t:'#'+t))].slice(0,12);
+ if(ai?.options?.length)return ai.options.slice(0,5).map(o=>({headline:String(o.headline||'').slice(0,60),caption:String(o.caption||''),cta:String(o.cta||''),hashtags:uniq([...(Array.isArray(o.hashtags)?o.hashtags.map(String):[]),...base])}));
+ return LIB[g.id].map(([h,c,a])=>({headline:fill(h),caption:fill(c),cta:fill(a),hashtags:uniq([...g.tags,...base])}));
+}
+const postText=o=>[o.caption,o.cta,(o.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');
+
+function pickFiles(goalId,date,camp){FILEGOAL={goal:goalId||'',date:date||''};const c=camp&&S.camps[camp];PEND={camp:c?camp:'',loc:c?.loc||''};$('#fileIn').value='';$('#fileIn').click()}
+let FILEGOAL={goal:'',date:''};
+let PEND={camp:'',loc:''};
+$('#fileIn').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)ingest(f,FILEGOAL.goal,FILEGOAL.date)});
+const isMedia=f=>/^(image|video)\//.test(f.type)||/\.(heic|heif|mov|mp4|m4v|webm|jpe?g|png|webp)$/i.test(f.name);
+
+async function ingest(files,goalId,date){
+ files=files.filter(isMedia);if(!files.length){toast('Alleen foto\'s en video\'s worden ondersteund.');return}
+ if(!location.hash.startsWith('#maken')&&!date)location.hash='#maken';
+ let first=null;
+ for(const f of files){
+  const id=uid(),kind=(f.type.startsWith('video')||/\.(mov|mp4|m4v|webm)$/i.test(f.name))?'video':'image';
+  LOC.set(id,{file:f,url:URL.createObjectURL(f)});
+  const m={kind,name:f.name.slice(0,80),goal:goalId||'',aiGoal:!goalId,status:'verwerken',created:Date.now(),fmt:kind==='video'?'9:16':'4:5',q:'hoog',fx:.5,fy:.5,pick:0,tpick:0,branded:false,opts:optsFrom(goalId||'brand'),planDate:date||'',origSize:f.size,loc:PEND.loc||'alle',dest:PEND.camp?(S.camps[PEND.camp]?.dest||''):(GDEST[goalId]||''),camp:PEND.camp||'',igType:kind==='video'?'reel':'foto'};
+  put('media',id,m);first=first||id;
+  process(id).catch(err=>{const x=S.media[id];if(x)put('media',id,{...x,status:'fout',err:String(err.message||err).slice(0,140)})});
+ }
+ if(files.length===1&&first)setTimeout(()=>openStudio(first),300);
+}
+async function process(id){
+ BUSY.add(id);renderTray();
+ const m0=S.media[id],f=LOC.get(id).file;
+ const s=await loadEl(id),pc=await poster(id);
+ const th=frameCanvas(pc,pc.width,pc.height,480),thBlob=await toBlob(th,'image/jpeg',.82);
+ LOC.get(id).thumb=URL.createObjectURL(thBlob);
+ let patch={w:s.w,h:s.h,dur:s.dur||0,fmt:m0.kind==='video'?(s.h>=s.w?'9:16':'4:5'):(s.h>s.w?'4:5':s.w>s.h*1.2?'1:1':'4:5')};
+ const thumbId=await upload(thBlob,'image/jpeg');if(thumbId)patch.thumbId=thumbId;
+ if(m0.kind==='image'){ // compress for social: long side max 2560, high quality JPEG
+  const c=frameCanvas(s.el,s.w,s.h,2560),b=await toBlob(c,'image/jpeg',.9);
+  patch.size=b.size;const a=await upload(b,'image/jpeg');if(a){patch.assetId=a;patch.local=false}else patch.local=true;
+ }else{
+  const ok=/^video\/(mp4|webm)$/.test(f.type)&&f.size<=MAXUP;
+  if(ok){const a=await upload(f,f.type);if(a){patch.assetId=a;patch.local=false}else patch.local=true}else patch.local=true;
+ }
+ put('media',id,{...S.media[id],...patch,status:'analyseren'});
+ const ai=await analyze(id).catch(()=>null);
+ const cur=S.media[id];if(!cur)return;
+ const g=cur.goal||(GOALS.some(x=>x.id===ai?.suggestedGoal)?ai.suggestedGoal:'brand');
+ const np={...cur,goal:g,status:'klaar',opts:optsFrom(g,ai),ai:!!ai};if(!cur.dest&&!cur.camp&&cur.aiGoal)np.dest=GDEST[g]||'';
+ if(ai){np.branded=!!ai.branded;np.brandNote=String(ai.brandingNotes||'').slice(0,240);np.desc=String(ai.description||'').slice(0,300);if(typeof ai.focusY==='number')np.fy=Math.min(1,Math.max(0,ai.focusY))}
+ BUSY.delete(id);put('media',id,np);
+ if(SM===id)renderStudio();
+}
+async function analyze(id){
+ if(!sampler)return null;
+ const m=S.media[id],lim=await sampler.limits().catch(()=>null);
+ const k=kit(),g=m.goal?goal(m.goal):null;
+ const frames=[];
+ if(lim?.images){
+  const max=lim.images.maxCount||1;
+  if(BR.ref&&max>1){const lc=frameCanvas(BR.ref,BR.ref.width,BR.ref.height,512);frames.push(await toBlob(lc,'image/png'))}
+  const s=await loadEl(id);
+  if(m.kind==='video'){for(const t of [.15,.5,.85]){if(frames.length>=max)break;await seek(s.el,s.dur*t);frames.push(await toBlob(frameCanvas(s.el,s.w,s.h,1024),'image/jpeg',.85))}await seek(s.el,Math.min(1,s.dur/3))}
+  else frames.push(await toBlob(frameCanvas(s.el,s.w,s.h,1024),'image/jpeg',.85));
+ }
+ const hasLogo=BR.ref&&frames.length>1;
+ const dd=dest(m.dest);
+ const prompt=`Je bent de social media editor van ${k.name} (slogan: We Build Better People), met sportscholen in Hoofddorp en Badhoevedorp en CrossFit Punt Uit in Haarlem. Lessen: Fitness, Hyrox, WOD en BAM Classes. Deze post is voor locatie: ${locName(m.loc)}, als Instagram-${(IGT.find(x=>x[0]===m.igType)||[,'post'])[1].toLowerCase()}.${dd?` De call to action gaat naar: ${destShort(dd,m.loc)}. Die zin voegen we zelf toe ("${ctaLine(dd,m.loc)}"), dus laat cta leeg en laat de caption daar logisch naartoe leiden.`:''} Merkkleuren: ${k.primary}, ${k.secondary}, ${k.accent}. Ons merk draait om energie en gelukshormonen. Herkenbare branding: het ronde logo met de tekst "Punt Uit" in een schreefletter, koningsblauw met goud, en een patroon van moleculen (zeshoeken met lijnen en bolletjes) in goud of wit.
+${hasLogo?'Afbeelding 1 is ons logo. De overige afbeeldingen':'De afbeeldingen'} zijn ${m.kind==='video'?'frames uit één video':'een foto'} die we op social media willen plaatsen.${frames.length?'':' (Er zijn geen afbeeldingen meegestuurd; schrijf algemene teksten.)'}
+${g?`Het hoofddoel van deze post is "${g.name}": ${g.why} We meten op: ${g.kpis.join(', ')}.`:`Kies zelf het best passende hoofddoel uit: ${GOALS.map(x=>x.id+' ('+x.name+')').join(', ')}.`}
+
+Taken:
+1. Beoordeel of onze branding al duidelijk in beeld is (ons logo of merknaam op kleding, muur of scherm, of een opvallend gebruik van onze merkkleuren). Alleen dan is "branded" true.
+2. Geef focusY: waar het belangrijkste onderwerp verticaal staat (0 = boven, 1 = onder), zodat we goed kunnen bijsnijden.
+3. Schrijf 5 duidelijk verschillende postopties in het Nederlands, informeel (je/jij), passend bij het doel en wat er te zien is. Per optie: headline (max 5 woorden, komt in beeld), caption (2 tot 4 zinnen, eerste zin is een sterke hook, hooguit 1 emoji), cta (1 zin, mag leeg zijn bij branding), hashtags (6 tot 9, Nederlandstalig waar het kan, met #). Verzin geen namen, cijfers of prijzen; schrijf [naam] als je een naam nodig hebt.
+
+Antwoord alleen met JSON in deze vorm:
+{"branded":false,"brandingNotes":"korte uitleg","description":"wat is er te zien","suggestedGoal":"${g?g.id:'brand'}","focusY":0.4,"options":[{"headline":"","caption":"","cta":"","hashtags":["#..."]}]}`;
+ try{return await sampler.json(prompt,frames.length?{images:frames}:{})}
+ catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))sampler=null;
+  if(e?.code==='images_unavailable'){try{return await sampler.json(prompt)}catch(x){}}
+  if(e?.code==='rate_limited')toast('Even te veel AI-verzoeken; we gebruiken de standaardteksten.');
+  return null}
+}
+
+/* ---------- export ---------- */
+function pickMime(){if(typeof MediaRecorder==='undefined')return '';for(const t of ['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(t))return t;return ''}
+function outSize(m){const [w,h]=FMTS[m.fmt]||FMTS['4:5'];const s=m.kind==='image'&&m.q==='hoog'?4/3:1;return [Math.round(w*s),Math.round(h*s)]}
+function designOpts(m,i){const ix=i??m.pick;return {design:DESIGNS[ix][0],headline:m.opts?.[ix]?.headline||'',branded:m.branded,fx:m.fx??.5,fy:m.fy??.5}}
+async function renderOut(id,onProg){
+ const m=S.media[id];await brandReady();const s=await loadEl(id);const [W,H]=outSize(m);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');const o=designOpts(m);
+ if(m.kind==='image'){drawDesign(ctx,W,H,s.el,s.w,s.h,o);return {blob:await toBlob(c,'image/jpeg',.92),ext:'jpg',type:'image/jpeg'}}
+ const mime=pickMime();if(!mime)throw new Error('Deze browser kan geen video maken. Probeer Chrome of Safari.');
+ const v=document.createElement('video');v.crossOrigin='anonymous';v.src=mediaUrl(id);v.playsInline=true;v.preload='auto';
+ await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(new Error('Video kon niet worden geladen'))});
+ const dur=v.duration||1,budget=28*1024*1024*8,vbr=Math.max(2.5e6,Math.min(10e6,budget/dur-160e3));
+ const stream=c.captureStream(30);
+ let ac=null;try{ac=new AudioContext();const src=ac.createMediaElementSource(v),dest=ac.createMediaStreamDestination();src.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){v.muted=true}
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(vbr),audioBitsPerSecond:128000});const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ const done=new Promise(r=>rec.onstop=r);
+ let raf=0,stop=false;const loop=()=>{if(stop)return;drawDesign(ctx,W,H,v,v.videoWidth,v.videoHeight,o);onProg&&onProg(v.currentTime/dur);raf=requestAnimationFrame(loop)};
+ if(v.requestVideoFrameCallback){const vf=()=>{if(stop)return;drawDesign(ctx,W,H,v,v.videoWidth,v.videoHeight,o);onProg&&onProg(v.currentTime/dur);v.requestVideoFrameCallback(vf)};v.requestVideoFrameCallback(vf)}else loop();
+ drawDesign(ctx,W,H,v,v.videoWidth,v.videoHeight,o);
+ rec.start(1000);if(ac?.state==='suspended')await ac.resume();await v.play();
+ await new Promise(r=>v.onended=r);stop=true;cancelAnimationFrame(raf);await sleep(150);rec.stop();await done;ac?.close();
+ const type=mime.split(';')[0];return {blob:new Blob(chunks,{type}),ext:type==='video/mp4'?'mp4':'webm',type};
+}
+
+/* ================= studio UI ================= */
+function renderTiles(){
+ const ms=Object.values(S.media);
+ $('#tiles').innerHTML=GOALS.map(g0=>{const g=goal(g0.id),n=ms.filter(m=>m.goal===g.id&&!m.itemId).length;return `<button type="button" class="tile" data-tile="${g.id}" style="--g:${g.c}"><span class="cnt">${n}</span><h3>${esc(g.name)}</h3><span>${esc(g.why)}</span></button>`}).join('')+
+ `<button type="button" class="tile ai" data-tile=""><div><h3>Weet je het doel nog niet?</h3><span>Sleep het hierheen en laat de AI het doel kiezen.</span></div></button>`;
+}
+function mediaCard(id){
+ const m=S.media[id],g=goal(m.goal),t=thumbUrl(id),it=m.itemId&&S.items[m.itemId];
+ const st=BUSY.has(id)||m.status==='verwerken'?['Bezig met verwerken…','']:m.status==='analyseren'?['Teksten maken…','']:m.status==='fout'?[m.err||'Er ging iets mis','warn']:it?['Gepland '+short(it.date)+(it.time?' '+it.time:''),'ok']:m.local&&!LOC.has(id)?['Staat op een ander apparaat','warn']:m.local?['Alleen op dit apparaat','warn']:['Klaar om te plannen','ok'];
+ return `<button type="button" class="mc" data-media="${esc(id)}" style="--g:${g.c}"><span class="th">${t?`<img src="${esc(t)}" alt="">`:'<span class="hint">Geen voorbeeld</span>'}<span class="k">${m.kind==='video'?'Video':'Foto'}</span></span><span class="in"><span class="tag"><i class="dot"></i>${esc(g.name)}</span><b>${esc(m.opts?.[m.tpick||0]?.headline||m.name||'Zonder titel')}</b><span class="st ${st[1]}">${esc(st[0])}</span></span></button>`;
+}
+function renderTray(){
+ const ids=Object.keys(S.media).sort((a,b)=>(S.media[b].created||0)-(S.media[a].created||0));
+ const todo=ids.filter(i=>!S.media[i].itemId||!S.items[S.media[i].itemId]),done=ids.filter(i=>!todo.includes(i));
+ $('#trayTodo').innerHTML=todo.map(mediaCard).join('')||'<div class="empty" style="grid-column:1/-1"><h3>Nog niets te plannen</h3><p>Sleep een foto of video op een van de doelen hierboven.</p></div>';
+ $('#trayDone').innerHTML=done.map(mediaCard).join('')||'<p class="hint">Nog niets ingepland vanuit de studio.</p>';
+ renderTiles();
+}
+
+let SM=null,pvLoop=0,pvVideo=null,exporting=false;
+async function openStudio(id){
+ SM=id;SSTEP=1;const m=S.media[id];if(!m)return;
+ if(!$('#sdlg').open)$('#sdlg').showModal();
+ renderStudio();
+}
+function stopPv(){cancelAnimationFrame(pvLoop);pvLoop=0;if(pvVideo){pvVideo.pause()}pvVideo=null}
+$('#sdlg').addEventListener('close',()=>{stopPv();SM=null});
+async function drawPreviews(){
+ const id=SM,m=S.media[id];if(!m)return;
+ await brandReady();
+ let pc=null;try{pc=await poster(id)}catch(e){}
+ const [W,H]=FMTS[m.fmt]||FMTS['4:5'];
+ const pv=$('#pv'),sc=540/W;pv.width=540;pv.height=Math.round(H*sc);
+ stopPv();
+ const ctx=pv.getContext('2d');
+ if(m.kind==='video'&&pc){try{const s=await loadEl(id);if(SM!==id)return;pvVideo=s.el;s.el.loop=true;s.el.muted=true;s.el.play().catch(()=>{});const loop=()=>{drawDesign(ctx,pv.width,pv.height,s.el,s.w,s.h,designOpts(S.media[id]||m));pvLoop=requestAnimationFrame(loop)};loop()}catch(e){}}
+ else drawDesign(ctx,pv.width,pv.height,pc,pc?.width,pc?.height,designOpts(m));
+ $('#dopts').innerHTML=DESIGNS.map(([k,n],i)=>`<button type="button" data-design="${i}" aria-pressed="${i===m.pick}"><canvas width="216" height="${Math.round(216*H/W)}"></canvas><span>${i+1}. ${n}</span></button>`).join('');
+ document.querySelectorAll('#dopts canvas').forEach((c,i)=>drawDesign(c.getContext('2d'),c.width,c.height,pc,pc?.width,pc?.height,designOpts(m,i)));
+}
+let SSTEP=1;
+function composePost(m){
+ const o=m.opts?.[m.tpick]||{},d=dest(m.dest),L=LOCI[m.loc||'alle']||LOCI.alle;
+ const line=d?ctaLine(d,m.loc):(o.cta||'');
+ const tags=[...new Set([...(o.hashtags||[]),...L.tags])].slice(0,12);
+ return [o.caption,line,tags.join(' ')].filter(Boolean).join('\n\n');
+}
+function studioLink(m){const d=dest(m.dest);return trackUrl(d,m.loc,{camp:m.camp,goalId:m.goal,title:m.opts?.[m.tpick]?.headline||m.name,channel:'instagram'})}
+function renderStudio(){
+ const id=SM,m=S.media[id];if(!m)return;
+ const g=goal(m.goal),it=m.itemId&&S.items[m.itemId],team=Object.entries(S.team);
+ const pt=m.post??composePost(m),d=dest(m.dest),tl=studioLink(m);
+ const busy=BUSY.has(id)||m.status==='verwerken'||m.status==='analyseren';
+ const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
+ const hid=n=>SSTEP===n?'':' hidden';
+ const chs=it?.channels||[(LOCI[m.loc||'alle']||LOCI.alle).ch];
+ $('#sr').innerHTML=`
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="tag" style="--g:${g.c}"><i class="dot"></i>${esc(g.name)}${m.aiGoal&&m.ai?' · gekozen door AI':''}</span><h2>${m.kind==='video'?'Video':'Foto'} klaarmaken</h2></div><button type="button" class="icon" id="sClose" aria-label="Sluiten">×</button></div>
+ <div class="stepper">${['Design','Tekst en call to action','Inplannen'].map((n,i)=>`<button type="button" data-sstep="${i+1}" class="${SSTEP===i+1?'on':''}">${i+1}. ${n}</button>`).join('')}</div>
+ ${busy?`<p class="st">${m.status==='analyseren'?'Claude bekijkt het beeld en schrijft 5 teksten…':'Bestand comprimeren en uploaden…'}</p>`:''}
+ ${m.status==='fout'?`<p class="st warn">${esc(m.err||'Er ging iets mis met dit bestand.')}</p>`:''}
+ ${m.local&&!LOC.has(id)?'<p class="st warn">Dit bestand staat alleen op het apparaat waar het is toegevoegd. Maak het daar klaar om het te delen.</p>':''}
+ <div class="sstep" style="display:grid;gap:14px"${hid(1)}>
+  <div class="row">
+   <label class="fl">Doel<select id="s-goal">${GOALS.map(x=>opt(x.id,goal(x.id).name,m.goal)).join('')}</select></label>
+   <label class="fl">Formaat<select id="s-fmt">${Object.keys(FMTS).map(f=>opt(f,f==='4:5'?'4:5 feed':f==='9:16'?'9:16 reel/story':'1:1 vierkant',m.fmt)).join('')}</select></label>
+   ${m.kind==='image'?`<label class="fl">Kwaliteit<select id="s-q">${opt('hoog','Hoog (1440 px)',m.q)}${opt('social','Social (1080 px)',m.q)}</select></label>`:''}
+  </div>
+  <p class="hint">Kies links een van de 5 designs.</p>
+  <label class="chk"><input type="checkbox" id="s-br"${m.branded?' checked':''}> Branding staat al in beeld, houd het subtiel</label>
+  ${m.brandNote?`<p class="hint">AI: ${esc(m.brandNote)}</p>`:''}
+  <label class="fl">Uitsnede verticaal<input type="range" id="s-fy" min="0" max="100" value="${Math.round((m.fy??.5)*100)}"></label>
+  <label class="fl">Tekst in beeld (design ${m.pick+1})<input id="s-head" value="${esc(m.opts?.[m.pick]?.headline||'')}" maxlength="60"></label>
+ </div>
+ <div class="sstep" style="display:grid;gap:14px"${hid(2)}>
+  <div class="row">
+   <label class="fl">Locatie<select id="s-loc">${LOCS.map(([k,n])=>opt(k,n,m.loc||'alle')).join('')}</select></label>
+   <label class="fl">Call to action naar<select id="s-dest"><option value="">Geen (alleen zichtbaarheid)</option>${destList().map(([k,x])=>opt(k,x.name,m.dest||'')).join('')}</select></label>
+   <label class="fl">Campagne<select id="s-camp"><option value="">Geen</option>${camps().map(c=>opt(c.id,c.name,m.camp||'')).join('')}</select></label>
+  </div>
+  ${d?`<div class="linkbox"><span><b>Hier gaat de call to action naartoe:</b> ${esc(destShort(d,m.loc))}</span><span><b>Zin in de post:</b> ${esc(ctaLine(d,m.loc))}</span>${tl?`<span><b>Meetbare link</b> (in de bio of als link-sticker in je story):</span><code>${esc(tl)}</code><button type="button" class="btn sm ghost" data-copy="${esc(tl)}" style="justify-self:start">Kopieer link</button>`:''}<span><b>Meten op:</b> ${esc(d.metric||'')}${d.owner&&mName(d.owner)?` · <b>Opvolgen:</b> ${esc(mName(d.owner))}`:''}${d.reply?' · '+esc(d.reply):''}</span></div>`:`<p class="hint">Zonder bestemming is dit een post voor zichtbaarheid. Kies een bestemming als mensen iets moeten doen.</p>`}
+  <div><p class="fl" style="margin:0 0 6px">Posttekst: kies een van de 5 opties</p><div class="topts">${(m.opts||[]).map((x,i)=>`<label><input type="radio" name="topt" value="${i}"${i===m.tpick?' checked':''}><span><b>${i+1}. ${esc(x.headline)}</b>${esc(x.caption.slice(0,110))}${x.caption.length>110?'…':''}</span></label>`).join('')}</div></div>
+  <label class="fl">Tekst bij de post<textarea id="s-post" rows="8">${esc(pt)}</textarea></label>
+  <div class="bar" style="margin:0"><button type="button" class="btn sm ghost" id="sCopy">Kopieer tekst</button><button type="button" class="btn sm ghost" id="sRegen"${busy||!sampler?' disabled':''}>${sampler?'Nieuwe teksten met AI':'AI niet beschikbaar'}</button></div>
+ </div>
+ <div class="sstep" style="display:grid;gap:14px"${hid(3)}>
+  <div class="row">
+   <label class="fl">Soort post<select id="s-igt">${IGT.map(([k,n])=>opt(k,n,m.igType||(m.kind==='video'?'reel':'foto'))).join('')}</select></label>
+   <label class="fl">Samenwerking met (optioneel)<input id="s-collab" value="${esc(m.collab||'')}" placeholder="bijv. @macron of een lid"></label>
+  </div>
+  <div class="row"><label class="fl">Datum<input type="date" id="s-date" value="${esc(it?.date||m.planDate||'')}"></label><label class="fl">Tijd<input type="time" id="s-time" value="${esc(it?.time||'18:00')}"></label><label class="fl">Wie plaatst<select id="s-owner"><option value="">Niemand</option>${team.map(([i,t])=>opt(i,t.name,it?.owner||ME||'')).join('')}</select></label></div>
+  <div class="chs">${CH.slice(0,4).map(c=>`<label><input type="checkbox" name="sch" value="${c}"${chs.includes(c)?' checked':''}>${c}</label>`).join('')}</div>
+  ${window.PU?autoBox(m,it):''}
+  <div id="sProg" hidden><p class="st" id="sProgT">Bezig…</p><div class="prog"><i id="sProgB"></i></div><p class="hint">Houd dit scherm open tijdens het renderen van een video; hij wordt in echte tijd opgenomen.</p></div>
+  <div class="bar" style="margin:0">
+   <button type="button" class="btn pri" id="sPlan">${it?'Planning bijwerken':'Inplannen'}</button>
+   <button type="button" class="btn" id="sExport"${m.local&&!LOC.has(id)&&!m.assetId?' disabled':''}>Exporteer ${m.kind==='video'?'video':'foto'}</button>
+   ${m.outId?`<a class="btn sm ghost" href="${esc(blobUrl(m.outId))}" target="_blank" rel="noopener">Laatste export</a>`:''}
+   <button type="button" class="btn sm ghost danger" id="sDel" style="margin-left:auto">Verwijderen</button>
+  </div>
+ </div>
+ <div class="bar" style="margin:0;border-top:1.5px solid var(--line);padding-top:12px">${SSTEP>1?'<button type="button" class="btn ghost" data-sstep="'+(SSTEP-1)+'">Terug</button>':''}${SSTEP<3?'<button type="button" class="btn pri" data-sstep="'+(SSTEP+1)+'" style="margin-left:auto">Volgende</button>':''}</div>`;
+ drawPreviews();
+}
+function patchM(p,redraw){const id=SM;if(!id||!S.media[id])return;S.media={...S.media,[id]:{...S.media[id],...p}};if(redraw)drawPreviews();}
+function saveM(){const id=SM;if(id&&S.media[id])put('media',id,S.media[id],true);renderTray()}
+$('#sr').addEventListener('input',e=>{
+ const t=e.target,m=S.media[SM];if(!m)return;
+ if(t.id==='s-fy'){patchM({fy:t.value/100},true)}
+ if(t.id==='s-head'){const opts=m.opts.map((x,i)=>i===m.pick?{...x,headline:t.value}:x);patchM({opts},true)}
+ if(t.id==='s-post'){patchM({post:t.value})}
+});
+$('#sr').addEventListener('change',e=>{
+ const t=e.target,m=S.media[SM];if(!m)return;
+ if(t.id==='s-goal'){const opts=m.ai?m.opts:optsFrom(t.value);patchM({goal:t.value,aiGoal:false,opts,post:undefined});saveM();renderStudio();return}
+ if(t.id==='s-fmt'){patchM({fmt:t.value});saveM();drawPreviews();return}
+ if(t.id==='s-q'){patchM({q:t.value});saveM();return}
+ if(t.id==='s-loc'){patchM({loc:t.value,post:undefined});saveM();renderStudio();return}
+ if(t.id==='s-dest'){patchM({dest:t.value,post:undefined});saveM();renderStudio();return}
+ if(t.id==='s-camp'){const c=S.camps[t.value];patchM({camp:t.value,...(c?{dest:c.dest||m.dest,loc:c.loc||m.loc,goal:c.goal||m.goal}:{}),post:undefined});saveM();renderStudio();return}
+ if(t.id==='s-igt'){const f=t.value==='story'||t.value==='reel'?'9:16':(m.fmt==='9:16'?'4:5':m.fmt);patchM({igType:t.value,fmt:f});saveM();drawPreviews();return}
+ if(t.id==='s-collab'){patchM({collab:t.value.trim()});saveM();return}
+ if(t.id==='s-auto'){patchM({auto:t.checked});saveM();return}
+ if(t.id==='s-br'){patchM({branded:t.checked},true);saveM();return}
+ if(t.name==='topt'){patchM({tpick:+t.value,post:undefined});saveM();renderStudio();return}
+ if(['s-fy','s-head','s-post'].includes(t.id))saveM();
+});
+$('#dopts').addEventListener('click',e=>{const b=e.target.closest('[data-design]');if(!b)return;const i=+b.dataset.design;patchM({pick:i,tpick:i,post:undefined});saveM();renderStudio()});
+$('#sr').addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;const id=SM,m=S.media[id];if(!m)return;
+ if(t.dataset.sstep){SSTEP=+t.dataset.sstep;renderStudio();$('#sr').scrollTop=0;return}
+ if(t.dataset.copy){copyTxt(t.dataset.copy,'Link gekopieerd');return}
+ if(t.id==='sClose')$('#sdlg').close();
+ if(t.id==='sCopy'){try{await navigator.clipboard.writeText($('#s-post').value);toast('Tekst gekopieerd')}catch(x){toast('Kopiëren werd geweigerd door de browser.')}}
+ if(t.id==='sRegen'){put('media',id,{...m,status:'analyseren'});BUSY.add(id);renderStudio();const ai=await analyze(id).catch(()=>null);BUSY.delete(id);const c=S.media[id];if(!c)return;put('media',id,{...c,status:'klaar',opts:ai?optsFrom(c.goal,ai):c.opts,ai:!!ai||c.ai,post:undefined,...(ai?{branded:!!ai.branded,brandNote:String(ai.brandingNotes||'').slice(0,240)}:{})});if(!ai)toast('Geen nieuwe teksten ontvangen.');if(SM===id)renderStudio()}
+ if(t.id==='sDel'){const it=m.itemId;$('#sdlg').close();del('media',id);if(it&&S.items[it]){const x={...S.items[it]};delete x.mediaId;put('items',it,x)}toast('Bestand verwijderd uit de studio')}
+ if(t.id==='sPlan')planFromStudio();
+ if(t.id==='sExport')exportFromStudio();
+});
+async function planFromStudio(){
+ const id=SM,m=S.media[id];if(!m)return;const date=$('#s-date').value;if(!date){toast('Kies eerst een datum.');$('#s-date').focus();return}
+ const f={date,time:$('#s-time').value,owner:$('#s-owner').value,post:$('#s-post').value,chs:[...document.querySelectorAll('#sr input[name=sch]:checked')].map(x=>x.value)};
+ const auto=!!(window.PU&&$('#s-auto')?.checked);
+ let igMedia=null;
+ if(auto){
+  if(!f.chs.some(c=>/^IG @/.test(c))){toast('Vink IG @gympuntuit of IG @crossfitpuntuit aan om automatisch te plaatsen.');return}
+  igMedia=await ensureOut(id);if(!igMedia)return;
+ }
+ const c=S.media[id];if(!c)return;
+ const o=c.opts?.[c.tpick]||{},g=goal(c.goal);
+ const old=c.itemId&&S.items[c.itemId];const iid=old?c.itemId:uid();
+ const item={...(old||{title:'',status:'gepland',steps:{},kpi:g.kpis[0],kpiTarget:'',result:'',notes:'',created:Date.now()}),
+  title:old?.title||o.headline||c.name,type:IGTYPE[c.igType]||(c.kind==='video'?'Korte video (reel/TikTok)':'Foto'),goal:c.goal,format:DESIGNS[c.pick][1]+' design',
+  loc:c.loc||'alle',dest:c.dest||'',camp:c.camp||'',igType:c.igType||'',collab:c.collab||'',link:studioLink(c),kpi:dest(c.dest)?.metric||old?.kpi||g.kpis[0],
+  channels:f.chs,date:f.date,time:f.time,owner:f.owner,
+  cta:dest(c.dest)?ctaLine(dest(c.dest),c.loc):(o.cta||''),hook:(o.caption||'').split(/(?<=[.!?])\s/)[0]||'',caption:f.post,mediaId:id,updated:Date.now()};
+ if(window.PU){item.autoPost=auto;if(igMedia)item.igMedia=igMedia;if(auto&&!isLive(item))item.status='gepland';PU.laatste=null}
+ put('media',id,{...S.media[id],itemId:iid,post:f.post,planDate:f.date});
+ await put('items',iid,item);
+ let msg=(old?'Planning bijgewerkt: ':'Ingepland op ')+short(f.date);
+ const pl=window.PU&&PU.laatste&&PU.laatste.id===iid?PU.laatste:null;
+ if(auto&&pl)msg=plMsg(pl);
+ toast(msg);if(SM===id&&!exporting)renderStudio();
+}
+const outKey=m=>JSON.stringify([m.fmt,m.q,designOpts(m),kit()]);
+async function ensureOut(id){
+ const m=S.media[id];if(!m)return null;
+ const ok=!!m.outId&&m.outKey===outKey(m)&&(m.kind!=='video'||m.outType==='video/mp4');
+ const r=ok?{outId:m.outId,type:m.outType}:await renderShare(id,false);
+ if(!r)return null;
+ if(m.kind==='video'&&r.type!=='video/mp4'){toast('Deze browser maakt geen MP4-video en Instagram accepteert alleen MP4. Plan deze video in met Chrome of Safari.');return null}
+ return [{id:r.outId,type:m.kind==='video'?'video':'image'}];
+}
+async function renderShare(id,download){
+ if(exporting){toast('Er wordt al een bestand gemaakt; even geduld.');return null}
+ const m=S.media[id];if(!m)return null;exporting=true;const key=outKey(m);let res=null;
+ const say=t=>{const e=$('#sProgT');if(e)e.textContent=t},bar=w=>{const b=$('#sProgB');if(b)b.style.width=w};
+ const pg=$('#sProg');if(pg)pg.hidden=false;say(m.kind==='video'?'Video renderen…':'Foto maken…');bar('0%');
+ document.querySelectorAll('#sExport,#sPlan').forEach(b=>b.disabled=true);
+ try{
+  stopPv();
+  const r=await renderOut(id,p=>{bar(Math.round(p*100)+'%');say(`Video renderen ${Math.round(p*100)}%`)});
+  bar('100%');say(`Klaar: ${mb(r.blob.size)} · uploaden…`);
+  let outId=null;
+  if(r.blob.size<=MAXUP)outId=await upload(r.blob,r.type);
+  else toast('Het bestand is groter dan '+Math.round(MAXUP/1048576)+' MB en kan niet worden gedeeld.');
+  const c=S.media[id];
+  if(c){
+   const np={...c,outId:outId||c.outId||'',outSize:r.blob.size,exported:Date.now()};
+   if(outId){np.outKey=key;np.outType=r.type}
+   if(c.kind==='video'&&!c.assetId&&outId)np.local=false;
+   put('media',id,np);
+   if(download&&c.itemId&&S.items[c.itemId]){const it=S.items[c.itemId];put('items',c.itemId,{...it,status:['idee','script','opname','montage','review'].includes(it.status)?'gepland':it.status})}
+  }
+  say(`Klaar: ${mb(r.blob.size)}${outId?' · gedeeld met het team':''}`);
+  if(download){
+   const fname=(kit().name+'-'+goal(m.goal).name+'-'+DESIGNS[m.pick][1]).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.'+r.ext;
+   if(downloads){try{await downloads.save({filename:fname,data:r.blob})}catch(x){if(x?.code!=='declined')toast(x?.code==='host_unavailable'?'Opslaan kan niet in deze app; open de planner in een browser.':'Opslaan lukte niet.')}}
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=fname;a.click();}
+  }
+  if(outId)res={outId,type:r.type};
+ }catch(err){say(String(err.message||'Bestand maken mislukt.'));if(!download)toast(String(err.message||'Bestand maken mislukt.'))}
+ exporting=false;if(SM===id){document.querySelectorAll('#sExport,#sPlan').forEach(b=>b.disabled=false);drawPreviews()}
+ return res;
+}
+function exportFromStudio(){return renderShare(SM,true)}
+
+/* ================= brand kit UI ================= */
+function renderKit(){
+ const k=kit();
+ for(const f of ['name','primary','secondary','accent','light','tags','place'])if(document.activeElement?.id!=='k-'+f)$('#k-'+f).value=k[f]||'';
+ $('#k-font').innerHTML=FONTS.map(f=>`<option${f===k.font?' selected':''}>${f}</option>`).join('');
+ const ls=LOCALBRAND.logo||blobUrl(k.logoId)||DEF.logo,ps=LOCALBRAND.pattern||blobUrl(k.patternId)||DEF.pat(k.patColor);$('#k-patColor').value=k.patColor||'goud';
+ $('#k-logoPv').src=ls||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';$('#k-patPv').src=ps||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+ const r=document.documentElement.style;r.setProperty('--band',k.primary);
+ const hex=k.primary.replace('#',''),L=(parseInt(hex.slice(0,2),16)*299+parseInt(hex.slice(2,4),16)*587+parseInt(hex.slice(4,6),16)*114)/1000;r.setProperty('--bandInk',L>150?'#16120f':'#ffffff');
+ kitPreview();
+}
+async function kitPreview(){
+ await brandReady();
+ $('#kitPv').innerHTML=DESIGNS.map(([k,n],i)=>`<div><canvas width="270" height="338"></canvas>${i+1}. ${n}</div>`).join('');
+ const heads=['','Gemaakt voor gelukshormonen','Je eerste training is gratis','Samen sterker','Start deze week'];
+ document.querySelectorAll('#kitPv canvas').forEach((c,i)=>drawDesign(c.getContext('2d'),c.width,c.height,null,0,0,{design:DESIGNS[i][0],headline:heads[i],branded:false}));
+}
+function readKit(){const k=kit();for(const f of ['name','primary','secondary','accent','light','tags','place'])k[f]=$('#k-'+f).value.trim();k.font=$('#k-font').value;k.patColor=$('#k-patColor').value;return k}
+$('#kitForm').addEventListener('input',()=>{S.brand={...S.brand,kit:readKit()};renderKitColors()});
+function renderKitColors(){const k=kit();document.documentElement.style.setProperty('--band',k.primary);kitPreview()}
+$('#kitForm').addEventListener('submit',e=>{e.preventDefault();put('brand','kit',readKit());toast('Huisstijl opgeslagen')});
+$('#kitReset').addEventListener('click',()=>{LOCALBRAND.logo='';LOCALBRAND.pattern='';put('brand','kit',{...readKit(),logoId:'',patternId:''});toast('Standaard Punt Uit-logo en patroon terug')});
+async function kitFile(e,which){
+ const f=e.target.files[0];if(!f)return;
+ const type=f.type==='image/svg+xml'?'image/svg+xml':f.type||'image/png';
+ LOCALBRAND[which]=URL.createObjectURL(f);renderKit();
+ const id=await upload(f,type);
+ if(id){put('brand','kit',{...readKit(),[which==='logo'?'logoId':'patternId']:id});toast(which==='logo'?'Logo opgeslagen':'Patroon opgeslagen')}
+ else toast('Alleen op dit apparaat gebruikt; je hebt Editor-rechten nodig om het te delen.');
+}
+$('#k-logo').addEventListener('change',e=>kitFile(e,'logo'));
+$('#k-pat').addEventListener('change',e=>kitFile(e,'pattern'));
+
+/* ================= planner (calendar, goals, board, team) ================= */
+function match(it){
+ if(P.fGoal&&it.goal!==P.fGoal)return false;
+ if(P.fWho&&it.owner!==P.fWho&&!Object.values(it.steps||{}).some(s=>s.who===P.fWho))return false;
+ if(P.q&&!(it.title||'').toLowerCase().includes(P.q.toLowerCase()))return false;
+ if(P.fLoc&&(it.loc||'alle')!==P.fLoc&&(it.loc||'alle')!=='alle')return false;
+ return true;
+}
+function eventsOn(day){
+ const out=[];
+ for(const it of items()){
+  if(!match(it))continue;
+  if(it.date===day)out.push({it,kind:'post'});
+  if(P.steps)for(const [k,n] of STEPS){const s=it.steps?.[k];if(s?.date===day&&(!P.fWho||s.who===P.fWho||it.owner===P.fWho))out.push({it,kind:'step',k,n,s})}
+ }
+ return out.sort((a,b)=>(a.kind==='post'?0:1)-(b.kind==='post'?0:1)||(a.it.time||'99').localeCompare(b.it.time||'99'));
+}
+const late=it=>it.status!=='live'&&Object.values(it.steps||{}).some(s=>s.date&&!s.done&&s.date<today());
+const nextStep=it=>{for(const [k,n] of STEPS){const s=it.steps?.[k];if(s&&s.date&&!s.done)return {k,n,...s}}return null};
+function monthItems(ref){const d=pd(ref),m=d.getMonth(),y=d.getFullYear();return items().filter(i=>{if(!i.date)return false;const x=pd(i.date);return x.getMonth()===m&&x.getFullYear()===y})}
+function renderMix(){
+ const d=pd(P.cur),list=monthItems(P.cur);
+ $('#mixTitle').textContent='Doelmix '+MON[d.getMonth()]+' '+d.getFullYear()+': '+list.length+' posts gepland';
+ const tot=Math.max(list.length,GOALS.reduce((a,g)=>a+(+goal(g.id).target||0),0),1);
+ $('#mixBar').innerHTML=GOALS.map(g=>{const n=list.filter(i=>i.goal===g.id).length;return n?`<i style="width:${n/tot*100}%;background:${g.c}" title="${esc(g.name)}: ${n}"></i>`:''}).join('');
+ $('#mixLbl').innerHTML=GOALS.map(g=>{const G=goal(g.id),n=list.filter(i=>i.goal===g.id).length;return `<span><i class="dot" style="--g:${g.c}"></i>${esc(G.name)} ${n}/${+G.target||0}</span>`}).join('');
+}
+function chip(e){
+ const g=goal(e.it.goal);
+ if(e.kind==='post')return `<button type="button" class="chip" draggable="true" data-drag="${esc(e.it.id)}" data-id="${esc(e.it.id)}" style="--g:${g.c}" title="${esc(e.it.title)}"><i class="dot"></i><b>${e.it.time?esc(e.it.time)+' ':''}${esc(e.it.title||'Zonder titel')}</b></button>`;
+ return `<button type="button" class="chip step${e.s.done?' done':''}" data-id="${esc(e.it.id)}" style="--g:${g.c}" title="${esc(e.n+': '+e.it.title)}"><b>${esc(e.n)}: ${esc(e.it.title||'')}</b></button>`;
+}
+function card(e){
+ const it=e.it,g=goal(it.goal),post=e.kind==='post',who=post?it.owner:e.s.who,t=post&&it.mediaId?thumbUrl(it.mediaId):'';
+ return `<button type="button" class="card" data-id="${esc(it.id)}"${post?` draggable="true" data-drag="${esc(it.id)}"`:''} style="--g:${g.c}">
+  ${t?`<img class="tm" src="${esc(t)}" alt="">`:''}
+  <span class="tag"><i class="dot"></i>${post?esc(g.name):esc(e.n)}${post&&it.time?' · '+esc(it.time):''}</span>
+  <span class="t">${esc(it.title||'Zonder titel')}</span>
+  <span class="m">${post?esc((it.channels||[]).join(', ')):(e.s.done?'Klaar':'Te doen')}${who?` <span class="av" style="--c:${mCol(who)}" title="${esc(mName(who))}">${esc(ini(mName(who)))}</span>`:''}${post&&late(it)?' <span class="pill late">Achter op planning</span>':''}${post?igBadge(it):''}</span></button>`;
+}
+const wk=d=>{const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-dow(d));const f=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-f)/864e5-3+dow(f))/7)};
+function renderCal(){
+ const d=pd(P.cur),t=today();
+ document.querySelectorAll('#calSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.view));
+ const el=$('#cal'),bord=P.view==='bord';el.hidden=bord;$('#board').hidden=!bord;
+ if(bord){$('#calTitle').textContent='Productie';renderBoard();return}
+ if(P.view==='maand'){
+  $('#calTitle').textContent=MON[d.getMonth()][0].toUpperCase()+MON[d.getMonth()].slice(1)+' '+d.getFullYear();
+  const first=new Date(d.getFullYear(),d.getMonth(),1),start=addD(first,-dow(first));
+  const weeks=Math.ceil((dow(first)+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/7);
+  let h=DAY.map(x=>`<div class="hd">${x}</div>`).join('');
+  for(let i=0;i<weeks*7;i++){const c=addD(start,i),k=ds(c),ev=eventsOn(k);
+   h+=`<div class="cell${c.getMonth()!==d.getMonth()?' out':''}${k===t?' now':''}" data-d="${k}" data-drop="${k}" role="button" tabindex="0" aria-label="${c.getDate()} ${MON[c.getMonth()]}, ${ev.length} items"><button type="button" class="dn" data-day="${k}">${c.getDate()}</button>${ev.slice(0,3).map(chip).join('')}${ev.length>3?`<button type="button" class="more" data-day="${k}">+${ev.length-3} meer</button>`:''}</div>`}
+  el.innerHTML=`<div class="mgrid">${h}</div>`+emptyHint();
+ }else if(P.view==='week'){
+  const s=addD(d,-dow(d)),e=addD(s,6);
+  $('#calTitle').textContent='Week '+wk(s)+' · '+s.getDate()+' '+MON[s.getMonth()].slice(0,3)+' – '+e.getDate()+' '+MON[e.getMonth()].slice(0,3);
+  let h='';for(let i=0;i<7;i++){const c=addD(s,i),k=ds(c),ev=eventsOn(k);
+   h+=`<div class="wcol${k===t?' now':''}" data-drop="${k}"><h3><button type="button" class="dn" data-day="${k}">${DAYL[i]} ${c.getDate()}</button><span class="pill">${ev.filter(x=>x.kind==='post').length}</span></h3>${ev.map(card).join('')}<button type="button" class="add" data-new="${k}">+ Toevoegen</button></div>`}
+  el.innerHTML=`<div class="wgrid">${h}</div>`+emptyHint();
+ }else{
+  $('#calTitle').textContent=DAYL[dow(d)][0].toUpperCase()+DAYL[dow(d)].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()];
+  const ev=eventsOn(P.cur),posts=ev.filter(x=>x.kind==='post'),steps=ev.filter(x=>x.kind==='step');
+  el.innerHTML=`<div class="dlist" data-drop="${P.cur}">${posts.map(dcard).join('')||'<div class="empty"><h3>Niets gepland op deze dag</h3><p>Plan een post en kies vooraf wat hij moet opleveren.</p><div class="bar"><button type="button" class="btn pri" data-pick="'+P.cur+'">+ Foto of video</button><button type="button" class="btn ghost" data-new="'+P.cur+'">+ Planning zonder bestand</button></div></div>'}
+   ${steps.length?`<h3 style="font-size:20px;margin-top:10px">Productie vandaag</h3>${steps.map(card).join('')}`:''}
+   ${posts.length?`<button type="button" class="add" data-new="${P.cur}">+ Nog een post op deze dag</button>`:''}</div>`;
+ }
+}
+function dcard(e){
+ const it=e.it,g=goal(it.goal),st=ST.find(s=>s[0]===it.status)?.[1]||'Idee',ns=nextStep(it),t=it.mediaId?thumbUrl(it.mediaId):'';
+ return `<button type="button" class="dcard${t?' hasm':''}" data-id="${esc(it.id)}" style="--g:${g.c}">${t?`<img src="${esc(t)}" alt="">`:''}<div>
+  <div class="top"><span class="tag"><i class="dot"></i>${esc(g.name)}${it.format?' · '+esc(it.format):''}</span><span><span class="pill">${it.time?esc(it.time)+' · ':''}${esc(st)}</span>${igBadge(it)}</span></div>
+  <div class="body"><span class="why">${esc(it.title||'Zonder titel')}</span>
+  <span>${esc(sentence(it))}</span>
+  ${it.cta?`<span><strong>Call to action:</strong> ${esc(it.cta)}</span>`:''}
+  <span style="font-size:14px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center">${it.owner?`<span class="av" style="--c:${mCol(it.owner)}">${esc(ini(mName(it.owner)))}</span>${esc(mName(it.owner))}`:'Nog geen eigenaar'}${ns?' · Volgende stap: '+esc(ns.n)+' '+esc(short(ns.date)):''}${late(it)?' <span class="pill late">Achter op planning</span>':''}</span></div></div></button>`;
+}
+function sentence(it){
+ const g=goal(it.goal);const t=(it.type||'post').toLowerCase();
+ const ch=(it.channels||[]).length?' via '+it.channels.join(', '):'';
+ const k=it.kpi||g.kpis[0];
+ const dd=dest(it.dest);const k2=dd?.metric||k;
+ return `Deze ${t} moet ${it.kpiTarget?it.kpiTarget+' ':''}${k2.toLowerCase()} opleveren${dd?' via '+destShort(dd,it.loc):ch}.`+(it.result!==''&&it.result!=null?` Resultaat: ${it.result}${it.kpiTarget?(+it.result>=+it.kpiTarget?' (target gehaald)':' (target niet gehaald)'):''}.`:'');
+}
+function emptyHint(){return items().length?'':`<div class="empty" style="margin-top:16px"><h3>Nog geen content gepland</h3><p>Sleep een foto of video op een dag, ga naar de Studio, of laad een voorbeeldplanning om te zien hoe het werkt.</p><div class="bar"><button type="button" class="btn pri" data-pick="${P.cur}">+ Foto of video</button><button type="button" class="btn ghost" id="sampleBtn">Voorbeeldplanning laden</button></div></div>`}
+function renderGoals(){
+ const d=pd(P.cur),list=monthItems(P.cur);
+ $('#goalTitle').textContent='Resultaten · '+MON[d.getMonth()];
+ $('#goals').innerHTML=GOALS.map(g0=>{const g=goal(g0.id),l=list.filter(i=>i.goal===g.id),n=l.length,tg=+g.target||0;
+  const meas=l.filter(i=>i.result!==''&&i.result!=null&&i.kpiTarget),hit=meas.filter(i=>+i.result>=+i.kpiTarget).length;
+  return `<article class="goal" style="--g:${g.c}"><div class="gh"><h3>${esc(g.name)}</h3><p>${esc(g.why)}</p></div>
+  <div class="gb"><div class="big">${n}<small> / ${tg} posts deze maand</small></div><div class="meter"><i style="width:${tg?Math.min(100,n/tg*100):0}%"></i></div>
+  <dl><dt>Meten op</dt><dd>${esc(g.kpis.join(', '))}</dd><dt>Formats</dt><dd>${esc(g.formats.join(', '))}</dd><dt>Gemeten</dt><dd>${meas.length?`${hit} van ${meas.length} posts haalden hun target`:'Nog geen resultaten ingevuld'}</dd></dl></div>
+  <div class="gf"><label class="fl" style="font-size:13px">Target per maand<input type="number" min="0" max="60" id="t-${g.id}" data-goal="${g.id}" value="${tg}"></label><button type="button" class="btn sm" data-tile="${g.id}" style="margin-left:auto;align-self:flex-end">+ Foto of video</button></div></article>`}).join('');
+}
+function renderBoard(){
+ const its=items().filter(i=>!P.fWho||i.owner===P.fWho||Object.values(i.steps||{}).some(s=>s.who===P.fWho));
+ $('#board').innerHTML=ST.map(([k,n],si)=>{const l=its.filter(i=>(i.status||'idee')===k).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+  return `<div class="lane"><h3>${n}<span class="pill">${l.length}</span></h3>${l.map(it=>{const g=goal(it.goal),ns=nextStep(it);
+   return `<div style="display:grid;gap:4px"><button type="button" class="card" data-id="${esc(it.id)}" style="--g:${g.c}"><span class="tag"><i class="dot"></i>${esc(g.name)}</span><span class="t">${esc(it.title||'Zonder titel')}</span><span class="m">${it.date?'Live '+esc(short(it.date)):'Geen datum'}${ns?' · '+esc(ns.n)+' '+esc(short(ns.date)):''}${it.owner?` <span class="av" style="--c:${mCol(it.owner)}">${esc(ini(mName(it.owner)))}</span>`:''}${late(it)?' <span class="pill late">Te laat</span>':''}</span></button>
+   <div class="mv">${si>0?`<button type="button" data-mv="${esc(it.id)}" data-to="${ST[si-1][0]}" aria-label="Terug naar ${ST[si-1][1]}">‹</button>`:''}${si<ST.length-1?`<button type="button" data-mv="${esc(it.id)}" data-to="${ST[si+1][0]}" aria-label="Door naar ${ST[si+1][1]}">›</button>`:''}</div></div>`}).join('')||'<p class="hint" style="padding:4px">Leeg</p>'}</div>`}).join('');
+}
+function renderTeam(){
+ const t=today(),lim=ds(addD(new Date(),14)),mem=Object.entries(S.team).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
+ $('#team').innerHTML=mem.map(([id,m])=>{
+  const tasks=[];for(const it of items()){if(it.owner===id&&it.date&&it.date>=t&&it.date<=lim&&it.status!=='live')tasks.push([it.date,'Live: '+it.title,it.id]);
+   for(const [k,n] of STEPS){const s=it.steps?.[k];if(s?.who===id&&!s.done&&s.date&&s.date<=lim)tasks.push([s.date,n+': '+it.title,it.id,s.date<t])}}
+  tasks.sort((a,b)=>a[0].localeCompare(b[0]));
+  return `<article class="tm"><div class="h"><span class="av" style="--c:${esc(m.color||'#777')}">${esc(ini(m.name))}</span><div><h3 style="font-size:20px">${esc(m.name)}</h3><span class="hint">${esc(m.role||'Teamlid')}</span></div></div>
+  <strong style="font-size:14px">Komende 14 dagen · ${tasks.length} taken</strong>
+  <ul>${tasks.slice(0,8).map(x=>`<li><span class="pill${x[3]?' late':''}">${esc(short(x[0]))}</span><button type="button" class="more" data-id="${esc(x[2])}" style="font-size:14px;color:var(--ink)">${esc(x[1])}</button></li>`).join('')||'<li class="hint">Geen open taken</li>'}</ul>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm ghost" data-who="${esc(id)}">Bekijk in kalender</button><button type="button" class="btn sm ghost danger" data-delm="${esc(id)}">Verwijderen</button></div></article>`}).join('')||'<div class="empty"><h3>Nog geen teamleden</h3><p>Voeg de mensen toe die content maken. Daarna kun je ze per post en per productiestap koppelen.</p></div>';
+}
+function renderFilters(){
+ const go=`<option value="">Alle doelen</option>`+GOALS.map(g=>`<option value="${g.id}">${esc(goal(g.id).name)}</option>`).join('');
+ const wo=`<option value="">Iedereen</option>`+Object.entries(S.team).map(([id,m])=>`<option value="${esc(id)}">${esc(m.name)}</option>`).join('');
+ $('#fGoal').innerHTML=go;$('#fGoal').value=P.fGoal;
+ $('#fWho').innerHTML=wo;$('#fWho').value=S.team[P.fWho]?P.fWho:'';
+ $('#fLoc').innerHTML='<option value="">Alle locaties</option>'+LOCS.slice(1).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');$('#fLoc').value=P.fLoc||'';
+ $('#fSteps').checked=P.steps;
+}
+const VIEWS=['vandaag','maken','planning','resultaten','instellingen'];
+const OLDV={studio:'maken',kalender:'planning',doelen:'resultaten',productie:'planning',team:'instellingen',merk:'instellingen'};
+function route(){let h=(location.hash||'#vandaag').slice(1);if(OLDV[h]){if(h==='team'||h==='merk')SET=h;if(h==='productie')P.view='bord';h=OLDV[h]}const v=VIEWS.includes(h)?h:'vandaag';renderSet();
+ for(const s of VIEWS)$('#v-'+s).hidden=s!==v;
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+let kitRendered='';
+function render(){
+ $('#clearSamples').hidden=!Object.values(S.items).some(v=>v.sample)&&!Object.values(S.team).some(v=>v.sample)&&!Object.values(S.camps).some(v=>v.sample);
+ renderMix();renderFilters();renderCal();renderGoals();renderBoard();renderTeam();renderTray();renderToday();renderCamps();renderWorks();renderDests();
+ const kk=JSON.stringify(S.brand.kit||{});if(kk!==kitRendered){kitRendered=kk;renderKit()}
+}
+
+/* ================= vandaag ================= */
+const isLive=it=>it.status==='live'||!!it.posted;
+/* automatisch plaatsen: status per Instagram-account (alleen in de online planner) */
+const igPosts=id=>window.PU?(PU.posts||[]).filter(p=>p.item_id===id&&p.status!=='geannuleerd'):[];
+function when(iso){try{const d=new Date(iso);return d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Amsterdam'})+' om '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'})}catch(e){return ''}}
+function igBadge(it){
+ const ps=igPosts(it.id);if(!ps.length)return '';
+ const err=ps.find(p=>p.status==='fout'),busy=ps.find(p=>p.status==='bezig'||p.status==='verwerken'),plan=ps.find(p=>p.status==='gepland');
+ if(err)return ` <span class="pill bad" title="${esc(err.fout||'')}">Plaatsen mislukt</span>`;
+ if(busy)return ' <span class="pill auto">Wordt geplaatst…</span>';
+ if(plan)return ` <span class="pill auto" title="Wordt automatisch geplaatst op ${esc(ps.map(p=>'@'+p.account).join(' en '))}">Automatisch</span>`;
+ return ps.some(p=>p.status==='geplaatst')?' <span class="pill okp">Op Instagram ✓</span>':'';
+}
+function igDetail(id){
+ return igPosts(id).map(p=>{const a='@'+esc(p.account);
+  if(p.status==='geplaatst')return `<span class="dline"><b>${a}:</b> geplaatst ✓${p.permalink?` · <a href="${esc(p.permalink)}" target="_blank" rel="noopener">bekijk post</a>`:''}</span>`;
+  if(p.status==='fout')return `<span class="dline warnline"><b>${a}:</b> plaatsen mislukt: ${esc(p.fout||'onbekende fout')}. Sla de post opnieuw op om het nog eens te proberen.</span>`;
+  if(p.status==='gepland')return `<span class="dline"><b>${a}:</b> wordt automatisch geplaatst ${esc(when(p.gepland_op))}</span>`;
+  return `<span class="dline"><b>${a}:</b> wordt nu geplaatst…</span>`}).join('');
+}
+function plMsg(pl){
+ const ps=(pl.posts||[]).filter(p=>p.status==='gepland');
+ if(pl.automatisch&&ps.length)return 'Wordt automatisch geplaatst op '+ps.map(p=>'@'+p.account).join(' en ')+', '+when(ps[0].gepland_op)+(pl.reden?' · '+pl.reden:'');
+ return 'Opgeslagen, maar niet automatisch: '+(pl.reden||'controleer datum, kanaal en bestand.');
+}
+function autoBox(m,it){
+ const on=m.auto??it?.autoPost??true;
+ return `<div class="autobox"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="s-auto"${on?' checked':''}><b>Automatisch plaatsen op Instagram</b></label>
+  <span class="hint">De planner plaatst deze post zelf op de gekozen dag en tijd op de aangevinkte IG-accounts.${m.kind==='video'?' De video wordt eerst als MP4 gemaakt; dat duurt ongeveer even lang als de video.':''}</span>
+  ${m.itemId?igDetail(m.itemId):''}</div>`;
+}
+function edAuto(it,id){
+ const has=!!(it.igMedia&&it.igMedia.length);
+ return `<div class="autobox"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f-auto"${it.autoPost&&has?' checked':''}${has?'':' disabled'}><b>Automatisch plaatsen op Instagram</b></label>
+  <span class="hint">${has?'Staat de status op Gepland, dan plaatst de planner deze post zelf op de gekozen dag en tijd.':'Maak eerst het bestand in de studio en kies daar Inplannen; dan kan de planner deze post zelf plaatsen.'}</span>${id?igDetail(id):''}</div>`;
+}
+const ago=s=>Math.round((pd(today())-pd(s))/864e5);
+function postFile(it){
+ const m=it.mediaId&&S.media[it.mediaId];if(!m)return '';
+ if(m.outId)return `<a class="btn sm pri" href="${esc(blobUrl(m.outId))}" download="${esc(slug(it.title)||'post')}">Bestand opslaan</a>`;
+ return `<button type="button" class="btn sm pri" data-media="${esc(it.mediaId)}">Bestand maken</button>`;
+}
+function todayCard(it,overdue){
+ const g=goal(it.goal),d=dest(it.dest),t=it.mediaId?thumbUrl(it.mediaId):'',tl=it.link||trackUrl(d,it.loc,{camp:it.camp,goalId:it.goal,title:it.title,channel:(it.channels||[])[0]});
+ const acc=accOf(it.loc);
+ return `<article class="post${t?'':' nom'}" style="--g:${g.c}">${t?`<img src="${esc(t)}" alt="">`:''}<div class="pb">
+  <span class="tag"><i class="dot"></i>${esc(g.name)} · ${esc((IGT.find(x=>x[0]===it.igType)||[,it.type||'Post'])[1])} · ${esc(locName(it.loc))}</span>
+  <span class="t">${it.time?esc(it.time)+' · ':''}${esc(it.title||'Zonder titel')}</span>
+  ${overdue?`<span class="warnline">Stond op ${esc(short(it.date))} en is nog niet geplaatst</span>`:''}
+  <span class="dline"><b>Kanaal:</b> ${esc((it.channels||[]).join(', ')||'IG @'+acc)}${it.collab?` · <b>Samen met</b> ${esc(it.collab)}`:''}</span>
+  ${igDetail(it.id)}
+  ${d?`<span class="dline"><b>Call to action:</b> ${esc(destShort(d,it.loc))}${d.owner&&mName(d.owner)?` · opvolgen: ${esc(mName(d.owner))}`:''}</span>`:''}
+  ${tl?`<span class="dline"><b>${it.igType==='story'?'Link-sticker':'Link in bio'}:</b> <code style="word-break:break-all">${esc(tl)}</code> <button type="button" class="btn sm ghost" data-copy="${esc(tl)}">Kopieer link</button></span>`:''}
+  <div class="act">${postFile(it)}<button type="button" class="btn sm" data-copypost="${esc(it.id)}">Kopieer tekst</button><a class="btn sm" href="https://www.instagram.com/${acc}/" target="_blank" rel="noopener">Open Instagram</a><button type="button" class="btn sm ghost" data-posted="${esc(it.id)}">Geplaatst ✓</button><button type="button" class="btn sm ghost" data-id="${esc(it.id)}">Details</button></div>
+ </div></article>`;
+}
+function bioLinks(acc){
+ const t=today(),act=camps().filter(c=>c.start<=t&&(!c.end||c.end>=t)&&(c.acc||'gympuntuit')===acc&&dest(c.dest));
+ const out=[];const seen=new Set();
+ for(const c of act){const d=dest(c.dest);const u=trackUrl(d,c.loc,{camp:c.id,channel:'instagram'});if(u&&!seen.has(u)){seen.add(u);out.push([c.name,u,true])}}
+ for(const [id,d] of destList()){if(!d.bio||d.type==='dm')continue;if(acc==='crossfitpuntuit'&&id==='crossfit')continue;
+  const loc=acc==='crossfitpuntuit'?'hl':'alle';const u=d.type==='web'?trackUrl(d,loc,{goalId:'bio',title:slug(d.name)}):destUrl(d,loc);
+  if(u&&![...seen].some(x=>x.split('?')[0]===u.split('?')[0])){seen.add(u);out.push([d.name,u,false])}}
+ return out.slice(0,5);
+}
+function renderToday(){
+ const t=today(),all=items();
+ const opts='<option value="">Kies je naam</option>'+Object.entries(S.team).map(([i,m])=>`<option value="${esc(i)}"${i===ME?' selected':''}>${esc(m.name)}</option>`).join('');
+ $('#meSel').innerHTML=opts;
+ const d=new Date(),h=d.getHours();
+ $('#helloT').textContent=(h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond')+(ME&&mName(ME)?' '+mName(ME):'')+' · '+DAYL[dow(d)]+' '+d.getDate()+' '+MON[d.getMonth()];
+ const due=all.filter(i=>i.date&&!isLive(i)&&(i.date===t||(i.date<t&&ago(i.date)<=7))).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+ $('#liveN').textContent=due.length;
+ $('#todayPosts').innerHTML=due.map(i=>todayCard(i,i.date<t)).join('')||'<p class="hint">Niets te plaatsen vandaag. Kijk bij Komende 7 dagen wat eraan komt.</p>';
+ // results
+ const need=[];
+ for(const i of all){if(!i.date||i.date>t||!isLive(i))continue;const a=ago(i.date);if(a>=7&&(i.res7===''||i.res7==null))need.push([i,'res7',7]);else if(a>=2&&(i.res2===''||i.res2==null))need.push([i,'res2',2])}
+ $('#resN').textContent=need.length;
+ $('#resList').innerHTML=need.slice(0,12).map(([i,f,n])=>{const g=goal(i.goal),k=dest(i.dest)?.metric||i.kpi||g.kpis[0];
+  return `<label class="res" style="--g:${g.c}"><span><span class="tag"><i class="dot"></i>${esc(g.name)} · na ${n} dagen</span><br><b>${esc(i.title||'Zonder titel')}</b><br>${esc(k)}${i.kpiTarget?` (target ${esc(i.kpiTarget)})`:''}</span><input type="number" min="0" inputmode="numeric" data-res="${esc(i.id)}" data-f="${f}" aria-label="${esc(k)} na ${n} dagen"></label>`}).join('')||'<p class="hint">Alles is ingevuld.</p>';
+ // week
+ const wk=[];for(let n=1;n<=7;n++){const k=ds(addD(new Date(),n));for(const i of all)if(i.date===k)wk.push(i)}
+ $('#weekList').innerHTML=wk.map(i=>{const g=goal(i.goal),d=dest(i.dest);return `<button type="button" class="card" data-id="${esc(i.id)}" style="--g:${g.c}"><span class="tag"><i class="dot"></i>${esc(short(i.date))}${i.time?' · '+esc(i.time):''} · ${esc(g.name)}</span><span class="t">${esc(i.title||'Zonder titel')}</span><span class="m">${d?'CTA: '+esc(destShort(d,i.loc)):'Geen call to action'}${i.mediaId?'':' · <span class="pill late">Nog geen beeld</span>'}${i.owner?` <span class="av" style="--c:${mCol(i.owner)}">${esc(ini(mName(i.owner)))}</span>`:''}</span></button>`}).join('')||'<p class="hint">Nog niets gepland voor de komende week.</p>';
+ // bio
+ $('#bioBox').innerHTML=ACCOUNTS.map(([acc,lbl])=>{const L=bioLinks(acc);return `<div class="bio"><h3 style="font-size:19px">Links in bio ${esc(lbl.replace('IG ',''))}</h3><p style="margin:0;font-size:14px">Zo moeten de links in de bio nu staan (max 5). Instellen: Profiel bewerken → Links.</p>${L.map(([n,u,c],ix)=>`<div style="display:grid;gap:4px"><b style="font-size:14px">${ix+1}. ${esc(n)}${c?' · lopende campagne':''}</b><code>${esc(u)}</code><button type="button" class="btn sm" data-copy="${esc(u)}" style="justify-self:start">Kopieer</button></div>`).join('')||'<p style="margin:0">Nog geen links. Zet bij Instellingen → Bestemmingen een vinkje bij "In de Instagram-bio".</p>'}</div>`}).join('');
+ // my tasks
+ const tasks=[];
+ if(ME){const lim=ds(addD(new Date(),14));for(const it of all){
+  if(it.owner===ME&&it.date&&it.date>=t&&it.date<=lim&&!isLive(it))tasks.push({d:it.date,txt:'Live: '+(it.title||''),id:it.id});
+  for(const [k,n] of STEPS){const s=it.steps?.[k];if(s?.who===ME&&!s.done&&s.date&&s.date<=lim)tasks.push({d:s.date,txt:n+': '+(it.title||''),id:it.id,step:k,late:s.date<t})}}}
+ tasks.sort((a,b)=>a.d.localeCompare(b.d));
+ $('#myT').textContent=ME&&mName(ME)?'Taken van '+mName(ME):'Mijn taken';
+ $('#myTasks').innerHTML=!ME?'<li class="hint">Kies bovenaan je naam, dan zie je hier jouw taken.</li>':tasks.slice(0,10).map(x=>`<li>${x.step?`<input type="checkbox" data-stepdone="${esc(x.id)}" data-k="${x.step}" aria-label="Klaar">`:''}<span class="pill${x.late?' late':''}">${esc(short(x.d))}</span><button type="button" class="more" data-id="${esc(x.id)}" style="text-align:left">${esc(x.txt)}</button></li>`).join('')||'<li class="hint">Geen open taken de komende 14 dagen.</li>';
+ // gaps
+ const list=monthItems(t);
+ $('#gaps').innerHTML=GOALS.map(g0=>{const g=goal(g0.id),n=list.filter(i=>i.goal===g.id).length,m=(+g.target||0)-n;return m>0?`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:15px"><span><i class="dot" style="--g:${g.c}"></i> <b>${esc(g.name)}</b>: nog ${m} ${m===1?'post':'posts'}</span><button type="button" class="btn sm ghost" data-tile="${g.id}">+ Maken</button></div>`:''}).join('')||'<p class="hint">Alle doelen voor deze maand zijn gevuld.</p>';
+}
+$('#meSel').addEventListener('change',e=>{ME=e.target.value;try{localStorage.setItem('cp-me',ME)}catch(x){}renderToday()});
+$('#v-vandaag').addEventListener('change',e=>{
+ const r=e.target.dataset.res;if(r){const it=S.items[r];if(!it)return;const v=e.target.value;const np={...it,[e.target.dataset.f]:v};np.result=(np.res7!==''&&np.res7!=null)?np.res7:np.res2;put('items',r,np);toast('Cijfer opgeslagen');return}
+ const sd=e.target.dataset.stepdone;if(sd){const it=S.items[sd],k=e.target.dataset.k;if(!it)return;put('items',sd,{...it,steps:{...it.steps,[k]:{...it.steps[k],done:true}}});toast('Taak afgevinkt',()=>put('items',sd,it))}
+});
+async function copyTxt(s,msg){try{await navigator.clipboard.writeText(s);toast(msg||'Gekopieerd')}catch(x){toast('Kopiëren werd geweigerd door de browser.')}}
+
+/* ================= resultaten ================= */
+function campStats(c){const l=items().filter(i=>i.camp===c.id);const sum=l.reduce((a,i)=>a+(+i.result||0),0);return {l,sum}}
+function renderCamps(){
+ const t=today(),cs=camps().sort((a,b)=>(b.start||'').localeCompare(a.start||''));
+ $('#camps').innerHTML=cs.map(c=>{const g=goal(c.goal),d=dest(c.dest),{l,sum}=campStats(c),tg=+c.target||0,act=c.start<=t&&(!c.end||c.end>=t);
+  return `<article class="camp" style="--g:${g.c}"><span class="tag"><i class="dot"></i>${esc(g.name)} · ${esc(locName(c.loc))}${act?' · <b>loopt nu</b>':''}</span><h3>${esc(c.name)}</h3>
+  <span class="hint">${c.start?esc(short(c.start)):''}${c.end?' – '+esc(short(c.end)):''}</span>
+  ${d?`<span class="dline"><b>Bestemming:</b> ${esc(destShort(d,c.loc))}</span>`:''}
+  <div class="big" style="font-size:30px;font-weight:800">${sum}<small style="font-size:15px;font-weight:600"> / ${tg} ${esc((c.metric||d?.metric||'resultaat').toLowerCase())}</small></div>
+  <div class="meter"><i style="width:${tg?Math.min(100,sum/tg*100):0}%"></i></div>
+  <span class="hint">${l.length} ${l.length===1?'post':'posts'} · ${l.filter(isLive).length} geplaatst</span>
+  <div class="act" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm" data-campadd="${esc(c.id)}">+ Post voor deze campagne</button><button type="button" class="btn sm ghost" data-camp="${esc(c.id)}">Bewerken</button></div></article>`}).join('')||'<div class="empty" style="grid-column:1/-1"><h3>Nog geen campagnes</h3><p>Maak bijvoorbeeld een januari proefles-actie met een target van 50 aanvragen.</p></div>';
+}
+function renderWorks(){
+ const m=items().filter(i=>i.result!==''&&i.result!=null&&+i.kpiTarget>0);
+ const block=(title,key,label,col)=>{const grp={};for(const i of m){const k=key(i);if(!k)continue;(grp[k]=grp[k]||[]).push(+i.result/+i.kpiTarget)}
+  const rows=Object.entries(grp).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
+  return `<div class="panel"><h3>${title}</h3>${rows.length?`<div class="wk">${rows.map(([k,a,n])=>`<div class="r" style="--g:${col(k)}"><span>${esc(label(k))} <span class="cnt2">(${n})</span></span><i style="width:${Math.max(4,a/mx*100)}%"></i><span>${Math.round(a*100)}%</span></div>`).join('')}</div>`:'<p class="hint">Nog geen cijfers. Vul ze in op Vandaag.</p>'}</div>`};
+ const slot=i=>{const h=parseInt(i.time||'',10);return isNaN(h)?'':h<12?'ochtend':h<17?'middag':'avond'};
+ $('#works').innerHTML=block('Per doel',i=>i.goal,k=>goal(k).name,k=>goal(k).c)+
+  block('Per design',i=>{const md=i.mediaId&&S.media[i.mediaId];return md?DESIGNS[md.pick||0][1]:''},k=>k,()=>'var(--band)')+
+  block('Per soort post',i=>i.igType||'',k=>(IGT.find(x=>x[0]===k)||[,k])[1],()=>'var(--band)')+
+  block('Per tijdstip',slot,k=>k[0].toUpperCase()+k.slice(1),()=>'var(--band)');
+}
+let campId=null;
+function openCamp(id){
+ campId=id||null;const c=id?S.camps[id]:{name:'',goal:'cta',dest:'proefles',loc:'alle',acc:'gympuntuit',start:today(),end:ds(addD(new Date(),30)),target:'',metric:''};
+ const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
+ $('#cfrm').innerHTML=`<div class="dh" style="--g:${goal(c.goal).c}"><h2>${id?'Campagne bewerken':'Nieuwe campagne'}</h2><p class="sum">Eén actie, één bestemming, één target. Posts koppel je in Maken.</p></div>
+ <div class="db"><fieldset>
+  <label class="fl">Naam<input id="c-name" value="${esc(c.name)}" placeholder="bijv. Januari proefles-actie" required></label>
+  <div class="row"><label class="fl">Doel<select id="c-goal">${GOALS.map(g=>opt(g.id,goal(g.id).name,c.goal)).join('')}</select></label>
+  <label class="fl">Bestemming<select id="c-dest"><option value="">Geen</option>${destList().map(([k,d])=>opt(k,d.name,c.dest)).join('')}</select></label></div>
+  <div class="row"><label class="fl">Locatie<select id="c-loc">${LOCS.map(([k,n])=>opt(k,n,c.loc)).join('')}</select></label>
+  <label class="fl">Instagram-account<select id="c-acc">${ACCOUNTS.map(([k,n])=>opt(k,n,c.acc||'gympuntuit')).join('')}</select></label></div>
+  <div class="row"><label class="fl">Start<input type="date" id="c-start" value="${esc(c.start)}"></label><label class="fl">Einde<input type="date" id="c-end" value="${esc(c.end)}"></label><label class="fl">Target<input type="number" min="0" id="c-target" value="${esc(c.target)}" placeholder="bijv. 50"></label></div>
+  <label class="fl">Meten op<input id="c-metric" value="${esc(c.metric)}" placeholder="${esc(dest(c.dest)?.metric||'bijv. Proefles-aanvragen')}"></label>
+ </fieldset></div>
+ <div class="df"><div class="sp">${id?'<button type="button" class="btn sm ghost danger" id="cDel">Verwijderen</button>':''}</div><button type="button" class="btn ghost" id="cCancel">Annuleren</button><button type="submit" class="btn pri">Opslaan</button></div>`;
+ $('#cdlg').showModal();
+}
+$('#cfrm').addEventListener('change',e=>{if(e.target.id==='c-loc')$('#c-acc').value=e.target.value==='hl'?'crossfitpuntuit':'gympuntuit';if(e.target.id==='c-dest')$('#c-metric').placeholder=dest(e.target.value)?.metric||''});
+$('#cfrm').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='cCancel')$('#cdlg').close();
+ if(t.id==='cDel'){const id=campId,c=S.camps[id];$('#cdlg').close();del('camps',id);toast('Campagne verwijderd',()=>put('camps',id,c))}});
+$('#cfrm').addEventListener('submit',e=>{e.preventDefault();const v=x=>$('#c-'+x).value.trim();if(!v('name')){$('#c-name').focus();return}
+ const id=campId||uid();put('camps',id,{...(S.camps[id]||{}),name:v('name'),goal:v('goal'),dest:v('dest'),loc:v('loc'),acc:v('acc'),start:v('start'),end:v('end'),target:v('target'),metric:v('metric')||dest(v('dest'))?.metric||''});$('#cdlg').close();toast('Campagne opgeslagen')});
+
+/* ================= instellingen: bestemmingen ================= */
+let SET='dest';try{SET=localStorage.getItem('cp-set')||'dest'}catch(e){}
+function renderSet(force){for(const k of ['ig','dest','team','merk'])$('#set-'+k).hidden=k!==SET;document.querySelectorAll('#setSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===SET));if(SET==='ig'&&(force||!$('#igPanel').dataset.done))renderIg()}
+async function renderIg(){
+ const el=$('#igPanel');el.dataset.done='1';
+ if(!window.PU){el.innerHTML='<p class="hint">Automatisch plaatsen op Instagram werkt in de online planner van het team.</p>';return}
+ el.innerHTML=`<div class="autobox"><h3 style="margin:0">Gekoppelde Instagram-accounts</h3><div id="igAcc"><p class="hint">Laden…</p></div>
+  <p class="hint">Posts met “Automatisch plaatsen” en status Gepland gaan op de ingeplande dag en tijd vanzelf online. Je ziet bij elke post of het gelukt is.</p>
+  <div class="bar" style="margin:0"><a class="btn sm" id="igKoppel" href="${esc(PU.koppellink)}" target="_blank" rel="noopener">Account koppelen of opnieuw koppelen</a></div></div>
+ <form class="autobox" id="tcFrm" style="margin-top:14px"><h3 style="margin:0">Teamcode</h3>
+  <label class="fl">Huidige teamcode<input id="tc-oud" type="password" autocomplete="current-password" required></label>
+  <label class="fl">Nieuwe teamcode (minimaal 8 tekens)<input id="tc-nieuw" type="password" autocomplete="new-password" minlength="8" required></label>
+  <div class="bar" style="margin:0"><button class="btn sm pri" type="submit">Teamcode wijzigen</button><button class="btn sm ghost" type="button" id="tcUit">Uitloggen op dit apparaat</button></div>
+  <p class="hint">Na het wijzigen worden alle andere apparaten uitgelogd; die loggen in met de nieuwe code.</p></form>`;
+ const acc=await PU.loadAccounts(),box=$('#igAcc');if(!box)return;
+ box.innerHTML=acc==null?'<p class="hint">De accounts konden niet worden geladen.</p>':acc.length?acc.map(a=>`<div class="igacc"><b>@${esc(a.username)}</b><span class="pill okp">Gekoppeld</span></div>`).join(''):'<p class="hint">Nog geen account gekoppeld.</p>';
+ const k=$('#igKoppel');if(k)k.href=PU.koppellink;
+}
+function renderDests(){
+ if(document.activeElement?.closest?.('#dests'))return;
+ const team=Object.entries(S.team),opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
+ $('#dests').innerHTML=destList().map(([id,d])=>{const u=destUrl(d,'alle');return `<form class="drow" data-dest="${esc(id)}">
+  <h3>${esc(d.name)} <span class="pill">${esc(DTYPES[d.type]||d.type)}</span></h3>
+  <div class="row"><label class="fl">Naam<input name="name" value="${esc(d.name)}"></label><label class="fl">Soort<select name="type">${Object.entries(DTYPES).map(([k,n])=>opt(k,n,d.type)).join('')}</select></label></div>
+  ${d.type==='web'?`<label class="fl">Link<input name="url" type="url" value="${esc(d.url||'')}"></label>`:''}
+  ${d.type==='wa'?`<div class="row"><label class="fl">WhatsApp-nummer<input name="phone" value="${esc(d.phone||'')}"></label><label class="fl">Codewoord<input name="word" value="${esc(d.word||'')}"></label></div>`:''}
+  ${d.type==='dm'?`<label class="fl">Codewoord<input name="word" value="${esc(d.word||'')}"></label>`:''}
+  ${d.type==='mail'?`<label class="fl">Mailadres (leeg = mailadres van de locatie)<input name="mail" type="email" value="${esc(d.mail||'')}"></label>`:''}
+  <label class="fl">Zin in de post${d.type==='mail'?' ({mail} wordt het mailadres)':''}<input name="line" value="${esc(d.line||'')}"></label>
+  <div class="row"><label class="fl">Meten op<input name="metric" value="${esc(d.metric||'')}"></label><label class="fl">Wie volgt op<select name="owner"><option value="">Niemand</option>${team.map(([i,m])=>opt(i,m.name,d.owner||'')).join('')}</select></label></div>
+  <label class="fl">Wat doen we bij een reactie<input name="reply" value="${esc(d.reply||'')}" placeholder="bijv. binnen 24 uur terugbellen"></label>
+  <label class="chk"><input type="checkbox" name="bio"${d.bio?' checked':''}> In de Instagram-bio</label>
+  ${u?`<div class="linkbox"><span>Test: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(destShort(d,'alle'))}</a></span></div>`:''}
+  <button type="button" class="btn sm ghost danger" data-deldest="${esc(id)}" style="justify-self:start">Verwijderen</button></form>`}).join('');
+}
+$('#dests').addEventListener('change',e=>{
+ const f=e.target.closest('[data-dest]');if(!f)return;const id=f.dataset.dest,cur=dest(id)||{};
+ const v={};for(const el of f.elements){if(!el.name)continue;v[el.name]=el.type==='checkbox'?el.checked:el.value.trim()}
+ const np={...(S.dest[id]||{}),...v};put('dest',id,np,true);
+ if(e.target.name==='type'||e.target.name==='name'){document.activeElement?.blur();renderDests()}
+ toast('Bestemming opgeslagen');
+});
+$('#dests').addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.closest?.('#dests'))renderDests()},50));
+$('#dests').addEventListener('click',e=>{const b=e.target.closest('[data-deldest]');if(!b)return;const id=b.dataset.deldest,old=S.dest[id];put('dest',id,{...(old||{}),deleted:true});toast('Bestemming verwijderd',()=>old?put('dest',id,old):del('dest',id))});
+$('#dests').addEventListener('submit',e=>e.preventDefault());
+$('#addDest').addEventListener('click',()=>{put('dest',uid(),{name:'Nieuwe bestemming',type:'web',url:'https://www.gympuntuit.nl/',line:'Kijk via de link in bio.',metric:'Linkklikken',order:50})});
+$('#setSeg').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;SET=b.dataset.set;try{localStorage.setItem('cp-set',SET)}catch(x){}renderSet(true)});
+$('#igPanel').addEventListener('submit',async e=>{
+ if(e.target.id!=='tcFrm')return;e.preventDefault();
+ const oud=$('#tc-oud').value,nieuw=$('#tc-nieuw').value,b=e.target.querySelector('button[type=submit]');
+ if(nieuw.length<8){toast('De nieuwe teamcode moet minimaal 8 tekens hebben.');return}
+ b.disabled=true;try{await PU.changeCode(oud,nieuw);e.target.reset();toast('Teamcode gewijzigd. Andere apparaten loggen opnieuw in.')}catch(x){toast(x.message||'Wijzigen lukte niet.')}b.disabled=false;
+});
+$('#igPanel').addEventListener('click',e=>{if(e.target.id==='tcUit')PU.logout()});
+
+/* ================= item editor ================= */
+let editId=null;
+const F=id=>$('#'+id);
+function openEditor(id,preset={}){
+ editId=id||null;
+ const it=id?{...S.items[id]}:{title:'',type:'Video',goal:preset.goal||P.fGoal||'cta',channels:['IG @gympuntuit'],loc:'alle',dest:GDEST[preset.goal||P.fGoal||'cta']||'',camp:'',date:preset.date||P.cur,time:'18:00',status:'idee',owner:P.fWho||'',steps:{},kpiTarget:'',result:''};
+ const g=goal(it.goal),team=Object.entries(S.team);
+ const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`;
+ const who=sel=>`<option value="">Niemand</option>`+team.map(([i,m])=>opt(i,m.name,sel)).join('');
+ const t=it.mediaId&&S.media[it.mediaId]?thumbUrl(it.mediaId):'';
+ $('#frm').innerHTML=`
+ <div class="dh" id="dh" style="--g:${g.c}"><h2>${id?'Content bewerken':'Nieuwe planning'}</h2><p class="sum" id="sum"></p></div>
+ <div class="db">
+  ${it.mediaId&&S.media[it.mediaId]?`<div class="mprev">${t?`<img src="${esc(t)}" alt="">`:''}<div><strong>Gekoppeld bestand</strong><p class="hint">Design, tekst en export pas je aan in de studio.</p><button type="button" class="btn sm" id="toStudio" data-m="${esc(it.mediaId)}">Open in studio</button></div></div>`:''}
+  <fieldset><legend>1. Wat willen we eruit halen?</legend>
+   <div class="gpick">${GOALS.map(x=>{const G=goal(x.id);return `<label style="--g:${x.c}"><input type="radio" name="goal" value="${x.id}"${x.id===it.goal?' checked':''}><b><i class="dot"></i>${esc(G.name)}</b>${esc(G.why)}</label>`}).join('')}</div>
+   <div class="row">
+    <label class="fl">Meetpunt<select id="f-kpi"></select></label>
+    <label class="fl">Target (aantal)<input id="f-kt" type="number" min="0" inputmode="numeric" value="${esc(it.kpiTarget)}" placeholder="bijv. 15"></label>
+    <label class="fl">Resultaat na plaatsen<input id="f-res" type="number" min="0" inputmode="numeric" value="${esc(it.result)}" placeholder="invullen na meten"></label>
+   </div>
+   <div class="row"><label class="fl">Locatie<select id="f-loc">${LOCS.map(([k,n])=>opt(k,n,it.loc||'alle')).join('')}</select></label>
+    <label class="fl">Call to action naar<select id="f-dest"><option value="">Geen</option>${destList().map(([k,d])=>opt(k,d.name,it.dest||'')).join('')}</select></label>
+    <label class="fl">Campagne<select id="f-camp"><option value="">Geen</option>${camps().map(c=>opt(c.id,c.name,it.camp||'')).join('')}</select></label></div>
+   <label class="fl">Zin in de post<input id="f-cta" value="${esc(it.cta)}" placeholder="bijv. Plan je gratis proefles via de link in bio"></label>
+   <p class="hint" id="f-destInfo"></p>
+  </fieldset>
+  <fieldset><legend>2. De content</legend>
+   <label class="fl">Titel<input id="f-title" value="${esc(it.title)}" placeholder="bijv. Proefles-video januari" required></label>
+   <div class="row">
+    <label class="fl">Soort<select id="f-type">${TYPES.map(x=>opt(x,x,it.type)).join('')}</select></label>
+    <label class="fl">Format<select id="f-format"></select></label>
+    <label class="fl">Status<select id="f-status">${ST.map(([k,n])=>opt(k,n,it.status||'idee')).join('')}</select></label>
+   </div>
+   <label class="fl">Hook of kernboodschap<textarea id="f-hook" placeholder="Wat zie of hoor je in de eerste 3 seconden?">${esc(it.hook)}</textarea></label>
+   <label class="fl">Posttekst met hashtags<textarea id="f-cap" rows="5">${esc(it.caption)}</textarea></label>
+   <div><p class="fl" style="margin:0 0 6px">Kanalen</p><div class="chs">${CH.map(c=>`<label><input type="checkbox" name="ch" value="${c}"${(it.channels||[]).includes(c)?' checked':''}>${c}</label>`).join('')}</div></div>
+   ${window.PU?edAuto(it,id):''}
+  </fieldset>
+  <fieldset><legend>3. Planning</legend>
+   <div class="row">
+    <label class="fl">Publicatiedatum<input id="f-date" type="date" value="${esc(it.date)}"></label>
+    <label class="fl">Tijd<input id="f-time" type="time" value="${esc(it.time)}"></label>
+    <label class="fl">Eigenaar<select id="f-owner">${who(it.owner)}</select></label>
+   </div>
+   <div class="steps">${STEPS.map(([k,n])=>{const s=it.steps?.[k]||{};return `<div class="step"><strong>${n}</strong><input type="date" id="s-${k}" value="${esc(s.date)}" aria-label="${n} datum"><select id="w-${k}" aria-label="${n} door">${who(s.who||'')}</select><input type="checkbox" class="done" id="d-${k}"${s.done?' checked':''} aria-label="${n} klaar"></div>`}).join('')}</div>
+   <div class="bar" style="margin:0"><button type="button" class="btn sm ghost" id="autoPlan">Plan stappen terug vanaf publicatiedatum</button>${team.length?'':'<span class="hint">Voeg eerst teamleden toe op het tabblad Team.</span>'}</div>
+   <label class="fl">Notities of link naar bestanden<textarea id="f-notes" placeholder="Shotlist, muziek, link naar Drive…">${esc(it.notes)}</textarea></label>
+  </fieldset>
+ </div>
+ <div class="df"><div class="sp">${id?'<button type="button" class="btn sm ghost danger" id="delBtn">Verwijderen</button><button type="button" class="btn sm ghost" id="dupBtn">Dupliceren</button>':''}</div><button type="button" class="btn ghost" id="cancel">Annuleren</button><button type="submit" class="btn pri">Opslaan</button></div>`;
+ fillGoalSel(it.goal,it.kpi,it.format);updSum();
+ $('#dlg').showModal();
+}
+function fillGoalSel(gid,kpi,fmt){
+ const g=goal(gid);
+ F('f-kpi').innerHTML=g.kpis.map(k=>`<option${k===kpi?' selected':''}>${esc(k)}</option>`).join('');
+ const fm=[...g.formats];if(fmt&&!fm.includes(fmt))fm.push(fmt);
+ F('f-format').innerHTML=fm.map(k=>`<option${k===fmt?' selected':''}>${esc(k)}</option>`).join('')+'<option value="">Anders</option>';
+ F('dh').style.setProperty('--g',g.c);
+}
+function readForm(){
+ const gid=$('#frm input[name=goal]:checked')?.value||'cta';
+ const steps={};for(const [k] of STEPS){const d=F('s-'+k).value,w=F('w-'+k).value,dn=F('d-'+k).checked;if(d||w||dn)steps[k]={date:d,who:w,done:dn}}
+ return {title:F('f-title').value.trim(),type:F('f-type').value,goal:gid,format:F('f-format').value,status:F('f-status').value,hook:F('f-hook').value.trim(),caption:F('f-cap').value,
+  channels:[...document.querySelectorAll('#frm input[name=ch]:checked')].map(x=>x.value),date:F('f-date').value,time:F('f-time').value,owner:F('f-owner').value,
+  kpi:F('f-kpi').value,kpiTarget:F('f-kt').value,loc:F('f-loc').value,dest:F('f-dest').value,camp:F('f-camp').value,result:F('f-res').value,cta:F('f-cta').value.trim(),notes:F('f-notes').value.trim(),steps,...(F('f-auto')&&!F('f-auto').disabled?{autoPost:F('f-auto').checked}:{})};
+}
+function updSum(){const it=readForm();F('sum').textContent=(it.title?it.title+': ':'')+sentence(it);const d=dest(it.dest);const tl=trackUrl(d,it.loc,{camp:it.camp,goalId:it.goal,title:it.title,channel:it.channels[0]});
+ F('f-destInfo').textContent=d?('Gaat naar: '+destShort(d,it.loc)+(tl&&tl!==destUrl(d,it.loc)?' · meetbare link: '+tl:'')+(d.owner&&mName(d.owner)?' · opvolgen: '+mName(d.owner):'')):'Geen bestemming: deze post is voor zichtbaarheid.'}
+$('#frm').addEventListener('input',e=>{if(e.target.name==='goal'){fillGoalSel(e.target.value)}
+ if(e.target.id==='f-dest'||e.target.id==='f-loc'){const d=dest(F('f-dest').value);F('f-cta').value=d?ctaLine(d,F('f-loc').value):'';if(d?.metric){const k=F('f-kpi');if(![...k.options].some(o=>o.value===d.metric))k.insertAdjacentHTML('afterbegin',`<option>${esc(d.metric)}</option>`);k.value=d.metric}}
+ if(e.target.id==='f-camp'){const c=S.camps[e.target.value];if(c){F('f-dest').value=c.dest||'';F('f-loc').value=c.loc||'alle';const d=dest(c.dest);if(d)F('f-cta').value=ctaLine(d,c.loc)}}
+ updSum()});
+$('#frm').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='cancel')$('#dlg').close();
+ if(t.id==='toStudio'){$('#dlg').close();openStudio(t.dataset.m)}
+ if(t.id==='autoPlan'){const d=F('f-date').value;if(!d){toast('Kies eerst een publicatiedatum.');return}const o=F('f-owner').value;for(const [k,,off] of STEPS){F('s-'+k).value=ds(addD(pd(d),off));if(!F('w-'+k).value&&o)F('w-'+k).value=o}updSum()}
+ if(t.id==='delBtn'){const id=editId,data=S.items[id];$('#dlg').close();del('items',id);const mid=data.mediaId;if(mid&&S.media[mid]){const m={...S.media[mid]};delete m.itemId;put('media',mid,m)}toast('Verwijderd: '+(data.title||'post'),()=>{put('items',id,data);if(mid&&S.media[mid])put('media',mid,{...S.media[mid],itemId:id})})}
+ if(t.id==='dupBtn'){const it={...S.items[editId],...readForm()};it.title+=' (kopie)';it.status='idee';it.result='';delete it.mediaId;delete it.igMedia;delete it.autoPost;delete it.posted;delete it.permalinks;for(const s of Object.values(it.steps))s.done=false;const id=uid();$('#dlg').close();put('items',id,{...it,created:Date.now(),updated:Date.now()});toast('Gedupliceerd')}
+});
+$('#frm').addEventListener('submit',e=>{e.preventDefault();const it=readForm();if(!it.title){F('f-title').focus();return}
+ const id=editId||uid(),old=editId?S.items[editId]:null;it.link=trackUrl(dest(it.dest),it.loc,{camp:it.camp,goalId:it.goal,title:it.title,channel:it.channels[0]});const nw={...(old||{}),...it,created:old?.created||Date.now(),updated:Date.now()},pp=put('items',id,nw);$('#dlg').close();
+ if(window.PU&&(nw.autoPost||old?.autoPost)){PU.laatste=null;Promise.resolve(pp).then(()=>{const pl=PU.laatste;if(pl&&pl.id===id)toast(nw.autoPost?plMsg(pl):'Opgeslagen · automatisch plaatsen staat uit.')})}
+ if(it.date){P.cur=it.date;render()}});
+function moveItem(id,day){
+ const it=S.items[id];if(!it||it.date===day)return;
+ const delta=it.date?Math.round((pd(day)-pd(it.date))/864e5):0,steps={};
+ for(const [k,s] of Object.entries(it.steps||{}))steps[k]={...s,date:s.date&&delta?ds(addD(pd(s.date),delta)):s.date};
+ const old=it;put('items',id,{...it,date:day,steps,updated:Date.now()});toast('Verplaatst naar '+short(day),()=>put('items',id,old));
+}
+
+/* ================= samples ================= */
+function loadSamples(){
+ const b=pd(today()),D=n=>ds(addD(b,n));
+ const team=[['Sanne','Social media'],['Mo','Video & montage'],['Lisa','Trainer']].map(([name,role],i)=>{const id='s-'+uid();put('team',id,{name,role,color:MCOL[i],sample:true});return id});
+ const mk=(title,goalId,off,type,fmt,ch,kpi,kt,cta,status,o,extra={})=>{const date=D(off),steps={};STEPS.forEach(([k,,so],i)=>steps[k]={date:ds(addD(pd(date),so)),who:team[i===1||i===2?1:o],done:off+so<0});
+  put('items','s-'+uid(),{title,goal:goalId,date,time:'18:00',type,format:fmt,channels:ch,kpi,kpiTarget:String(kt),cta,status,owner:team[o],hook:'',notes:'',result:'',caption:'',steps,sample:true,created:Date.now(),updated:Date.now(),...extra})};
+ const cid='s-'+uid();put('camps',cid,{name:'Januari proefles-actie',goal:'cta',dest:'proefles',loc:'alle',acc:'gympuntuit',start:D(-3),end:D(28),target:'50',metric:'Proefles-aanvragen',sample:true});
+ mk('Gratis proefles in januari','cta',0,'Korte video (reel/TikTok)','Call to action video',['IG @gympuntuit'],'Proefles-aanvragen',15,'Plan je gratis proefles via de link in bio.','gepland',0,{dest:'proefles',camp:cid,loc:'alle',igType:'reel'});
+ mk('Zo voelt een zaterdagochtend bij ons','brand',6,'Video','Sfeerimpressie',['IG @gympuntuit','Facebook','YouTube'],'Bereik',5000,'','opname',1);
+ mk('Lid in de spotlight: 100e training','leden',-2,'Foto','Mijlpaal of PR',['IG @gympuntuit','Facebook'],'Shares door leden',10,'','live',0,{loc:'bd',igType:'foto',posted:1});
+ mk('3 fouten bij de deadlift','kennis',9,'Carrousel','Oefening uitgelegd',['IG @gympuntuit','LinkedIn'],'Saves',80,'Bewaar deze post voor je volgende training','script',2);
+ mk('Kerstchallenge: 12 dagen','event',1,'Story','Countdown',['IG @gympuntuit','WhatsApp'],'Inschrijvingen',30,'Doe mee via de app','review',0);
+ mk('Van 0 naar 5 km in 8 weken','proof',13,'Video','Transformatie',['IG @gympuntuit','Facebook'],'WhatsApp-berichten met MEDIA',10,'Stuur MEDIA via WhatsApp naar 06 27 88 75 58 voor info of een rondleiding.','idee',1,{dest:'media',loc:'hd',igType:'reel'});
+ mk('WOD van de week','kennis',5,'Korte video (reel/TikTok)','Oefening uitgelegd',['IG @crossfitpuntuit'],'Saves',40,'','opname',2,{loc:'hl',igType:'reel'});
+ mk('Poll: welke les in het nieuwe rooster?','comm',4,'Story','Poll of vraag',['IG @gympuntuit'],'Pollreacties',120,'','gepland',0);
+ mk('Maak kennis met trainer Lisa','team',16,'Korte video (reel/TikTok)','Maak kennis met de trainer',['IG @gympuntuit','TikTok'],'Bereik',3000,'','idee',2);
+ toast('Voorbeeldplanning geladen',clearSamples);
+}
+function clearSamples(){for(const [id,v] of Object.entries(S.camps))if(v.sample)del('camps',id);for(const [id,v] of Object.entries(S.items))if(v.sample)del('items',id);for(const [id,v] of Object.entries(S.team))if(v.sample)del('team',id)}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-d]');if(!t||t.closest('dialog'))return;
+ if(t.id==='newBtn')return openEditor(null,{});
+ if(t.id==='upBtn')return pickFiles('');
+ if(t.id==='sampleBtn')return loadSamples();
+ if(t.id==='clearSamples')return clearSamples();
+ if(t.id==='newCamp')return openCamp();
+ if(t.dataset.camp)return openCamp(t.dataset.camp);
+ if(t.dataset.campadd){const c=S.camps[t.dataset.campadd];return pickFiles(c?.goal||'',' '.trim(),t.dataset.campadd)}
+ if(t.dataset.copy)return copyTxt(t.dataset.copy,'Link gekopieerd');
+ if(t.dataset.copypost){const it=S.items[t.dataset.copypost];return copyTxt(it?.caption||'', 'Tekst gekopieerd · plak hem in Instagram')}
+ if(t.dataset.posted){const id=t.dataset.posted,it=S.items[id];if(it){put('items',id,{...it,status:'live',posted:Date.now()});toast('Gemarkeerd als geplaatst. Over 2 dagen vragen we om de cijfers.',()=>put('items',id,it))}return}
+ if(t.dataset.tile!==undefined)return pickFiles(t.dataset.tile);
+ if(t.dataset.media)return openStudio(t.dataset.media);
+ if(t.dataset.pick)return pickFiles('',t.dataset.pick);
+ if(t.dataset.id)return openEditor(t.dataset.id);
+ if(t.dataset.day){P.cur=t.dataset.day;P.view='dag';savePrefs();location.hash='#planning';return render()}
+ if(t.dataset.new)return openEditor(null,{date:t.dataset.new});
+ if(t.dataset.v){P.view=t.dataset.v;savePrefs();return renderCal()}
+ if(t.dataset.mv){const it=S.items[t.dataset.mv];if(it)put('items',t.dataset.mv,{...it,status:t.dataset.to,updated:Date.now()});return}
+ if(t.dataset.who){P.fWho=t.dataset.who;P.view='week';savePrefs();location.hash='#planning';return render()}
+ if(t.dataset.delm){const id=t.dataset.delm,m=S.team[id];del('team',id);toast(m.name+' verwijderd',()=>put('team',id,m));return}
+ if(t.dataset.d){if(matchMedia('(max-width:640px)').matches){P.cur=t.dataset.d;P.view='dag';return render()}return openEditor(null,{date:t.dataset.d})}
+});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.cell');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEditor(null,{date:c.dataset.d})}});
+/* drag & drop: items between days, files onto goals or days */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const t=e.target.closest?.('[data-drag]');if(!t)return;dragId=t.dataset.drag;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
+document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+const dropTarget=e=>e.target.closest?.('[data-drop],[data-tile]');
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+document.addEventListener('dragover',e=>{
+ if(!hasFiles(e)&&!dragId)return;e.preventDefault();
+ const t=dropTarget(e);document.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));
+ if(t&&(hasFiles(e)||t.dataset.drop!==undefined))t.classList.add('over');
+ e.dataTransfer.dropEffect=dragId?'move':'copy';
+});
+document.addEventListener('dragleave',e=>{if(e.target.classList?.contains('over')&&!e.target.contains(e.relatedTarget))e.target.classList.remove('over')});
+document.addEventListener('drop',e=>{
+ if(!hasFiles(e)&&!dragId)return;e.preventDefault();
+ const t=dropTarget(e);document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+ if(dragId){if(t?.dataset.drop)moveItem(dragId,t.dataset.drop);dragId=null;return}
+ const files=[...e.dataTransfer.files];if(!files.length)return;
+ if(t?.dataset.tile!==undefined)return ingest(files,t.dataset.tile);
+ if(t?.dataset.drop)return ingest(files,'',t.dataset.drop);
+ ingest(files,'');
+});
+const step=dir=>{const d=pd(P.cur);if(P.view==='maand')P.cur=ds(new Date(d.getFullYear(),d.getMonth()+dir,1));else P.cur=ds(addD(d,dir*(P.view==='week'?7:1)));render()};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+$('#todayBtn').addEventListener('click',()=>{P.cur=today();render()});
+$('#fGoal').addEventListener('change',e=>{P.fGoal=e.target.value;savePrefs();renderCal()});
+$('#fWho').addEventListener('change',e=>{P.fWho=e.target.value;savePrefs();render()});
+$('#fLoc').addEventListener('change',e=>{P.fLoc=e.target.value;savePrefs();render()});
+$('#fQ').addEventListener('input',e=>{P.q=e.target.value;renderCal()});
+$('#fSteps').addEventListener('change',e=>{P.steps=e.target.checked;savePrefs();renderCal()});
+$('#goals').addEventListener('change',e=>{const g=e.target.dataset.goal;if(g){const v=Math.max(0,+e.target.value||0);put('goals',g,{...(S.goals[g]||{}),target:v})}});
+$('#addMember').addEventListener('submit',e=>{e.preventDefault();const n=$('#mName').value.trim();if(!n)return;put('team',uid(),{name:n,role:$('#mRole').value.trim(),color:MCOL[Object.keys(S.team).length%MCOL.length]});$('#mName').value='';$('#mRole').value=''});
+$('#copyBtn').addEventListener('click',async()=>{
+ const d=pd(P.cur);let days=[];
+ if(P.view==='dag')days=[P.cur];else if(P.view==='week'){const s=addD(d,-dow(d));for(let i=0;i<7;i++)days.push(ds(addD(s,i)))}else{const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();for(let i=1;i<=n;i++)days.push(ds(new Date(d.getFullYear(),d.getMonth(),i)))}
+ const lines=[$('#calTitle').textContent];
+ for(const k of days){const ev=eventsOn(k).filter(x=>x.kind==='post');if(!ev.length)continue;lines.push('',short(k));for(const {it} of ev)lines.push(`- ${it.time?it.time+' ':''}${it.title} [${goal(it.goal).name}] ${(it.channels||[]).join(', ')}${it.owner?' · '+mName(it.owner):''}`)}
+ try{await navigator.clipboard.writeText(lines.join('\n'));toast('Planning gekopieerd')}catch(err){toast('Kopiëren werd geweigerd door de browser.')}
+});
+addEventListener('hashchange',route);
+
+/* ================= boot ================= */
+route();render();
+const hasClaude=!!(window.claude&&window.claude.use);
+if(!hasClaude){loadLocal();setSync('Lokaal opgeslagen in deze browser.');render()}
+else{
+ let settled=false;
+ const fallback=setTimeout(()=>{if(!settled&&!$('#loginDlg').open)setSync('Gedeelde opslag nog niet bereikbaar…')},10000);
+ if(window.PU)addEventListener('pu-posts',()=>{render();if(SM&&S.media[SM]&&SSTEP===3&&!exporting&&!document.activeElement?.closest?.('#sr'))renderStudio();if(editId&&$('#dlg').open){const b=$('#f-auto')?.closest('.autobox');if(b)b.querySelectorAll('.dline').forEach(x=>x.remove()),b.insertAdjacentHTML('beforeend',igDetail(editId))}});
+ Promise.resolve(window.claude.use('assets')).then(a=>{assets=a||null;if(!assets)$('#studioNote').textContent='Je kunt bestanden klaarmaken op dit apparaat; delen met het team vraagt Contributor- of Editor-rechten.'},()=>{});
+ Promise.resolve(window.claude.use('sample')).then(s=>{sampler=s||null},()=>{});
+ Promise.resolve(window.claude.use('downloads')).then(d=>{downloads=d||null},()=>{});
+ Promise.resolve(window.claude.use('db')).then(d=>{
+  settled=true;
+  if(!d){clearTimeout(fallback);loadLocal();setSync('Log in om samen te plannen; nu alleen lokaal opgeslagen.');render();return}
+  db=d;setSync('Verbinden met de gedeelde planner…');
+  let pending=7;const ready=()=>{if(--pending===0){clearTimeout(fallback);setSync(window.PU?'Gedeeld met het team · wijzigingen zijn binnen 30 seconden zichtbaar voor iedereen.':'Gedeeld met het team · wijzigingen zijn direct zichtbaar voor iedereen.')}};
+  for(const col of ['items','team','goals','media','dest','camps']){
+   let first=true;
+   db.collection(col).onSnapshot(snap=>{
+    const o={};for(const doc of snap.docs)o[doc.id]=doc.data();
+    if(col==='media')for(const id of Object.keys(S.media))if(!o[id]&&LOC.has(id))o[id]=S.media[id]; // keep local uploads still being written
+    S[col]=o;if(first&&!snap.metadata.fromCache){first=false;ready()}
+    render();if(col==='media'&&SM&&S.media[SM]&&!document.activeElement?.closest?.('#sr'))renderStudio();
+   },()=>{clearTimeout(fallback);setSync('Verbinding met de gedeelde planner verbroken; herlaad later.')});
+  }
+  let bf=true;db.doc('brand/kit').onSnapshot(snap=>{S.brand=snap.exists?{kit:{...snap.data()}}:{};if(bf&&!snap.metadata.fromCache){bf=false;ready()}render()},()=>{});
+ },()=>{settled=true;clearTimeout(fallback);loadLocal();setSync('Lokaal opgeslagen in deze browser.');render()});
+}
+}
+</script>
+</body>
+</html>
