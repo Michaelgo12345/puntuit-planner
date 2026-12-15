@@ -1371,6 +1371,21 @@ function postFile(it){
  if(m.outId)return `<a class="btn sm pri" href="${esc(blobUrl(m.outId))}" download="${esc(slug(it.title)||'post')}">Bestand opslaan</a>`;
  return `<button type="button" class="btn sm pri" data-media="${esc(it.mediaId)}">Bestand maken</button>`;
 }
+/* echte plaatsknop: alleen als er een bestand en een IG-account is en er nog niets onderweg is */
+function nuKnop(it){
+ if(!window.PU||isLive(it)||!(it.igMedia&&it.igMedia.length)||!(it.channels||[]).some(c=>/^IG @/.test(c)))return '';
+ if(igPosts(it.id).some(p=>['gepland','bezig','verwerken'].includes(p.status))&&it.autoPost)return '';
+ return `<button type="button" class="btn sm pri" data-nu="${esc(it.id)}">Nu plaatsen op Instagram</button>`;
+}
+async function nuPlaatsen(id){
+ const it=S.items[id];if(!it)return;
+ const accs=(it.channels||[]).filter(c=>/^IG @/.test(c)).map(c=>c.slice(3)).join(' en ');
+ if(!confirm('Nu plaatsen op '+accs+'?'))return;
+ const d=new Date();PU.laatste=null;
+ await put('items',id,{...it,status:'gepland',autoPost:true,date:ds(d),time:pad(d.getHours())+':'+pad(d.getMinutes()),updated:Date.now()});
+ const pl=PU.laatste&&PU.laatste.id===id?PU.laatste:null;
+ toast(pl?(pl.automatisch?'Wordt binnen 2 minuten geplaatst op '+(pl.posts||[]).filter(p=>p.status==='gepland').map(p=>'@'+p.account).join(' en ')+'.':plMsg(pl)):'Opgeslagen.');
+}
 function todayCard(it,overdue){
  const g=goal(it.goal),d=dest(it.dest),t=it.mediaId?thumbUrl(it.mediaId):'',tl=it.link||trackUrl(d,it.loc,{camp:it.camp,goalId:it.goal,title:it.title,channel:(it.channels||[])[0]});
  const acc=accOf(it.loc);
@@ -1382,7 +1397,7 @@ function todayCard(it,overdue){
   ${igDetail(it.id)}
   ${d?`<span class="dline"><b>Call to action:</b> ${esc(destShort(d,it.loc))}${d.owner&&mName(d.owner)?` · opvolgen: ${esc(mName(d.owner))}`:''}</span>`:''}
   ${tl?`<span class="dline"><b>${it.igType==='story'?'Link-sticker':'Link in bio'}:</b> <code style="word-break:break-all">${esc(tl)}</code> <button type="button" class="btn sm ghost" data-copy="${esc(tl)}">Kopieer link</button></span>`:''}
-  <div class="act">${postFile(it)}<button type="button" class="btn sm" data-copypost="${esc(it.id)}">Kopieer tekst</button><a class="btn sm" href="https://www.instagram.com/${acc}/" target="_blank" rel="noopener">Open Instagram</a><button type="button" class="btn sm ghost" data-posted="${esc(it.id)}">Geplaatst ✓</button><button type="button" class="btn sm ghost" data-id="${esc(it.id)}">Details</button></div>
+  <div class="act">${nuKnop(it)}${postFile(it)}<button type="button" class="btn sm" data-copypost="${esc(it.id)}">Kopieer tekst</button><a class="btn sm" href="https://www.instagram.com/${acc}/" target="_blank" rel="noopener">Open Instagram</a><button type="button" class="btn sm ghost" data-posted="${esc(it.id)}" title="Alleen afvinken: je hebt deze post zelf al op Instagram gezet">Zelf geplaatst ✓</button><button type="button" class="btn sm ghost" data-id="${esc(it.id)}">Details</button></div>
  </div></article>`;
 }
 function bioLinks(acc){
@@ -1660,7 +1675,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.campadd){const c=S.camps[t.dataset.campadd];return pickFiles(c?.goal||'',' '.trim(),t.dataset.campadd)}
  if(t.dataset.copy)return copyTxt(t.dataset.copy,'Link gekopieerd');
  if(t.dataset.copypost){const it=S.items[t.dataset.copypost];return copyTxt(it?.caption||'', 'Tekst gekopieerd · plak hem in Instagram')}
- if(t.dataset.posted){const id=t.dataset.posted,it=S.items[id];if(it){put('items',id,{...it,status:'live',posted:Date.now()});toast('Gemarkeerd als geplaatst. Over 2 dagen vragen we om de cijfers.',()=>put('items',id,it))}return}
+ if(t.dataset.nu){nuPlaatsen(t.dataset.nu);return}
+ if(t.dataset.posted){const id=t.dataset.posted,it=S.items[id];if(it){if(window.PU&&!confirm('Alleen afvinken? Dit plaatst niets op Instagram; gebruik dit als je de post zelf al geplaatst hebt.'))return;put('items',id,{...it,status:'live',posted:Date.now()});toast('Afgevinkt als zelf geplaatst. Over 2 dagen vragen we om de cijfers.',()=>put('items',id,it))}return}
  if(t.dataset.tile!==undefined)return pickFiles(t.dataset.tile);
  if(t.dataset.media)return openStudio(t.dataset.media);
  if(t.dataset.pick)return pickFiles('',t.dataset.pick);
