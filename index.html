@@ -318,6 +318,11 @@ legend{font-weight:800;font-size:18px;margin-bottom:8px;padding:0}
 .qform{display:grid;gap:14px;align-content:start}
 .qc .qe{border:0;background:none;padding:8px 0 8px 12px;margin:-8px 0;font:inherit;color:var(--ink);text-decoration:underline;text-transform:none;letter-spacing:0;cursor:pointer}
 #qMsg{margin:0 0 10px}
+.qseg{flex:0 0 auto}
+.qseg span{font-weight:700;opacity:.75;margin-left:2px}
+.qc .qm>span:last-child{flex:none}
+.qc .qn{font-size:13px;color:var(--mute);margin-top:-4px}
+.qc .qstar{color:light-dark(#8a6a1c,#e6c773);font-weight:800;letter-spacing:0;margin-right:2px}
 @media(max-width:640px){.qd{overflow-y:auto}.qd>.qbody{flex:none;overflow:visible}.qhd{padding:16px 16px 8px}.qtools{padding:0 16px 12px}.qbody{padding:12px 16px 16px}}
 </style>
 </head>
@@ -1006,7 +1011,9 @@ const QCATS=[['discipline','Discipline, mindset & resultaat','brand',['#discipli
 const qCat=k=>{const c=QCATS.find(x=>x[0]===k)||QCATS[0];return {key:c[0],name:c[1],goal:c[2],tags:c[3]}};
 // de 5 tekstopties bij een quote: dezelfde quote, een andere afsluiter
 const QCTA=[['Alleen de quote',''],['Vraag om een reactie','Herken je dit? Laat het weten in de reacties.'],['Tag iemand','Tag iemand die dit vandaag moet lezen.'],['Om te bewaren','Bewaar deze post voor de dagen dat het tegenzit.'],['Met proefles-uitnodiging','Zin om met ons te trainen? Plan je gratis proefles via de link in bio.']];
-const QF={q:'',cat:'',nieuw:false};let QED=null,QMSG='';
+const QF={q:'',cat:'',nieuw:false,top:true};
+const isTop=q=>+q?.top>0;
+const qTip=q=>{const n=Number(q?.cta);return Number.isInteger(n)&&n>=0&&n<QCTA.length?n:-1}; // aanbevolen afsluiterlet QED=null,QMSG='';
 const quotes=()=>Object.entries(S.quotes).map(([id,v])=>({...v,id})).sort((a,b)=>(+a.nr||1e9)-(+b.nr||1e9)||String(a.id).localeCompare(String(b.id)));
 const qPlain=s=>String(s||'').replace(/[“”]/g,'').replace(/\s+/g,' ').trim();
 function qLine(q){ // tekst in beeld: de korte versie, of de volledige tekst als die kort genoeg is
@@ -1018,18 +1025,19 @@ const qHead=q=>{const b=qLine(q);return /^[“"‘#]/.test(b)?b:'“'+b+'”'};
 function qTags(q){const base=String(kit().tags||'').split(/\s+/).filter(t=>t.startsWith('#'));return [...new Set(['#quote',...qCat(q.cat).tags,...base])].slice(0,12)}
 function quoteOpts(q){
  const cap=[String(q.tekst||'').trim(),q.bron?'— '+q.bron:'',String(q.noot||'').trim()].filter(Boolean).join('\n\n');
- return QCTA.map(([label,cta])=>({headline:qHead(q),caption:cap,cta,hashtags:qTags(q),label}));
+ const tip=qTip(q);
+ return QCTA.map(([label,cta],i)=>({headline:qHead(q),caption:cap,cta,hashtags:qTags(q),label:label+(i===tip?' · tip':'')}));
 }
 const qEd=q=>{const ed={};if(q?.bron)ed.sub='— '+q.bron;if(q?.cat==='bam')ed.logo2='bam';return ed};
-function quoteExtra(qid,card){const q=S.quotes[qid];return {opts:quoteOpts(q),m:{quote:qid,qcard:!!card,name:'Quote'+(q.nr?' '+q.nr:'')+': '+qPlain(qLine(q)).slice(0,60),ed:qEd(q),pick:card?3:1,tpick:0}}}
+function quoteExtra(qid,card){const q=S.quotes[qid];return {opts:quoteOpts(q),m:{quote:qid,qcard:!!card,name:'Quote'+(q.nr?' '+q.nr:'')+': '+qPlain(qLine(q)).slice(0,60),ed:qEd(q),pick:card?3:1,tpick:Math.max(0,qTip(q))}}}
 function qUse(){const u={};for(const [id,m] of Object.entries(S.media)){if(!m?.quote)continue;const it=m.itemId&&S.items[m.itemId];(u[m.quote]||(u[m.quote]=[])).push({id,it:it||null})}return u}
 function qStatus(l){
  const its=(l||[]).filter(x=>x.it).map(x=>x.it).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  if(its.length){const it=its[0];return [(isLive(it)?'Geplaatst ':'Gepland ')+(it.date?short(it.date):'')+(its.length>1?' · '+its.length+' keer gebruikt':''),'ok']}
  return l&&l.length?['In de maak','']:null;
 }
-function qTile(){const n=Object.keys(S.quotes).length,u=qUse(),vrij=quotes().filter(q=>!u[q.id]).length;
- return `<button type="button" class="tile qtile" data-quotes><span class="cnt">${n}</span><h3>Quotes</h3><span>${n?vrij+' nog niet gebruikt. Kies er een en maak er een post van.':'Zet je quotes klaar en maak er posts van.'}</span></button>`}
+function qTile(){const all=quotes(),n=all.length,u=qUse(),vrij=all.filter(q=>!u[q.id]).length,t=all.filter(isTop).length;
+ return `<button type="button" class="tile qtile" data-quotes><span class="cnt">${n}</span><h3>Quotes</h3><span>${n?(t?'★ '+t+' in de topselectie. ':'')+vrij+' nog niet gebruikt.':'Zet je quotes klaar en maak er posts van.'}</span></button>`}
 async function quoteBg(){ // donkere achtergrond in huisstijl met een vleugje goudpatroon
  const W=1440,H=2560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const g=x.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,H*.7);g.addColorStop(0,'#20242d');g.addColorStop(.5,'#13161c');g.addColorStop(1,'#08090b');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -1044,19 +1052,23 @@ async function quoteKaart(qid){
 }
 function pickQuoteFile(qid){if(!S.quotes[qid])return;$('#qdlg').close();const f=$('#qFileIn');f.dataset.q=qid;f.value='';f.click()}
 $('#qFileIn').addEventListener('change',e=>{const f=[...e.target.files],qid=e.target.dataset.q;if(!f.length||!S.quotes[qid])return;PEND={camp:'',loc:''};ingest(f.slice(0,1),qCat(S.quotes[qid].cat).goal,'',quoteExtra(qid,false))});
-function openQuotes(){QED=null;QMSG='';QF.q='';const z=$('#qZoek');if(z)z.value='';renderQuotes();const d=$('#qdlg');if(!d.open)d.showModal();if(matchMedia('(min-width:700px)').matches)setTimeout(()=>$('#qZoek')?.focus(),60)}
+function openQuotes(){QED=null;QMSG='';QF.q='';QF.top=quotes().some(isTop);const z=$('#qZoek');if(z)z.value='';renderQuotes();const d=$('#qdlg');if(!d.open)d.showModal();if(matchMedia('(min-width:700px)').matches)setTimeout(()=>$('#qZoek')?.focus(),60)}
 function renderQuotes(bg){
  const box=$('#qd');if(!box)return;
  if(QED){if(!bg)box.innerHTML=qFormHtml();return}
  if(!box.querySelector('#qList'))box.innerHTML=`<div class="qhd"><div><h2>Quotes</h2><p class="hint">Kies een quote, maak er een post van en plan hem in.</p></div><button type="button" class="icon" id="qClose" aria-label="Sluiten">×</button></div>
- <div class="qtools"><input type="search" class="f" id="qZoek" placeholder="Zoek op woord of naam" aria-label="Zoek in quotes" value="${esc(QF.q)}"><select class="f" id="qCat" aria-label="Categorie"><option value="">Alle categorieën</option>${QCATS.map(([k,n])=>`<option value="${k}"${QF.cat===k?' selected':''}>${esc(n)}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="qNieuw"${QF.nieuw?' checked':''}> Alleen nog niet gebruikt</label><button type="button" class="btn sm" id="qAdd" aria-label="Nieuwe quote toevoegen">+ Nieuw</button></div>
+ <div class="qtools"><div class="seg qseg" role="group" aria-label="Welke quotes"><button type="button" data-qview="top">★ Topselectie <span id="qnTop"></span></button><button type="button" data-qview="alle">Alle quotes <span id="qnAll"></span></button></div><input type="search" class="f" id="qZoek" placeholder="Zoek op woord of naam" aria-label="Zoek in quotes" value="${esc(QF.q)}"><select class="f" id="qCat" aria-label="Categorie"><option value="">Alle categorieën</option>${QCATS.map(([k,n])=>`<option value="${k}"${QF.cat===k?' selected':''}>${esc(n)}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="qNieuw"${QF.nieuw?' checked':''}> Alleen nog niet gebruikt</label><button type="button" class="btn sm" id="qAdd" aria-label="Nieuwe quote toevoegen">+ Nieuw</button></div>
  <div class="qbody"><p class="st ok" id="qMsg" hidden></p><div class="qlist" id="qList"></div></div>`;
  const u=qUse(),norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),z=norm(QF.q).trim();
- const all=quotes(),l=all.filter(q=>(!QF.cat||q.cat===QF.cat)&&(!QF.nieuw||!u[q.id])&&(!z||norm([q.tekst,q.beeld,q.bron,q.noot,'#'+q.nr].join(' ')).includes(z)));
+ const all=quotes(),l=all.filter(q=>(!QF.top||isTop(q))&&(!QF.cat||q.cat===QF.cat)&&(!QF.nieuw||!u[q.id])&&(!z||norm([q.tekst,q.beeld,q.bron,q.noot,'#'+q.nr].join(' ')).includes(z)));
+ if(QF.top)l.sort((a,b)=>a.top-b.top);
+ box.querySelectorAll('[data-qview]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.qview==='top')===QF.top)));
+ $('#qnTop').textContent=all.filter(isTop).length;$('#qnAll').textContent=all.length;
+ const leeg=!all.length?['Nog geen quotes','Voeg je eerste quote toe met de knop hierboven.']:QF.top&&!all.some(isTop)?['Nog geen topselectie','Kies Alle quotes en zet een quote in de topselectie via Bewerken.']:['Geen quotes gevonden','Pas je zoekwoord of filter aan.'];
  const msg=$('#qMsg');msg.hidden=!QMSG;msg.textContent=QMSG;
  $('#qList').innerHTML=l.map(q=>{const st=qStatus(u[q.id]),open=(u[q.id]||[]).find(x=>!x.it);
-  return `<div class="qc"><div class="qm"><span>${esc(qCat(q.cat).name)}</span><span>${q.nr?'#'+esc(q.nr):''}<button type="button" class="qe" data-qedit="${esc(q.id)}">Bewerken</button></span></div><p class="qx">${esc(q.tekst)}</p>${q.bron?`<span class="qs">— ${esc(q.bron)}</span>`:''}${st?`<span class="st ${st[1]}">${esc(st[0])}</span>`:''}
-  <div class="qb"><button type="button" class="btn sm pri" data-qkaart="${esc(q.id)}">Quote-kaart</button><button type="button" class="btn sm" data-qfoto="${esc(q.id)}">Op foto of video</button>${open?`<button type="button" class="btn sm ghost" data-qopen="${esc(open.id)}">Verder maken</button>`:''}</div></div>`}).join('')||`<div class="empty" style="grid-column:1/-1"><h3>${all.length?'Geen quotes gevonden':'Nog geen quotes'}</h3><p>${all.length?'Pas je zoekwoord of filter aan.':'Voeg je eerste quote toe met de knop hierboven.'}</p></div>`;
+  return `<div class="qc"><div class="qm"><span>${isTop(q)?`<b class="qstar" title="Topselectie">★${QF.top?' '+esc(q.top):''}</b> `:''}${esc(qCat(q.cat).name)}</span><span>${q.nr?'#'+esc(q.nr):''}<button type="button" class="qe" data-qedit="${esc(q.id)}">Bewerken</button></span></div><p class="qx">${esc(qLine(q))}</p>${String(q.tekst||'').trim()!==qLine(q)?'<span class="qn">De hele tekst komt in de post.</span>':''}${q.bron?`<span class="qs">— ${esc(q.bron)}</span>`:''}${st?`<span class="st ${st[1]}">${esc(st[0])}</span>`:''}
+  <div class="qb"><button type="button" class="btn sm pri" data-qkaart="${esc(q.id)}">Quote-kaart</button><button type="button" class="btn sm" data-qfoto="${esc(q.id)}">Op foto of video</button>${open?`<button type="button" class="btn sm ghost" data-qopen="${esc(open.id)}">Verder maken</button>`:''}</div></div>`}).join('')||`<div class="empty" style="grid-column:1/-1"><h3>${leeg[0]}</h3><p>${leeg[1]}</p></div>`;
 }
 function qFormHtml(){
  const nw=QED==='nieuw',q=nw?{cat:QF.cat||'discipline'}:(S.quotes[QED]||{});
@@ -1064,6 +1076,7 @@ function qFormHtml(){
  <label class="fl">Volledige tekst (komt bij de post)<textarea id="qf-tekst" rows="6" maxlength="2000" required>${esc(q.tekst||'')}</textarea></label>
  <label class="fl">Tekst in beeld, kort (leeg = de volledige tekst)<textarea id="qf-beeld" rows="3" maxlength="160">${esc(q.beeld||'')}</textarea></label>
  <div class="row"><label class="fl">Van wie (optioneel)<input id="qf-bron" maxlength="60" value="${esc(q.bron||'')}" placeholder="bijv. Jim Rohn"></label><label class="fl">Categorie<select id="qf-cat">${QCATS.map(([k,n])=>`<option value="${k}"${(q.cat||'discipline')===k?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ <label class="chk"><input type="checkbox" id="qf-top"${(nw?QF.top:isTop(q))?' checked':''}> In de topselectie ★</label>
  <label class="fl">Toelichting (optioneel, komt onder de quote in de post)<textarea id="qf-noot" rows="2" maxlength="600">${esc(q.noot||'')}</textarea></label>
  <div class="bar" style="margin:0"><button type="submit" class="btn pri">Opslaan</button><button type="button" class="btn ghost" id="qf-terug">Terug</button>${nw?'':'<button type="button" class="btn sm ghost danger" id="qf-del" style="margin-left:auto">Verwijderen</button>'}</div></form>`;
 }
@@ -1072,6 +1085,7 @@ function qSave(){
  const old=QED==='nieuw'?null:S.quotes[QED],id=old?QED:'q'+uid(),nr=old?.nr||Math.max(0,...quotes().map(q=>+q.nr||0))+1;
  const d={...(old||{created:Date.now()}),nr,cat:$('#qf-cat').value,tekst,beeld:$('#qf-beeld').value.trim(),bron:$('#qf-bron').value.trim(),noot:$('#qf-noot').value.trim(),updated:Date.now()};
  for(const k of ['beeld','bron','noot'])if(!d[k])delete d[k];
+ if($('#qf-top').checked){if(!isTop(d))d.top=Math.max(0,...quotes().map(q=>+q.top||0))+1}else delete d.top;
  QED=null;QMSG=old?'Quote #'+nr+' opgeslagen.':'Quote #'+nr+' toegevoegd.';put('quotes',id,d,true);renderQuotes();renderTiles();
 }
 $('#qdlg').addEventListener('click',e=>{
@@ -1080,6 +1094,7 @@ $('#qdlg').addEventListener('click',e=>{
  if(t.id==='qAdd'){QED='nieuw';QMSG='';renderQuotes();$('#qf-tekst')?.focus();return}
  if(t.id==='qf-terug'){QED=null;renderQuotes();return}
  if(t.id==='qf-del'){const id=QED,q=S.quotes[id];if(!q||!confirm('Quote #'+(q.nr||'')+' verwijderen?'))return;QED=null;QMSG='Quote #'+(q.nr||'')+' verwijderd.';del('quotes',id);renderQuotes();return}
+ if(t.dataset.qview){QF.top=t.dataset.qview==='top';renderQuotes();return}
  if(t.dataset.qedit){QED=t.dataset.qedit;QMSG='';renderQuotes();return}
  if(t.dataset.qkaart){t.disabled=true;quoteKaart(t.dataset.qkaart).catch(()=>toast('De quote-kaart maken lukte niet.')).finally(()=>{t.disabled=false});return}
  if(t.dataset.qfoto){pickQuoteFile(t.dataset.qfoto);return}
