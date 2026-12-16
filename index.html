@@ -296,6 +296,29 @@ legend{font-weight:800;font-size:18px;margin-bottom:8px;padding:0}
 #loginDlg{width:min(460px,calc(100vw - 16px))}
 #loginFrm{padding:22px;display:grid;gap:14px}
 #loginFrm h2{margin:0}
+/* quotes */
+.tile.qtile{background:#111318;color:#e6c773;box-shadow:inset 0 0 0 1.5px #c9a646}
+.tile.qtile span{color:#efe3c2}
+.tile.qtile .cnt{background:rgba(201,166,70,.25);color:#e6c773}
+#qdlg{width:min(1000px,calc(100vw - 16px))}
+.qd{display:flex;flex-direction:column;max-height:calc(100dvh - 16px)}
+.qhd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:18px 20px 10px}
+.qhd h2{font-size:26px;font-weight:800}
+.qhd .hint{margin-top:4px}
+.qtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 20px 12px;border-bottom:1.5px solid var(--line)}
+.qtools input[type=search]{flex:1 1 220px}
+.qtools select{flex:0 1 270px}
+.qbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 20px 20px}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.qc{background:var(--soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.qc .qm{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px}
+.qc .qx{margin:0;font-size:17px;line-height:1.35;font-weight:600;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.qc .qs{font-size:14px;font-weight:700;color:light-dark(#8a6a1c,#e6c773)}
+.qc .qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.qform{display:grid;gap:14px;align-content:start}
+.qc .qe{border:0;background:none;padding:8px 0 8px 12px;margin:-8px 0;font:inherit;color:var(--ink);text-decoration:underline;text-transform:none;letter-spacing:0;cursor:pointer}
+#qMsg{margin:0 0 10px}
+@media(max-width:640px){.qd{overflow-y:auto}.qd>.qbody{flex:none;overflow:visible}.qhd{padding:16px 16px 8px}.qtools{padding:0 16px 12px}.qbody{padding:12px 16px 16px}}
 </style>
 </head>
 <body>
@@ -423,8 +446,10 @@ legend{font-weight:800;font-size:18px;margin-bottom:8px;padding:0}
 </div></main>
 
 <input type="file" id="fileIn" accept="image/*,video/*" multiple hidden>
+<input type="file" id="qFileIn" accept="image/*,video/*" hidden>
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <dialog id="cdlg"><form id="cfrm" method="dialog"></form></dialog>
+<dialog id="qdlg"><div class="qd" id="qd"></div></dialog>
 <dialog id="sdlg"><div class="sg">
  <div class="sl"><canvas id="pv" width="540" height="675"></canvas><div class="dopts" id="dopts"></div></div>
  <div class="sr" id="sr"></div>
@@ -517,7 +542,7 @@ legend{font-weight:800;font-size:18px;margin-bottom:8px;padding:0}
    else if(!same(m[d.id],d.data)){m[d.id]=d.data;ch.add(d.col)}
   }
   versie=Math.max(versie,Number(j.versie)||0);
-  if(full){loaded=true;['items','team','goals','media','dest','camps','brand'].forEach(c=>ch.add(c))}
+  if(full){loaded=true;['items','team','goals','media','dest','camps','brand','quotes'].forEach(c=>ch.add(c))}
   if(ch.size)emit(ch);
   const ps=j.posts||[];if(!same(ps,PU.posts)){PU.posts=ps;dispatchEvent(new Event('pu-posts'))}
   if(j.meer)return pull(false);
@@ -657,7 +682,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const safeId=s=>/^[A-Za-z0-9_-]{1,64}$/.test(String(s||''))?String(s):'';
 const blobUrl=id=>safeId(id)?(window.PU?PU.blob(id):'/_blob/'+id):'';
 
-const S={items:{},team:{},goals:{},media:{},brand:{},dest:{},camps:{}};
+const S={items:{},team:{},goals:{},media:{},brand:{},dest:{},camps:{},quotes:{}};
 let db=null,assets=null,sampler=null,downloads=null,ro=false;
 const LS='contentplanner-v1';
 const P={view:'maand',cur:today(),fGoal:'',fWho:'',fLoc:'',q:'',steps:true};
@@ -784,20 +809,30 @@ async function logosReady(m){
  await Promise.all(ks.map(async k=>{LOGOIMG[k]=await loadImg('brand/'+k+'.webp')}));
 }
 async function fontsReady(m){const f=m?.ed?.font||kit().font;try{await Promise.all([document.fonts.load(`${fw(f)} 40px "${f}"`),document.fonts.load('700 40px "Archivo"')])}catch(e){}}
-function dflt(d,tall){ // standaardplekken als fractie van breedte en hoogte; 9:16 houdt rekening met de Instagram-knoppen
+function dflt(d,tall,qm){ // standaardplekken als fractie van breedte en hoogte; 9:16 houdt rekening met de Instagram-knoppen. qm: 1 = quote op eigen beeld, 2 = quote-kaart
  const B=tall?.76:.875,T=tall?.17:.1;
- if(d==='puur')return {logo:[tall?.5:.85,B],logo2:tall?'pair':[.15,B],ls:.2,head:[.07,T],ha:'l',va:'t',hs:.07,headOn:false,pat:0};
+ if(qm===2){const c={logo:[.5,B],logo2:'pair',ls:.15,head:[.5,tall?.45:.46],ha:'c',va:'m',hs:.074,headOn:true,q:1};
+  return d==='puur'?{...c,pat:0}:d==='hormonen'?{...c,pat:.85,line:1}:d==='band'?{...c,pat:.45}:d==='kader'?{...c,pat:.85,line:1}:{...c,pat:.3,boxed:1}}
+ if(d==='puur')return {logo:[tall?.5:.85,B],logo2:tall?'pair':[.15,B],ls:.2,head:[.07,T],ha:'l',va:'t',hs:.07,headOn:!!qm,pat:0};
  if(d==='hormonen')return {logo:[.5,B],logo2:'pair',ls:.17,head:[.5,B-(tall?.09:.125)],ha:'c',va:'b',hs:.068,headOn:true,pat:.85,line:1};
  if(d==='band')return {logo:[tall?.8:.86,0],logo2:[tall?.5:.85,T],ls:.15,head:[.06,tall?.7:.85],ha:'l',va:'m',hs:.052,headOn:true,pat:.45};
  if(d==='kader')return {logo:[.5,tall?B:.86],logo2:'pair',ls:.16,head:[.5,T+.02],ha:'c',va:'t',hs:.058,headOn:true,pat:.85,line:1};
  return {logo:[tall?.5:.84,B],logo2:tall?'pair':[.16,B],ls:.18,head:[.08,T],ha:'l',va:'t',hs:.085,headOn:true,pat:.3,boxed:1}; // statement
 }
 function txtFont(ctx,L){ctx.font=`${L.wt} ${Math.round(L.sz)}px "${L.f}", Archivo, sans-serif`;if('letterSpacing' in ctx)ctx.letterSpacing=L.sp?Math.round(L.sz*L.sp)+'px':'0px'}
-function layoutText(ctx,t,sz,f,maxW,max,wt,sp){
+function layoutText(ctx,t,sz,f,maxW,max,wt,sp,bal){
  const L={sz,f,wt:wt||fw(f),sp:sp||0,lines:[]};ctx.save();txtFont(ctx,L);
- for(const p of String(t).split('\n')){if(L.lines.length>=max)break;if(p.trim())L.lines.push(...wrap(ctx,p,maxW,max-L.lines.length))}
+ const nw=x=>String(x).split(/\s+/).filter(Boolean).length;
+ for(const p of String(t).split('\n')){if(L.lines.length>=max)break;if(!p.trim())continue;const r=max-L.lines.length;let ls=wrap(ctx,p,maxW,r);
+  if(bal&&ls.length>1&&nw(ls.join(' '))===nw(p)){let lo=maxW*.4,hi=maxW;for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(wrap(ctx,p,mid,99).length<=ls.length)hi=mid;else lo=mid}ls=wrap(ctx,p,hi,r)}
+  L.lines.push(...ls)}
  L.ws=L.lines.map(l=>ctx.measureText(l).width);ctx.restore();
  L.w=L.ws.length?Math.max(...L.ws):0;L.h=L.lines.length*sz*1.13;return L.lines.length?L:null;
+}
+function fitText(ctx,t,sz,f,maxW,max,bal){ // maakt de tekst kleiner tot alles past, zodat er nooit woorden wegvallen
+ const n=String(t).split(/\s+/).filter(Boolean).length;let L=null;
+ for(let i=0,s=sz;i<12;i++,s*=.92){L=layoutText(ctx,t,s,f,maxW,max,0,0,bal);if(!L||L.lines.join(' ').split(/\s+/).filter(Boolean).length>=n)return L}
+ return L;
 }
 const rectOf=(L,x,y,a,va)=>({x:a==='l'?x:a==='r'?x-L.w:x-L.w/2,y:va==='t'?y:va==='b'?y-L.h:y-L.h/2,w:L.w,h:L.h});
 function drawText(ctx,L,x,y,a,va,col,shadow){
@@ -826,7 +861,7 @@ function patLayer(w,h,fade,anchor){ // het patroon passend gemaakt voor een vlak
 function patCover(ctx,x,y,w,h,alpha,fade,anchor){if(!(alpha>0))return;const c=patLayer(w,h,fade,anchor);if(!c)return;ctx.save();ctx.globalAlpha=Math.min(1,alpha);ctx.drawImage(c,x,y,w,h);ctx.restore()}
 // o: {design, headline, branded, fx, fy, ed, pos}; geeft de vakken van logo's en tekst terug (om te verslepen)
 function drawDesign(ctx,W,H,src,sw,sh,o){
- const k=kit(),u=W/1080,tall=H/W>1.6,d=o.design,ed=o.ed||{},P=o.pos||{},br=!!o.branded,D=dflt(d,tall),box={};
+ const k=kit(),u=W/1080,tall=H/W>1.6,d=o.design,ed=o.ed||{},P=o.pos||{},br=!!o.branded,D=dflt(d,tall,o.qm),box={};
  const at=p=>Array.isArray(p)?[p[0]*W,p[1]*H]:null;
  ctx.clearRect(0,0,W,H);
  if(src)cover(ctx,src,sw,sh,W,H,o.fx??.5,o.fy??.5);else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9aa3ad');g.addColorStop(1,'#4a525c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -844,14 +879,14 @@ function drawDesign(ctx,W,H,src,sw,sh,o){
  }
  // tekst
  const head=(ed.headOn??D.headOn)?String(o.headline||'').trim():'',sub=String(ed.sub||'').trim().toUpperCase();
- const hsz=(ed.headS??D.hs)*W,ssz=Math.max(u*26,hsz*.42);
+ const hl=head.length,hsz=(ed.headS??D.hs*(D.q?(hl<=26?1.55:hl<=60?1.25:1):1))*W,ssz=Math.max(u*26,Math.min(hsz,D.hs*W)*.42);
  const hp=at(P.head)||at(D.head);
  const room=x=>Math.max(W*.28,D.ha==='c'?Math.min(2*Math.min(x,W-x),W*.88):D.ha==='l'?W-x-u*60:x-u*60);
  let hmax=room(hp[0])-(D.boxed?hsz:0);
- if(d==='band'&&li&&!P.logo&&!P.head)hmax=Math.min(hmax,Math.max(W*.28,p1[0]-lw1/2-hp[0]-u*40));
- const HL=head?layoutText(ctx,head,hsz,f,hmax,4):null;
+ if(d==='band'&&li&&!P.logo&&!P.head&&!D.q)hmax=Math.min(hmax,Math.max(W*.28,p1[0]-lw1/2-hp[0]-u*40));
+ const HL=head?fitText(ctx,head,hsz,f,hmax,o.qm?(tall?8:7):4,!!D.q):null,hz=HL?HL.sz:hsz;
  const sp0=at(P.sub),SL=sub?layoutText(ctx,sub,ssz,'Archivo',sp0?room(sp0[0]):d==='band'?hmax:room(hp[0]),2,700,.12):null;
- const sg=D.boxed?hsz*.63+ssz*.8:D.line?u*46:ssz*.8;
+ const sg=D.boxed?hz*.63+ssz*.8:D.line?u*46:ssz*.8;
  let hy=hp[1];
  if(HL&&SL&&!P.head&&!sp0)hy-=D.va==='b'?SL.h+sg:D.va==='m'?(SL.h+sg)/2:0;
  const hr=HL&&rectOf(HL,hp[0],hy,D.ha,D.va);
@@ -860,9 +895,9 @@ function drawDesign(ctx,W,H,src,sw,sh,o){
  if(d==='band'){ // de band schuift mee met de tekst, het logo staat erin
   const rs=[hr,SL&&!sp0&&rectOf(SL,sp[0],sp[1],D.ha,'t')].filter(Boolean);
   const top=rs.length?Math.min(...rs.map(r=>r.y)):hp[1],bot=rs.length?Math.max(...rs.map(r=>r.y+r.h)):hp[1];
-  const bh=Math.max(u*170,bot-top+u*84,li&&!P.logo?lh1+u*56:0);
+  const bh=Math.max(u*170,bot-top+u*84,li&&!P.logo&&!D.q?lh1+u*56:0);
   band={y:Math.max(0,Math.min(H-bh,(top+bot)/2-bh/2)),h:bh};
-  p1[1]=band.y+bh/2;if(p2&&!li)p2[1]=p1[1];
+  if(!D.q){p1[1]=band.y+bh/2;if(p2&&!li)p2[1]=p1[1]}
  }
  if(li&&P.logo)p1=at(P.logo);if(li2&&P.logo2)p2=at(P.logo2);
  // achtergrondvlakken
@@ -882,10 +917,10 @@ function drawDesign(ctx,W,H,src,sw,sh,o){
  // tekst
  if(HL){
   if(D.boxed){
-   const pd=hsz*.5,bx=hr.x-pd,by=hr.y-pd,bw=hr.w+2*pd,bh=hr.h+2*pd;
+   const pd=hz*.5,bx=hr.x-pd,by=hr.y-pd,bw=hr.w+2*pd,bh=hr.h+2*pd;
    ctx.save();ctx.globalAlpha=.93;ctx.fillStyle=sec;ctx.fillRect(bx,by,bw,bh);ctx.restore();
    patCover(ctx,bx+bw*.5,by,bw*.5,bh,pat,null,'t');
-   ctx.fillStyle=GOLD;ctx.fillRect(bx,by+bh,Math.min(bw,hsz*3.4),Math.max(2,hsz*.13));
+   ctx.fillStyle=GOLD;ctx.fillRect(bx,by+bh,Math.min(bw,hz*3.4),Math.max(2,hz*.13));
    box.head={...drawText(ctx,HL,hp[0],hy,D.ha,D.va,hc,false),x:bx,y:by,w:bw,h:bh};
   }else box.head=drawText(ctx,HL,hp[0],hy,D.ha,D.va,hc,light);
   if(D.line){const lw=u*110,cx=D.ha==='c'?hr.x+hr.w/2:hr.x+lw/2;ctx.fillStyle=GOLD;ctx.fillRect(cx-lw/2,hr.y+hr.h+u*21,lw,u*4)}
@@ -897,7 +932,7 @@ function drawDesign(ctx,W,H,src,sw,sh,o){
  return box;
 }
 function editorHtml(m){
- const ed=m.ed||{},[W,H]=FMTS[m.fmt]||FMTS['4:5'],D=dflt(DESIGNS[m.pick][0],H/W>1.6),k=kit(),l1=logoKey(ed,m.branded),l2=ed.logo2||'geen';
+ const ed=m.ed||{},[W,H]=FMTS[m.fmt]||FMTS['4:5'],D=dflt(DESIGNS[m.pick][0],H/W>1.6,m.qcard?2:m.quote?1:0),k=kit(),l1=logoKey(ed,m.branded),l2=ed.logo2||'geen';
  const own=hasOwnLogo()?[['eigen','Logo uit huisstijl',LOCALBRAND.logo||blobUrl(k.logoId)]]:[];
  const chips=(name,cur)=>`<div class="lchips" role="group" aria-label="${name==='logo'?'Logo':'Tweede logo'}"><button type="button" data-lg="${name}" data-v="geen" aria-pressed="${cur==='geen'}">Geen</button>${[...Object.entries(LOGOS).map(([v,n])=>[v,n,'brand/mini-'+v+'.png']),...own].map(([v,n,s])=>`<button type="button" data-lg="${name}" data-v="${v}" class="lg-${v}" aria-pressed="${cur===v}" title="${esc(n)}" aria-label="${esc(n)}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>`;
  const rng=(id,v,min,max,lab)=>`<label class="fl">${lab}<input type="range" id="${id}" min="${min}" max="${max}" value="${Math.round(v*100)}"></label>`;
@@ -908,7 +943,7 @@ function editorHtml(m){
   <div class="fl">Tweede logo${chips('logo2',l2)}</div>
   ${l2!=='geen'?rng('e-logo2S',ed.logo2S??.15,5,60,'Grootte tweede logo'):''}
   <label class="chk"><input type="checkbox" id="e-headOn"${(ed.headOn??D.headOn)?' checked':''}> Tekst in de foto tonen</label>
-  <label class="fl">Tekst in de foto<textarea id="s-head" rows="2" maxlength="90">${esc(m.opts?.[m.pick]?.headline||'')}</textarea></label>
+  <label class="fl">Tekst in de foto<textarea id="s-head" rows="${m.quote?3:2}" maxlength="${m.quote?160:90}">${esc(m.opts?.[m.pick]?.headline||'')}</textarea></label>
   <div class="row">${rng('e-headS',ed.headS??D.hs,3,16,'Tekstgrootte')}
    <div class="fl">Kleur<div class="cchips" role="group" aria-label="Tekstkleur">${Object.entries(TXTC).map(([v,[n,c]])=>`<button type="button" data-tc="${v}" aria-pressed="${(ed.headC||'wit')===v}" title="${n}" aria-label="${n}" style="background:${c}"></button>`).join('')}</div></div>
    <label class="fl">Lettertype<select id="e-font">${FONTS.map(x=>`<option${x===(ed.font||k.font)?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
@@ -965,16 +1000,105 @@ function pickFiles(goalId,date,camp){FILEGOAL={goal:goalId||'',date:date||''};co
 let FILEGOAL={goal:'',date:''};
 let PEND={camp:'',loc:''};
 $('#fileIn').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)ingest(f,FILEGOAL.goal,FILEGOAL.date)});
+/* ================= quotes ================= */
+// [sleutel, naam, doel, hashtags]
+const QCATS=[['discipline','Discipline, mindset & resultaat','brand',['#discipline','#mindset','#motivatie']],['humor','Coaching & Punt Uit-humor','comm',['#coachlife','#groepsles','#humor']],['ontwikkeling','Persoonlijke ontwikkeling & levensfilosofie','brand',['#persoonlijkeontwikkeling','#mindset','#groei']],['ouderschap','Ouderschap & opvoeding','comm',['#ouderschap','#opvoeden','#mindset']],['ondernemen','Ondernemerschap, succes & leiderschap','brand',['#ondernemen','#leiderschap','#succes']],['community','Community, dienstbaarheid & nalatenschap','comm',['#community','#samensterker','#dienstbaarheid']],['bam','BAM','brand',['#bam','#bamprogramming','#bepartofyourstory']],['kans','De kans op succes vergroten','brand',['#mindset','#succes','#groei']],['intensiteit','De intensiteit van het leven','brand',['#gezondleven','#mindset','#leven']],['beleven','Hoe beter jij leeft, hoe mooier jij beleeft','brand',['#gezondleven','#lifestyle','#mindset']],['model','Coachingmodel','kennis',['#coaching','#discipline','#gewoontes']]];
+const qCat=k=>{const c=QCATS.find(x=>x[0]===k)||QCATS[0];return {key:c[0],name:c[1],goal:c[2],tags:c[3]}};
+// de 5 tekstopties bij een quote: dezelfde quote, een andere afsluiter
+const QCTA=[['Alleen de quote',''],['Vraag om een reactie','Herken je dit? Laat het weten in de reacties.'],['Tag iemand','Tag iemand die dit vandaag moet lezen.'],['Om te bewaren','Bewaar deze post voor de dagen dat het tegenzit.'],['Met proefles-uitnodiging','Zin om met ons te trainen? Plan je gratis proefles via de link in bio.']];
+const QF={q:'',cat:'',nieuw:false};let QED=null,QMSG='';
+const quotes=()=>Object.entries(S.quotes).map(([id,v])=>({...v,id})).sort((a,b)=>(+a.nr||1e9)-(+b.nr||1e9)||String(a.id).localeCompare(String(b.id)));
+const qPlain=s=>String(s||'').replace(/[“”]/g,'').replace(/\s+/g,' ').trim();
+function qLine(q){ // tekst in beeld: de korte versie, of de volledige tekst als die kort genoeg is
+ let b=String(q.beeld||'').trim();if(b)return b;b=String(q.tekst||'').trim();if(b.length<=160)return b;
+ const cut=b.slice(0,160),i=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('? '),cut.lastIndexOf('! '),cut.lastIndexOf('\n'));
+ return i>50?cut.slice(0,i+1).trim():cut.replace(/\s+\S*$/,'')+'…';
+}
+const qHead=q=>{const b=qLine(q);return /^[“"‘#]/.test(b)?b:'“'+b+'”'};
+function qTags(q){const base=String(kit().tags||'').split(/\s+/).filter(t=>t.startsWith('#'));return [...new Set(['#quote',...qCat(q.cat).tags,...base])].slice(0,12)}
+function quoteOpts(q){
+ const cap=[String(q.tekst||'').trim(),q.bron?'— '+q.bron:'',String(q.noot||'').trim()].filter(Boolean).join('\n\n');
+ return QCTA.map(([label,cta])=>({headline:qHead(q),caption:cap,cta,hashtags:qTags(q),label}));
+}
+const qEd=q=>{const ed={};if(q?.bron)ed.sub='— '+q.bron;if(q?.cat==='bam')ed.logo2='bam';return ed};
+function quoteExtra(qid,card){const q=S.quotes[qid];return {opts:quoteOpts(q),m:{quote:qid,qcard:!!card,name:'Quote'+(q.nr?' '+q.nr:'')+': '+qPlain(qLine(q)).slice(0,60),ed:qEd(q),pick:card?3:1,tpick:0}}}
+function qUse(){const u={};for(const [id,m] of Object.entries(S.media)){if(!m?.quote)continue;const it=m.itemId&&S.items[m.itemId];(u[m.quote]||(u[m.quote]=[])).push({id,it:it||null})}return u}
+function qStatus(l){
+ const its=(l||[]).filter(x=>x.it).map(x=>x.it).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ if(its.length){const it=its[0];return [(isLive(it)?'Geplaatst ':'Gepland ')+(it.date?short(it.date):'')+(its.length>1?' · '+its.length+' keer gebruikt':''),'ok']}
+ return l&&l.length?['In de maak','']:null;
+}
+function qTile(){const n=Object.keys(S.quotes).length,u=qUse(),vrij=quotes().filter(q=>!u[q.id]).length;
+ return `<button type="button" class="tile qtile" data-quotes><span class="cnt">${n}</span><h3>Quotes</h3><span>${n?vrij+' nog niet gebruikt. Kies er een en maak er een post van.':'Zet je quotes klaar en maak er posts van.'}</span></button>`}
+async function quoteBg(){ // donkere achtergrond in huisstijl met een vleugje goudpatroon
+ const W=1440,H=2560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,H*.7);g.addColorStop(0,'#20242d');g.addColorStop(.5,'#13161c');g.addColorStop(1,'#08090b');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const p=await loadImg(DEF.pat('goud'));if(p){const s=Math.max(W/p.width,H/p.height);x.globalAlpha=.07;x.drawImage(p,(W-p.width*s)/2,(H-p.height*s)/2,p.width*s,p.height*s);x.globalAlpha=1}
+ const d=x.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*5;a[i]+=n;a[i+1]+=n;a[i+2]+=n}x.putImageData(d,0,0); // ruis tegen strepen in het verloop
+ return toBlob(c,'image/jpeg',.92);
+}
+async function quoteKaart(qid){
+ const q=S.quotes[qid];if(!q)return;const b=await quoteBg();if(!b){toast('De quote-kaart maken lukte niet.');return}
+ $('#qdlg').close();PEND={camp:'',loc:''};
+ ingest([new File([b],'quote-'+(q.nr||'eigen')+'.jpg',{type:'image/jpeg'})],qCat(q.cat).goal,'',quoteExtra(qid,true));
+}
+function pickQuoteFile(qid){if(!S.quotes[qid])return;$('#qdlg').close();const f=$('#qFileIn');f.dataset.q=qid;f.value='';f.click()}
+$('#qFileIn').addEventListener('change',e=>{const f=[...e.target.files],qid=e.target.dataset.q;if(!f.length||!S.quotes[qid])return;PEND={camp:'',loc:''};ingest(f.slice(0,1),qCat(S.quotes[qid].cat).goal,'',quoteExtra(qid,false))});
+function openQuotes(){QED=null;QMSG='';QF.q='';const z=$('#qZoek');if(z)z.value='';renderQuotes();const d=$('#qdlg');if(!d.open)d.showModal();if(matchMedia('(min-width:700px)').matches)setTimeout(()=>$('#qZoek')?.focus(),60)}
+function renderQuotes(bg){
+ const box=$('#qd');if(!box)return;
+ if(QED){if(!bg)box.innerHTML=qFormHtml();return}
+ if(!box.querySelector('#qList'))box.innerHTML=`<div class="qhd"><div><h2>Quotes</h2><p class="hint">Kies een quote, maak er een post van en plan hem in.</p></div><button type="button" class="icon" id="qClose" aria-label="Sluiten">×</button></div>
+ <div class="qtools"><input type="search" class="f" id="qZoek" placeholder="Zoek op woord of naam" aria-label="Zoek in quotes" value="${esc(QF.q)}"><select class="f" id="qCat" aria-label="Categorie"><option value="">Alle categorieën</option>${QCATS.map(([k,n])=>`<option value="${k}"${QF.cat===k?' selected':''}>${esc(n)}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="qNieuw"${QF.nieuw?' checked':''}> Alleen nog niet gebruikt</label><button type="button" class="btn sm" id="qAdd" aria-label="Nieuwe quote toevoegen">+ Nieuw</button></div>
+ <div class="qbody"><p class="st ok" id="qMsg" hidden></p><div class="qlist" id="qList"></div></div>`;
+ const u=qUse(),norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),z=norm(QF.q).trim();
+ const all=quotes(),l=all.filter(q=>(!QF.cat||q.cat===QF.cat)&&(!QF.nieuw||!u[q.id])&&(!z||norm([q.tekst,q.beeld,q.bron,q.noot,'#'+q.nr].join(' ')).includes(z)));
+ const msg=$('#qMsg');msg.hidden=!QMSG;msg.textContent=QMSG;
+ $('#qList').innerHTML=l.map(q=>{const st=qStatus(u[q.id]),open=(u[q.id]||[]).find(x=>!x.it);
+  return `<div class="qc"><div class="qm"><span>${esc(qCat(q.cat).name)}</span><span>${q.nr?'#'+esc(q.nr):''}<button type="button" class="qe" data-qedit="${esc(q.id)}">Bewerken</button></span></div><p class="qx">${esc(q.tekst)}</p>${q.bron?`<span class="qs">— ${esc(q.bron)}</span>`:''}${st?`<span class="st ${st[1]}">${esc(st[0])}</span>`:''}
+  <div class="qb"><button type="button" class="btn sm pri" data-qkaart="${esc(q.id)}">Quote-kaart</button><button type="button" class="btn sm" data-qfoto="${esc(q.id)}">Op foto of video</button>${open?`<button type="button" class="btn sm ghost" data-qopen="${esc(open.id)}">Verder maken</button>`:''}</div></div>`}).join('')||`<div class="empty" style="grid-column:1/-1"><h3>${all.length?'Geen quotes gevonden':'Nog geen quotes'}</h3><p>${all.length?'Pas je zoekwoord of filter aan.':'Voeg je eerste quote toe met de knop hierboven.'}</p></div>`;
+}
+function qFormHtml(){
+ const nw=QED==='nieuw',q=nw?{cat:QF.cat||'discipline'}:(S.quotes[QED]||{});
+ return `<form class="qbody qform" id="qForm"><div class="qhd" style="padding:0"><h2>${nw?'Nieuwe quote':'Quote '+(q.nr?'#'+esc(q.nr)+' ':'')+'bewerken'}</h2><button type="button" class="icon" id="qClose" aria-label="Sluiten">×</button></div>
+ <label class="fl">Volledige tekst (komt bij de post)<textarea id="qf-tekst" rows="6" maxlength="2000" required>${esc(q.tekst||'')}</textarea></label>
+ <label class="fl">Tekst in beeld, kort (leeg = de volledige tekst)<textarea id="qf-beeld" rows="3" maxlength="160">${esc(q.beeld||'')}</textarea></label>
+ <div class="row"><label class="fl">Van wie (optioneel)<input id="qf-bron" maxlength="60" value="${esc(q.bron||'')}" placeholder="bijv. Jim Rohn"></label><label class="fl">Categorie<select id="qf-cat">${QCATS.map(([k,n])=>`<option value="${k}"${(q.cat||'discipline')===k?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ <label class="fl">Toelichting (optioneel, komt onder de quote in de post)<textarea id="qf-noot" rows="2" maxlength="600">${esc(q.noot||'')}</textarea></label>
+ <div class="bar" style="margin:0"><button type="submit" class="btn pri">Opslaan</button><button type="button" class="btn ghost" id="qf-terug">Terug</button>${nw?'':'<button type="button" class="btn sm ghost danger" id="qf-del" style="margin-left:auto">Verwijderen</button>'}</div></form>`;
+}
+function qSave(){
+ const tekst=$('#qf-tekst').value.trim();if(!tekst){$('#qf-tekst').focus();return}
+ const old=QED==='nieuw'?null:S.quotes[QED],id=old?QED:'q'+uid(),nr=old?.nr||Math.max(0,...quotes().map(q=>+q.nr||0))+1;
+ const d={...(old||{created:Date.now()}),nr,cat:$('#qf-cat').value,tekst,beeld:$('#qf-beeld').value.trim(),bron:$('#qf-bron').value.trim(),noot:$('#qf-noot').value.trim(),updated:Date.now()};
+ for(const k of ['beeld','bron','noot'])if(!d[k])delete d[k];
+ QED=null;QMSG=old?'Quote #'+nr+' opgeslagen.':'Quote #'+nr+' toegevoegd.';put('quotes',id,d,true);renderQuotes();renderTiles();
+}
+$('#qdlg').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='qClose'){$('#qdlg').close();return}
+ if(t.id==='qAdd'){QED='nieuw';QMSG='';renderQuotes();$('#qf-tekst')?.focus();return}
+ if(t.id==='qf-terug'){QED=null;renderQuotes();return}
+ if(t.id==='qf-del'){const id=QED,q=S.quotes[id];if(!q||!confirm('Quote #'+(q.nr||'')+' verwijderen?'))return;QED=null;QMSG='Quote #'+(q.nr||'')+' verwijderd.';del('quotes',id);renderQuotes();return}
+ if(t.dataset.qedit){QED=t.dataset.qedit;QMSG='';renderQuotes();return}
+ if(t.dataset.qkaart){t.disabled=true;quoteKaart(t.dataset.qkaart).catch(()=>toast('De quote-kaart maken lukte niet.')).finally(()=>{t.disabled=false});return}
+ if(t.dataset.qfoto){pickQuoteFile(t.dataset.qfoto);return}
+ if(t.dataset.qopen){$('#qdlg').close();openStudio(t.dataset.qopen);return}
+});
+$('#qdlg').addEventListener('input',e=>{if(e.target.id==='qZoek'){QF.q=e.target.value;renderQuotes()}});
+$('#qdlg').addEventListener('change',e=>{if(e.target.id==='qCat'){QF.cat=e.target.value;renderQuotes()}if(e.target.id==='qNieuw'){QF.nieuw=e.target.checked;renderQuotes()}});
+$('#qdlg').addEventListener('submit',e=>{if(e.target.id==='qForm'){e.preventDefault();qSave()}});
+$('#qdlg').addEventListener('close',()=>{QED=null});
 const isMedia=f=>/^(image|video)\//.test(f.type)||/\.(heic|heif|mov|mp4|m4v|webm|jpe?g|png|webp)$/i.test(f.name);
 
-async function ingest(files,goalId,date){
+async function ingest(files,goalId,date,extra){
  files=files.filter(isMedia);if(!files.length){toast('Alleen foto\'s en video\'s worden ondersteund.');return}
  if(!location.hash.startsWith('#maken')&&!date)location.hash='#maken';
  let first=null;
  for(const f of files){
   const id=uid(),kind=(f.type.startsWith('video')||/\.(mov|mp4|m4v|webm)$/i.test(f.name))?'video':'image';
   LOC.set(id,{file:f,url:URL.createObjectURL(f)});
-  const m={kind,name:f.name.slice(0,80),goal:goalId||'',aiGoal:!goalId,status:'verwerken',created:Date.now(),fmt:kind==='video'?'9:16':'4:5',q:'hoog',fx:.5,fy:.5,pick:0,tpick:0,branded:false,opts:optsFrom(goalId||'brand'),planDate:date||'',origSize:f.size,loc:PEND.loc||'alle',dest:PEND.camp?(S.camps[PEND.camp]?.dest||''):(GDEST[goalId]||''),camp:PEND.camp||'',igType:kind==='video'?'reel':'foto'};
+  const m={kind,name:f.name.slice(0,80),goal:goalId||'',aiGoal:!goalId,status:'verwerken',created:Date.now(),fmt:kind==='video'?'9:16':'4:5',q:'hoog',fx:.5,fy:.5,pick:0,tpick:0,branded:false,opts:extra?.opts||optsFrom(goalId||'brand'),planDate:date||'',origSize:f.size,loc:PEND.loc||'alle',dest:PEND.camp?(S.camps[PEND.camp]?.dest||''):(GDEST[goalId]||''),camp:PEND.camp||'',igType:kind==='video'?'reel':'foto',...(extra?.m||{})};
   put('media',id,m);first=first||id;
   process(id).catch(err=>{const x=S.media[id];if(x)put('media',id,{...x,status:'fout',err:String(err.message||err).slice(0,140)})});
  }
@@ -995,6 +1119,7 @@ async function process(id){
   const ok=/^video\/(mp4|webm)$/.test(f.type)&&f.size<=MAXUP;
   if(ok){const a=await upload(f,f.type);if(a){patch.assetId=a;patch.local=false}else patch.local=true}else patch.local=true;
  }
+ if(S.media[id]?.quote){BUSY.delete(id);put('media',id,{...S.media[id],...patch,status:'klaar'});if(SM===id)renderStudio();return} // quote: de tekst staat al vast
  put('media',id,{...S.media[id],...patch,status:'analyseren'});
  const ai=await analyze(id).catch(()=>null);
  const cur=S.media[id];if(!cur)return;
@@ -1039,7 +1164,7 @@ Antwoord alleen met JSON in deze vorm:
 /* ---------- export ---------- */
 function pickMime(){if(typeof MediaRecorder==='undefined')return '';for(const t of ['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(t))return t;return ''}
 function outSize(m){const [w,h]=FMTS[m.fmt]||FMTS['4:5'];const s=m.kind==='image'&&m.q==='hoog'?4/3:1;return [Math.round(w*s),Math.round(h*s)]}
-function designOpts(m,i){const ix=i??m.pick,d=DESIGNS[ix][0];return {design:d,headline:m.opts?.[ix]?.headline||'',branded:m.branded,fx:m.fx??.5,fy:m.fy??.5,ed:m.ed||{},pos:m.pos?.[d]||{}}}
+function designOpts(m,i){const ix=i??m.pick,d=DESIGNS[ix][0];return {design:d,headline:m.opts?.[ix]?.headline||'',branded:m.branded,fx:m.fx??.5,fy:m.fy??.5,ed:m.ed||{},pos:m.pos?.[d]||{},qm:m.qcard?2:m.quote?1:0}}
 async function renderOut(id,onProg){
  const m=S.media[id];await brandReady();await logosReady(m);await fontsReady(m);const s=await loadEl(id);const [W,H]=outSize(m);
  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');const o=designOpts(m);
@@ -1063,13 +1188,13 @@ async function renderOut(id,onProg){
 /* ================= studio UI ================= */
 function renderTiles(){
  const ms=Object.values(S.media);
- $('#tiles').innerHTML=GOALS.map(g0=>{const g=goal(g0.id),n=ms.filter(m=>m.goal===g.id&&!m.itemId).length;return `<button type="button" class="tile" data-tile="${g.id}" style="--g:${g.c}"><span class="cnt">${n}</span><h3>${esc(g.name)}</h3><span>${esc(g.why)}</span></button>`}).join('')+
+ $('#tiles').innerHTML=qTile()+GOALS.map(g0=>{const g=goal(g0.id),n=ms.filter(m=>m.goal===g.id&&!m.itemId).length;return `<button type="button" class="tile" data-tile="${g.id}" style="--g:${g.c}"><span class="cnt">${n}</span><h3>${esc(g.name)}</h3><span>${esc(g.why)}</span></button>`}).join('')+
  `<button type="button" class="tile ai" data-tile=""><div><h3>Weet je het doel nog niet?</h3><span>Sleep het hierheen en laat de AI het doel kiezen.</span></div></button>`;
 }
 function mediaCard(id){
  const m=S.media[id],g=goal(m.goal),t=thumbUrl(id),it=m.itemId&&S.items[m.itemId];
  const st=BUSY.has(id)||m.status==='verwerken'?['Bezig met verwerken…','']:m.status==='analyseren'?['Teksten maken…','']:m.status==='fout'?[m.err||'Er ging iets mis','warn']:it?['Gepland '+short(it.date)+(it.time?' '+it.time:''),'ok']:m.local&&!LOC.has(id)?['Staat op een ander apparaat','warn']:m.local?['Alleen op dit apparaat','warn']:['Klaar om te plannen','ok'];
- return `<button type="button" class="mc" data-media="${esc(id)}" style="--g:${g.c}"><span class="th">${t?`<img src="${esc(t)}" alt="">`:'<span class="hint">Geen voorbeeld</span>'}<span class="k">${m.kind==='video'?'Video':'Foto'}</span></span><span class="in"><span class="tag"><i class="dot"></i>${esc(g.name)}</span><b>${esc(m.opts?.[m.tpick||0]?.headline||m.name||'Zonder titel')}</b><span class="st ${st[1]}">${esc(st[0])}</span></span></button>`;
+ return `<button type="button" class="mc" data-media="${esc(id)}" style="--g:${g.c}"><span class="th">${t?`<img src="${esc(t)}" alt="">`:'<span class="hint">Geen voorbeeld</span>'}<span class="k">${m.qcard?'Quote':m.kind==='video'?'Video':'Foto'}</span></span><span class="in"><span class="tag"><i class="dot"></i>${esc(g.name)}</span><b>${esc(m.opts?.[m.tpick||0]?.headline||m.name||'Zonder titel')}</b><span class="st ${st[1]}">${esc(st[0])}</span></span></button>`;
 }
 function renderTray(){
  const ids=Object.keys(S.media).sort((a,b)=>(S.media[b].created||0)-(S.media[a].created||0));
@@ -1130,7 +1255,7 @@ function renderStudio(){
  const hid=n=>SSTEP===n?'':' hidden';
  const chs=it?.channels||[(LOCI[m.loc||'alle']||LOCI.alle).ch];
  $('#sr').innerHTML=`
- <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="tag" style="--g:${g.c}"><i class="dot"></i>${esc(g.name)}${m.aiGoal&&m.ai?' · gekozen door AI':''}</span><h2>${m.kind==='video'?'Video':'Foto'} klaarmaken</h2></div><button type="button" class="icon" id="sClose" aria-label="Sluiten">×</button></div>
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="tag" style="--g:${g.c}"><i class="dot"></i>${esc(g.name)}${m.aiGoal&&m.ai?' · gekozen door AI':''}</span><h2>${m.qcard?'Quote-kaart':m.kind==='video'?'Video':'Foto'} klaarmaken</h2></div><button type="button" class="icon" id="sClose" aria-label="Sluiten">×</button></div>
  <div class="stepper">${['Design','Tekst en call to action','Inplannen'].map((n,i)=>`<button type="button" data-sstep="${i+1}" class="${SSTEP===i+1?'on':''}">${i+1}. ${n}</button>`).join('')}</div>
  ${busy?`<p class="st">${m.status==='analyseren'?'Claude bekijkt het beeld en schrijft 5 teksten…':'Bestand comprimeren en uploaden…'}</p>`:''}
  ${m.status==='fout'?`<p class="st warn">${esc(m.err||'Er ging iets mis met dit bestand.')}</p>`:''}
@@ -1142,9 +1267,9 @@ function renderStudio(){
    ${m.kind==='image'?`<label class="fl">Kwaliteit<select id="s-q">${opt('hoog','Hoog (1440 px)',m.q)}${opt('social','Social (1080 px)',m.q)}</select></label>`:''}
   </div>
   <p class="hint">Kies links een van de 5 designs.</p>
-  <label class="chk"><input type="checkbox" id="s-br"${m.branded?' checked':''}> Branding staat al in beeld, houd het subtiel</label>
+  ${m.qcard?'':`<label class="chk"><input type="checkbox" id="s-br"${m.branded?' checked':''}> Branding staat al in beeld, houd het subtiel</label>
   ${m.brandNote?`<p class="hint">AI: ${esc(m.brandNote)}</p>`:''}
-  <label class="fl">Uitsnede verticaal<input type="range" id="s-fy" min="0" max="100" value="${Math.round((m.fy??.5)*100)}"></label>
+  <label class="fl">Uitsnede verticaal<input type="range" id="s-fy" min="0" max="100" value="${Math.round((m.fy??.5)*100)}"></label>`}
   ${editorHtml(m)}
  </div>
  <div class="sstep" style="display:grid;gap:14px"${hid(2)}>
@@ -1154,9 +1279,9 @@ function renderStudio(){
    <label class="fl">Campagne<select id="s-camp"><option value="">Geen</option>${camps().map(c=>opt(c.id,c.name,m.camp||'')).join('')}</select></label>
   </div>
   ${d?`<div class="linkbox"><span><b>Hier gaat de call to action naartoe:</b> ${esc(destShort(d,m.loc))}</span><span><b>Zin in de post:</b> ${esc(ctaLine(d,m.loc))}</span>${tl?`<span><b>Meetbare link</b> (in de bio of als link-sticker in je story):</span><code>${esc(tl)}</code><button type="button" class="btn sm ghost" data-copy="${esc(tl)}" style="justify-self:start">Kopieer link</button>`:''}<span><b>Meten op:</b> ${esc(d.metric||'')}${d.owner&&mName(d.owner)?` · <b>Opvolgen:</b> ${esc(mName(d.owner))}`:''}${d.reply?' · '+esc(d.reply):''}</span></div>`:`<p class="hint">Zonder bestemming is dit een post voor zichtbaarheid. Kies een bestemming als mensen iets moeten doen.</p>`}
-  <div><p class="fl" style="margin:0 0 6px">Posttekst: kies een van de 5 opties</p><div class="topts">${(m.opts||[]).map((x,i)=>`<label><input type="radio" name="topt" value="${i}"${i===m.tpick?' checked':''}><span><b>${i+1}. ${esc(x.headline)}</b>${esc(x.caption.slice(0,110))}${x.caption.length>110?'…':''}</span></label>`).join('')}</div></div>
+  <div><p class="fl" style="margin:0 0 6px">${m.quote?'Afsluiter onder de quote: kies een van de 5 opties':'Posttekst: kies een van de 5 opties'}</p><div class="topts">${(m.opts||[]).map((x,i)=>`<label><input type="radio" name="topt" value="${i}"${i===m.tpick?' checked':''}><span>${m.quote?`<b>${i+1}. ${esc(x.label||'Optie '+(i+1))}</b>${esc(x.cta||'Alleen de quote, de bron en de hashtags.')}`:`<b>${i+1}. ${esc(x.headline)}</b>${esc(x.caption.slice(0,110))}${x.caption.length>110?'…':''}`}</span></label>`).join('')}</div></div>
   <label class="fl">Tekst bij de post<textarea id="s-post" rows="8">${esc(pt)}</textarea></label>
-  <div class="bar" style="margin:0"><button type="button" class="btn sm ghost" id="sCopy">Kopieer tekst</button><button type="button" class="btn sm ghost" id="sRegen"${busy||!sampler?' disabled':''}>${sampler?'Nieuwe teksten met AI':'AI niet beschikbaar'}</button></div>
+  <div class="bar" style="margin:0"><button type="button" class="btn sm ghost" id="sCopy">Kopieer tekst</button>${m.quote?'':`<button type="button" class="btn sm ghost" id="sRegen"${busy||!sampler?' disabled':''}>${sampler?'Nieuwe teksten met AI':'AI niet beschikbaar'}</button>`}</div>
  </div>
  <div class="sstep" style="display:grid;gap:14px"${hid(3)}>
   <div class="row">
@@ -1183,14 +1308,14 @@ function saveM(){const id=SM;if(id&&S.media[id])put('media',id,S.media[id],true)
 $('#sr').addEventListener('input',e=>{
  const t=e.target,m=S.media[SM];if(!m)return;
  if(t.id==='s-fy'){patchM({fy:t.value/100});redrawPv(true)}
- if(t.id==='s-head'){const opts=m.opts.map((x,i)=>i===m.pick?{...x,headline:t.value}:x);patchM({opts});redrawPv()}
+ if(t.id==='s-head'){const opts=m.opts.map((x,i)=>i===m.pick||m.quote?{...x,headline:t.value}:x);patchM({opts});redrawPv()}
  if(['e-logoS','e-logo2S','e-headS','e-pat'].includes(t.id)){patchEd({[t.id.slice(2)]:t.value/100});redrawPv(true)}
  if(t.id==='e-sub'){patchEd({sub:t.value});redrawPv(true)}
  if(t.id==='s-post'){patchM({post:t.value})}
 });
 $('#sr').addEventListener('change',e=>{
  const t=e.target,m=S.media[SM];if(!m)return;
- if(t.id==='s-goal'){const opts=m.ai?m.opts:optsFrom(t.value);patchM({goal:t.value,aiGoal:false,opts,post:undefined});saveM();renderStudio();return}
+ if(t.id==='s-goal'){const opts=m.ai||m.quote?m.opts:optsFrom(t.value);patchM({goal:t.value,aiGoal:false,opts,post:undefined});saveM();renderStudio();return}
  if(t.id==='s-fmt'){patchM({fmt:t.value});saveM();drawPreviews();return}
  if(t.id==='s-q'){patchM({q:t.value});saveM();return}
  if(t.id==='s-loc'){patchM({loc:t.value,post:undefined});saveM();renderStudio();return}
@@ -1223,12 +1348,12 @@ $('#pv').addEventListener('pointermove',e=>{
 const endDrag=()=>{if(!DRAG)return;const mv=DRAG.moved;DRAG=null;$('#pv').style.cursor='';redrawPv();if(mv)saveM()};
 $('#pv').addEventListener('pointerup',endDrag);$('#pv').addEventListener('pointercancel',endDrag);
 $('#pv').addEventListener('pointerleave',()=>{if(!DRAG&&PVHOV){PVHOV='';redrawPv()}});
-$('#dopts').addEventListener('click',e=>{const b=e.target.closest('[data-design]');if(!b)return;const i=+b.dataset.design;patchM({pick:i,tpick:i,post:undefined});saveM();renderStudio()});
+$('#dopts').addEventListener('click',e=>{const b=e.target.closest('[data-design]');if(!b)return;const i=+b.dataset.design;patchM(S.media[SM]?.quote?{pick:i}:{pick:i,tpick:i,post:undefined});saveM();renderStudio()});
 $('#sr').addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;const id=SM,m=S.media[id];if(!m)return;
  if(t.dataset.lg){const g=t.dataset.lg,v=t.dataset.v;patchEd({[g]:v});saveM();await logosReady(S.media[id]);refreshEd(`[data-lg="${g}"][data-v="${v}"]`);redrawPv(true);return}
  if(t.dataset.tc){patchEd({headC:t.dataset.tc});saveM();refreshEd(`[data-tc="${t.dataset.tc}"]`);redrawPv(true);return}
- if(t.id==='e-reset'){const pos={...(m.pos||{})};delete pos[DESIGNS[m.pick][0]];patchM({ed:{},pos});saveM();await logosReady(S.media[id]);await fontsReady(S.media[id]);refreshEd('#e-reset');redrawPv(true);return}
+ if(t.id==='e-reset'){const pos={...(m.pos||{})};delete pos[DESIGNS[m.pick][0]];patchM({ed:m.quote?qEd(S.quotes[m.quote]):{},pos});saveM();await logosReady(S.media[id]);await fontsReady(S.media[id]);refreshEd('#e-reset');redrawPv(true);return}
  if(t.dataset.sstep){SSTEP=+t.dataset.sstep;renderStudio();$('#sr').scrollTop=0;return}
  if(t.dataset.copy){copyTxt(t.dataset.copy,'Link gekopieerd');return}
  if(t.id==='sClose')$('#sdlg').close();
@@ -1251,7 +1376,7 @@ async function planFromStudio(){
  const o=c.opts?.[c.tpick]||{},g=goal(c.goal);
  const old=c.itemId&&S.items[c.itemId];const iid=old?c.itemId:uid();
  const item={...(old||{title:'',status:'gepland',steps:{},kpi:g.kpis[0],kpiTarget:'',result:'',notes:'',created:Date.now()}),
-  title:old?.title||o.headline||c.name,type:IGTYPE[c.igType]||(c.kind==='video'?'Korte video (reel/TikTok)':'Foto'),goal:c.goal,format:DESIGNS[c.pick][1]+' design',
+  title:old?.title||(c.quote?'Quote: '+qPlain(o.headline).slice(0,70):o.headline)||c.name,type:IGTYPE[c.igType]||(c.kind==='video'?'Korte video (reel/TikTok)':'Foto'),goal:c.goal,format:(c.qcard?'Quote-kaart, ':'')+DESIGNS[c.pick][1]+' design',
   loc:c.loc||'alle',dest:c.dest||'',camp:c.camp||'',igType:c.igType||'',collab:c.collab||'',link:studioLink(c),kpi:dest(c.dest)?.metric||old?.kpi||g.kpis[0],
   channels:f.chs,date:f.date,time:f.time,owner:f.owner,
   cta:dest(c.dest)?ctaLine(dest(c.dest),c.loc):(o.cta||''),hook:(o.caption||'').split(/(?<=[.!?])\s/)[0]||'',caption:f.post,mediaId:id,updated:Date.now()};
@@ -1469,7 +1594,7 @@ function route(){let h=(location.hash||'#vandaag').slice(1);if(OLDV[h]){if(h==='
 let kitRendered='';
 function render(){
  $('#clearSamples').hidden=!Object.values(S.items).some(v=>v.sample)&&!Object.values(S.team).some(v=>v.sample)&&!Object.values(S.camps).some(v=>v.sample);
- renderMix();renderFilters();renderCal();renderGoals();renderBoard();renderTeam();renderTray();renderToday();renderCamps();renderWorks();renderDests();
+ renderMix();renderFilters();renderCal();renderGoals();renderBoard();renderTeam();renderTray();renderToday();renderCamps();renderWorks();renderDests();if($('#qdlg').open)renderQuotes(true);
  const kk=JSON.stringify(S.brand.kit||{});if(kk!==kitRendered){kitRendered=kk;renderKit()}
 }
 
@@ -1821,6 +1946,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.copypost){const it=S.items[t.dataset.copypost];return copyTxt(it?.caption||'', 'Tekst gekopieerd · plak hem in Instagram')}
  if(t.dataset.nu){nuPlaatsen(t.dataset.nu);return}
  if(t.dataset.posted){const id=t.dataset.posted,it=S.items[id];if(it){if(window.PU&&!confirm('Alleen afvinken? Dit plaatst niets op Instagram; gebruik dit als je de post zelf al geplaatst hebt.'))return;put('items',id,{...it,status:'live',posted:Date.now()});toast('Afgevinkt als zelf geplaatst. Over 2 dagen vragen we om de cijfers.',()=>put('items',id,it))}return}
+ if(t.dataset.quotes!==undefined)return openQuotes();
  if(t.dataset.tile!==undefined)return pickFiles(t.dataset.tile);
  if(t.dataset.media)return openStudio(t.dataset.media);
  if(t.dataset.pick)return pickFiles('',t.dataset.pick);
@@ -1890,8 +2016,8 @@ else{
   settled=true;
   if(!d){clearTimeout(fallback);loadLocal();setSync('Log in om samen te plannen; nu alleen lokaal opgeslagen.');render();return}
   db=d;setSync('Verbinden met de gedeelde planner…');
-  let pending=7;const ready=()=>{if(--pending===0){clearTimeout(fallback);setSync(window.PU?'Gedeeld met het team · wijzigingen zijn binnen 30 seconden zichtbaar voor iedereen.':'Gedeeld met het team · wijzigingen zijn direct zichtbaar voor iedereen.')}};
-  for(const col of ['items','team','goals','media','dest','camps']){
+  let pending=8;const ready=()=>{if(--pending===0){clearTimeout(fallback);setSync(window.PU?'Gedeeld met het team · wijzigingen zijn binnen 30 seconden zichtbaar voor iedereen.':'Gedeeld met het team · wijzigingen zijn direct zichtbaar voor iedereen.')}};
+  for(const col of ['items','team','goals','media','dest','camps','quotes']){
    let first=true;
    db.collection(col).onSnapshot(snap=>{
     const o={};for(const doc of snap.docs)o[doc.id]=doc.data();
